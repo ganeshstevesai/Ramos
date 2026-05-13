@@ -783,7 +783,7 @@ class IngestionRun(Base):
 # ===================== LITIGATION DEADLINE OPS MODELS =====================
 
 class LitigationCase(Base):
-    __tablename__ = "litigation_cases"
+    __tablename__ = "litigation_cases"  
 
     id = Column(Integer, primary_key=True, index=True)
     case_name = Column(String(255), nullable=False)

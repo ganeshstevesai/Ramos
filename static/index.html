@@ -1,173 +1,538 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zane & west Law and Firms</title>
-  <link rel="icon" type="image/webp"
-    href="https://www.ramoslaw.com/wp-content/uploads/2024/02/ramos-law-injury-intelligence-cross.webp" />
-
+  <title>Zane & West — Law & Firms</title>
+  <link rel="icon" type="image/webp" href="https://www.ramoslaw.com/wp-content/uploads/2024/02/ramos-law-injury-intelligence-cross.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c96e;
+      --gold-dim: rgba(201,168,76,0.15);
+      --gold-border: rgba(201,168,76,0.3);
+      --bg: #080808;
+      --bg2: #0e0e0e;
+      --text: #f0ebe0;
+      --text-dim: rgba(240,235,224,0.55);
+      --radius: 4px;
+    }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      margin: 0;
-      padding: 15px 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── Custom cursor ── */
+    #cursor {
+      position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      transform: translate(-50%,-50%);
+      transition: transform 0.08s, width 0.2s, height 0.2s, background 0.2s;
+    }
+    #cursor-ring {
+      position: fixed; top: 0; left: 0; z-index: 9998; pointer-events: none;
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold-border);
+      border-radius: 50%;
+      transform: translate(-50%,-50%);
+      transition: transform 0.18s ease, width 0.25s, height 0.25s;
+    }
+    body:has(a:hover) #cursor { width: 16px; height: 16px; background: var(--gold-light); }
+    body:has(a:hover) #cursor-ring { width: 52px; height: 52px; border-color: var(--gold); }
+
+    /* ── Animated background ── */
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden;
+    }
+    .bg-canvas::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(201,168,76,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 80% 80%, rgba(201,168,76,0.03) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(20,10,0,0.8) 0%, transparent 100%);
+      animation: bgPulse 12s ease-in-out infinite alternate;
+    }
+    @keyframes bgPulse {
+      0%   { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    /* Grid lines */
+    .grid-lines {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    /* ── Noise overlay ── */
+    .noise {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 128px;
+    }
+
+    /* ── Layout wrapper ── */
+    .wrapper {
+      position: relative; z-index: 2;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      padding: 0 24px 80px;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      width: 100%; max-width: 1100px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 0 0;
+      opacity: 0; animation: fadeDown 0.8s 0.1s forwards;
+    }
+    .topbar-logo { display: flex; align-items: center; gap: 12px; }
+    .topbar-logo img { width: 38px; filter: drop-shadow(0 0 8px rgba(201,168,76,0.5)); }
+    .topbar-logo span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; letter-spacing: 2px; color: var(--gold); font-weight: 300;
+      text-transform: uppercase;
+    }
+    .admin-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      color: var(--gold); border: 1px solid var(--gold-border);
+      padding: 9px 22px; border-radius: 2px;
+      transition: all 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .admin-btn::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--gold-dim); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.25s;
+    }
+    .admin-btn:hover::before { transform: scaleX(1); }
+    .admin-btn:hover { border-color: var(--gold); }
+    .admin-btn span { position: relative; }
+
+    /* ── Hero ── */
+    .hero {
       text-align: center;
-      background: radial-gradient(circle at top, #05101a, #000000 70%);
-      color: #fff;
+      padding: 80px 0 60px;
+      max-width: 800px;
     }
 
-    .logo {
-      width: 140px;
-      /* margin-bottom: 20px; */
-      filter: drop-shadow(0 0 18px rgba(77, 210, 255, 0.7));
+    .eyebrow {
+      font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 24px;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      opacity: 0; animation: fadeUp 0.7s 0.3s forwards;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: ''; height: 1px; width: 40px; background: var(--gold-border);
     }
 
-    h1 {
-      font-size: 3rem;
-      margin-bottom: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #4dd2ff;
-      text-shadow: 0 0 20px rgba(77, 210, 255, 0.5);
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300; line-height: 1.08;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      margin-bottom: 6px;
+      opacity: 0; animation: fadeUp 0.8s 0.45s forwards;
+    }
+    .hero h1 em {
+      font-style: italic; color: var(--gold);
+      text-shadow: 0 0 40px rgba(201,168,76,0.3);
     }
 
-    p {
-      font-size: 1.2rem;
-      margin-bottom: 40px;
-      opacity: 0.85;
+    .divider-line {
+      width: 60px; height: 1px; background: var(--gold);
+      margin: 28px auto; opacity: 0; animation: scaleIn 0.6s 0.7s forwards;
     }
 
-    .btn-container {
+    .hero p {
+      font-size: 0.92rem; line-height: 1.85; color: var(--text-dim);
+      font-weight: 300; letter-spacing: 0.3px;
+      opacity: 0; animation: fadeUp 0.7s 0.85s forwards;
+      max-width: 520px; margin: 0 auto;
+    }
+
+    /* ── Tools grid ── */
+    .section-label {
+      font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 40px;
+      opacity: 0; animation: fadeUp 0.6s 1s forwards;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .section-label::after { content: ''; flex: 1; max-width: 200px; height: 1px; background: var(--gold-border); }
+
+    .grid {
       display: grid;
-      gap: 1.3rem;
-      grid-template-columns: repeat(3, max-content);
-      /* flex-wrap: wrap; */
-      justify-content: center;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      width: 100%; max-width: 1000px;
+      opacity: 0; animation: fadeUp 0.8s 1.1s forwards;
     }
 
-    .btn-container>.btn:last-child:nth-child(3n + 1) {
-      grid-column: 2;
-    }
-
-    .btn {
-      background: linear-gradient(135deg, #4dd2ff, #1ab2ff);
-      padding: 14px 40px;
-      border-radius: 50px;
-      color: #000;
+    .card {
+      position: relative;
+      background: rgba(255,255,255,0.018);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 3px;
+      padding: 32px 28px 28px;
       text-decoration: none;
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      box-shadow: 0 0 18px rgba(77, 210, 255, 0.6);
-      transition: 0.25s ease-in-out;
-      border: 2px solid rgba(77, 210, 255, 0.6);
-      text-align: center;
+      color: var(--text);
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      display: flex; flex-direction: column; gap: 10px;
+      backdrop-filter: blur(4px);
     }
-
-    .btn:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0 28px rgba(77, 210, 255, 0.9);
-      background: linear-gradient(135deg, #80dfff, #33ccff);
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0); transition: transform 0.4s;
     }
-
-    .btn.small {
-      padding: 10px 20px;
-      border-radius: 30px;
-      font-size: 0.95rem;
+    .card::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.07) 0%, transparent 70%);
+      opacity: 0; transition: opacity 0.3s;
     }
+    .card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(201,168,76,0.06); }
+    .card:hover::before { transform: scaleX(1); }
+    .card:hover::after { opacity: 1; }
+    .card:hover .card-icon { color: var(--gold-light); }
+    .card:hover .card-arrow { opacity: 1; transform: translate(3px,-3px); }
 
-    footer {
-      margin-top: 60px;
-      font-size: 0.85rem;
+    .card-number {
+      font-size: 0.6rem; letter-spacing: 3px; color: var(--gold); font-weight: 500;
       opacity: 0.6;
     }
-
-    @media (max-width:991px) {
-      .btn-container {
-        grid-template-columns: repeat(2, max-content);
-      }
-
-      .btn-container>.btn:last-child:nth-child(3n + 1) {
-        grid-column: 1;
-      }
+    .card-icon {
+      font-size: 1.6rem; margin: 4px 0; color: var(--gold);
+      transition: color 0.3s;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 600; line-height: 1.2;
+      color: var(--text);
+    }
+    .card-desc {
+      font-size: 0.75rem; color: var(--text-dim); line-height: 1.7;
+      font-weight: 300; letter-spacing: 0.2px;
+      flex: 1;
+    }
+    .card-arrow {
+      font-size: 0.75rem; color: var(--gold); letter-spacing: 2px;
+      opacity: 0; transition: opacity 0.3s, transform 0.3s;
+      margin-top: 6px;
+      font-weight: 500;
     }
 
-    @media (max-width:767px) {
-      body {
-        height: auto;
-        padding: 20px 0;
-      }
+    /* Last card centering when odd */
+    .grid > .card:last-child:nth-child(3n+1) { grid-column: 2; }
 
-      .logo {
-        width: 140px;
-        margin-bottom: 0;
-      }
+    /* ── Stats strip ── */
+    .stats {
+      display: flex; gap: 60px; justify-content: center; align-items: center;
+      margin: 70px 0 0; padding: 40px 60px;
+      border: 1px solid var(--gold-border);
+      border-radius: 3px;
+      background: rgba(201,168,76,0.02);
+      backdrop-filter: blur(8px);
+      width: 100%; max-width: 780px;
+      opacity: 0; animation: fadeUp 0.7s 1.4s forwards;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem; font-weight: 300; color: var(--gold);
+      line-height: 1; display: block;
+    }
+    .stat-label { font-size: 0.65rem; letter-spacing: 2px; color: var(--text-dim); text-transform: uppercase; margin-top: 6px; display: block; }
+    .stat-sep { width: 1px; height: 40px; background: var(--gold-border); }
 
-      h1 {
-        font-size: 2rem;
-      }
+    /* ── Footer ── */
+    footer {
+      margin-top: 70px;
+      text-align: center;
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      opacity: 0; animation: fadeUp 0.6s 1.6s forwards;
+    }
+    footer span { color: var(--gold); }
 
-      p {
-        margin-bottom: 30px;
-      }
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scaleX(0); }
+      to   { opacity: 1; transform: scaleX(1); }
+    }
 
-      .btn-container {
-        grid-template-columns: repeat(1, max-content);
-      }
+    /* ── Scroll reveal ── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+    .reveal.visible { opacity: 1; transform: none; }
 
-      .btn-container>.btn:last-child:nth-child(3n + 1) {
-        grid-column: auto;
-      }
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .grid > .card:last-child:nth-child(3n+1) { grid-column: auto; }
+      .stats { gap: 40px; padding: 30px 40px; }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .stats { flex-direction: column; gap: 28px; padding: 28px 28px; }
+      .stat-sep { width: 40px; height: 1px; }
+      .hero h1 { font-size: 2.4rem; }
+      .topbar-logo span { display: none; }
     }
   </style>
 </head>
-
 <body>
 
-  <img src="/Designer.png" class="logo" alt="Zane & west Law and Firms Logo">
+  <!-- Cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
 
-  <h1>Zane & west Law and Firms</h1>
-  <a href="/adminpanel" class="btn small">Admin Panel</a>
-  <p>Secure Access for Authorized Users</p>
+  <!-- Background -->
+  <div class="bg-canvas"></div>
+  <div class="grid-lines"></div>
+  <div class="noise"></div>
 
-  <div class="btn-container">
-     <a href="/VICP_Attorney_Fees" class="btn">VICP Attorney Fees</a>
-     <a href="/vicp_prediction" class="btn">VICP Case Predictor</a> 
-     
-    <a href="/Settlement_Predictor" class="btn">Settlement Optimizer</a>
-    <!--<a href="/casevalue" class="btn">CaseValue</a  -->
-      
-    <!--<a href="https://medicalsummarytool.lxintel.net" class="btn">Document Summary Generator</a> -->
-    <!-- <a href="/Email2AI" class="btn">Email2AI</a> -->
-   
-     <a href="/Injury_Intelligence" class="btn">Injury Intelligence:Vision</a> 
-     <!--<a href="/Demand_optimizer" class="btn">Demand Optimizer</a> -->
-    <!-- <a href="/Demand_Quality_Assurance" class="btn">Demand Quality Assurance</a> -->
-     <a href="/Vehicle_loss_Analyzer" class="btn">Vehicle Loss Analyzer</a> 
-    <!-- <a href="/Playbook_chatbot" class="btn">Playbook Chatbot</a> -->
-    
-    <a href="/FAA_MedCert_Case_Builder" class="btn">MedCert Case Builder</a>
-      <a href="/VerdictIQ" class="btn">VerdictIQ</a> 
-    <!--<a href="/bookbuilder" class="btn">Agentic Book Builder</a> -->
-     <!-- <a href="/MVA_Platform" class="btn">
-    MVA Platform
-</a>
-    <a href="/intakeops" class="btn">IntakeOps Dashboard</a> -->
-      
-   
-  <!--</div>
+  <div class="wrapper">
 
+    <!-- Top bar -->
+    <nav class="topbar">
+      <div class="topbar-logo">
+        <img src="/Designer.png" alt="Logo" onerror="this.style.display='none'">
+        <span>Zane & West</span>
+      </div>
+      <a href="/adminpanel" class="admin-btn"><span>Admin Panel</span></a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="eyebrow">AI-Powered Legal Intelligence</div>
+      <h1>Justice, <em>Amplified</em><br>by Intelligence</h1>
+      <div class="divider-line"></div>
+      <p>A unified suite of AI tools engineered for legal professionals — from case prediction to settlement optimization, built for precision and speed.</p>
+    </header>
+
+    <!-- Section label -->
+    <div class="section-label">Our Tools</div>
+
+    <!-- Tools grid -->
+    <div class="grid">
+
+      <a href="/VICP_Attorney_Fees" class="card">
+        <div class="card-number">01</div>
+        <div class="card-icon">⚖️</div>
+        <div class="card-title">VICP Attorney Fees</div>
+        <div class="card-desc">Calculate and optimize attorney compensation under the Vaccine Injury Compensation Program with AI-assisted analysis.</div>
+        <div class="card-arrow">ENTER →</div>
+      </a>
+
+      <a href="/vicp_prediction" class="card">
+        <div class="card-number">02</div>
+        <div class="card-icon">🔮</div>
+        <div class="card-title">VICP Case Predictor</div>
+        <div class="card-desc">Predict VICP case outcomes using pattern recognition trained on thousands of historical decisions and rulings.</div>
+        <div class="card-arrow">ENTER →</div>
+      </a>
+
+      <a href="/Settlement_Predictor" class="card">
+        <div class="card-number">03</div>
+        <div class="card-icon">📊</div>
+        <div class="card-title">Settlement Optimizer</div>
+        <div class="card-desc">Leverage AI to model and maximize settlement values, drawing from real verdict data and case-specific variables.</div>
+        <div class="card-arrow">ENTER →</div>
+      </a>
+
+      <a href="/Injury_Intelligence" class="card">
+        <div class="card-number">04</div>
+        <div class="card-icon">🧠</div>
+        <div class="card-title">Injury Intelligence Vision</div>
+        <div class="card-desc">Computer vision analysis of medical images and injury documentation for accurate, defensible case valuation.</div>
+        <div class="card-arrow">ENTER →</div>
+      </a>
+
+      <a href="/Vehicle_loss_Analyzer" class="card">
+        <div class="card-number">05</div>
+        <div class="card-icon">🚗</div>
+        <div class="card-title">Vehicle Loss Analyzer</div>
+        <div class="card-desc">Automated assessment of vehicle damage and total loss determinations, backed by real-time market valuation data.</div>
+        <div class="card-arrow">ENTER →</div>
+      </a>
+
+      <a href="/FAA_MedCert_Case_Builder" class="card">
+        <div class="card-number">06</div>
+        <div class="card-icon">✈️</div>
+        <div class="card-title">MedCert Case Builder</div>
+        <div class="card-desc">Build and structure FAA medical certification cases with intelligent document assembly and regulatory compliance checks.</div>
+        <div class="card-arrow">ENTER →</div>
+      </a>
+
+      <a href="/VerdictIQ" class="card">
+        <div class="card-number">07</div>
+        <div class="card-icon">🏛️</div>
+        <div class="card-title">VerdictIQ</div>
+        <div class="card-desc">Deep intelligence on verdict patterns, jury behavior, and judge tendencies to sharpen your litigation strategy.</div>
+        <div class="card-arrow">ENTER →</div>
+      </a>
+
+      <a href="/litigation_deadline_agent" class="card">
+        <div class="card-number">08</div>
+        <div class="card-icon">🏛️</div>
+        <div class="card-title">Litigation Deadline Agent</div>
+        <div class="card-desc">Automated management of litigation deadlines with intelligent reminders and compliance tracking.</div>
+        <div class="card-arrow">ENTER →</div>
+      </a>
+
+      <a href="/casevalue" class="card">
+        <div class="card-number">08</div>
+        <div class="card-icon">🏛️</div>
+        <div class="card-title">Case Value Estimator</div>
+        <div class="card-desc">AI-powered estimation of potential case values based on historical data and case-specific factors.</div>
+        <div class="card-arrow">ENTER →</div>
+      </a>
+
+
+      <a href="/MVA_platform" class="card">
+        <div class="card-number">08</div>
+        <div class="card-icon">🏛️</div>
+        <div class="card-title">MVA Platform</div>
+        <div class="card-desc">Comprehensive platform for managing and analyzing medical malpractice cases.</div>
+        <div class="card-arrow">ENTER →</div>
+      </a>
+
+      <a href="/playbook_chatbot" class="card">
+        <div class="card-number">08</div>
+        <div class="card-icon">🏛️</div>
+        <div class="card-title">Playbook Chatbot</div>
+        <div class="card-desc">AI-powered chatbot for providing instant answers and guidance on legal playbooks and procedures.</div>
+        <div class="card-arrow">ENTER →</div>
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats reveal">
+      <div class="stat">
+        <span class="stat-num" data-target="7">0</span>
+        <span class="stat-label">AI Tools</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="98">0</span>
+        <span class="stat-label">Accuracy Rate</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="24">0</span>
+        <span class="stat-label">Hour Access</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="500">0</span>
+        <span class="stat-label">Cases Analyzed</span>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 <span>Zane & West Law & Firms</span> — Confidential. Authorized Access Only.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animateCursor() {
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Card stagger on load
+    document.querySelectorAll('.card').forEach((card, i) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(28px)';
+      card.style.transition = 'opacity 0.6s, transform 0.6s, border-color 0.3s, box-shadow 0.3s';
+      setTimeout(() => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, 1200 + i * 90);
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Counter animation
+    function animateCounter(el, target, suffix='') {
+      let start = 0;
+      const duration = 1800;
+      const step = ts => {
+        if (!start) start = ts;
+        const prog = Math.min((ts - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - prog, 3);
+        el.textContent = Math.floor(ease * target) + suffix;
+        if (prog < 1) requestAnimationFrame(step);
+        else el.textContent = target + suffix;
+      };
+      requestAnimationFrame(step);
+    }
+
+    const statObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('[data-target]').forEach(el => {
+            const t = parseInt(el.dataset.target);
+            const suffix = el.dataset.target === '98' ? '%' : el.dataset.target === '500' ? '+' : '';
+            animateCounter(el, t, suffix);
+          });
+          statObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.stats').forEach(el => statObserver.observe(el));
+
+    // Subtle parallax on hero
+    document.addEventListener('mousemove', e => {
+      const xd = (e.clientX / window.innerWidth - 0.5) * 12;
+      const yd = (e.clientY / window.innerHeight - 0.5) * 8;
+      document.querySelector('.hero h1').style.transform = `translate(${xd * 0.4}px, ${yd * 0.3}px)`;
+    });
+  </script>
 </body>
-
-</html> 
-
-
+</html>  
 

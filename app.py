@@ -68,7 +68,7 @@ async def admin_panel():
 app.include_router(admin_router)
 app.include_router(casevalue_router , prefix="/casevalue")
 app.include_router(VICP_Attorney_Fees , prefix="/VICP-Attorney-Fees")
-#app.include_router(VICP_Attorney_Fees , prefix="/VICP_Attorney_Fees")
+app.include_router(VICP_Attorney_Fees , prefix="/VICP_Attorney_Fees")
 app.include_router(Settlement_Predictor , prefix="/Settlement_Predictor")
 app.include_router(Injury_Intelligence , prefix="/Injury_Intelligence")
 # app.include_router(Demand_optimizer , prefix="/Demand_optimizer")
