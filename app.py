@@ -42,6 +42,9 @@ app = FastAPI(title="LxIntel")
 CASEVALUE_STATIC = Path(__file__).parent / "casevalue" / "static"
 app.mount("/casevalue/static", StaticFiles(directory=str(CASEVALUE_STATIC)), name="casevalue_static")
 
+RAMOS_STATIC = Path(__file__).parent / "static"
+app.mount("/static", StaticFiles(directory=str(RAMOS_STATIC)), name="repo_static")
+
 @app.get("/")
 async def home():
     return FileResponse("static/index.html")      

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="lx-sky">
 
 <head>
   <meta charset="UTF-8" />
@@ -11,7 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/common-sky-typography.css" />
 
   <style>
     * {
@@ -22,9 +22,9 @@
 
     body,
     html {
-      font-family: "Montserrat", sans-serif;
+      font-family: var(--lx-font-body), "Montserrat", sans-serif;
       background-color: #111;
-      color: #f1c40f;
+      color: var(--lx-text);
       height: 100vh;
       overflow: hidden;
     }
@@ -62,12 +62,12 @@
     .app-header {
       background: rgba(17, 17, 17, 0.98);
       backdrop-filter: blur(20px);
-      border-bottom: 2px solid rgba(241, 196, 15, 0.2);
+      border-bottom: 2px solid rgba(var(--lx-sky-rgb), 0.2);
       padding: 20px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 20px rgba(241, 196, 15, 0.15);
+      box-shadow: 0 4px 20px rgba(var(--lx-sky-rgb), 0.15);
     }
 
     .header-left {
@@ -79,20 +79,21 @@
     .logo {
       height: 56px;
       width: auto;
-      filter: drop-shadow(0 0 10px rgba(241, 196, 15, 0.3));
+      filter: drop-shadow(0 0 10px rgba(var(--lx-sky-rgb), 0.3));
     }
 
     .header-title h1 {
       font-size: 24px;
       font-weight: 700;
-      color: #f1c40f;
+      font-family: var(--lx-font-heading), serif;
+      color: var(--lx-sky);
       letter-spacing: 1px;
-      text-shadow: 0 0 20px rgba(241, 196, 15, 0.4);
+      text-shadow: 0 0 20px rgba(var(--lx-sky-rgb), 0.4);
     }
 
     .header-title p {
       font-size: 13px;
-      color: #999;
+      color: var(--lx-text-muted);
       margin-top: 4px;
     }
 
@@ -103,9 +104,9 @@
     }
 
     .new-chat-btn {
-      background: rgba(241, 196, 15, 0.15);
-      color: #f1c40f;
-      border: 1px solid rgba(241, 196, 15, 0.4);
+      background: var(--lx-sky);
+      color: #fff;
+      border: 1px solid rgba(var(--lx-sky-rgb), 0.55);
       padding: 10px 20px;
       border-radius: 8px;
       font-size: 14px;
@@ -117,14 +118,14 @@
     }
 
     .new-chat-btn:hover {
-      background: rgba(241, 196, 15, 0.25);
-      border-color: rgba(241, 196, 15, 0.6);
+      background: var(--lx-btn-bg-hover);
+      border-color: rgba(var(--lx-sky-rgb), 0.75);
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(241, 196, 15, 0.3);
+      box-shadow: 0 4px 12px rgba(var(--lx-sky-rgb), 0.3);
     }
 
     .user-email {
-      color: #aaa;
+      color: var(--lx-text-muted);
       font-size: 13px;
       margin-right: 20px;
       font-weight: 500;
@@ -160,12 +161,12 @@
     }
 
     .chat-messages::-webkit-scrollbar-thumb {
-      background: rgba(241, 196, 15, 0.4);
+      background: rgba(var(--lx-sky-rgb), 0.4);
       border-radius: 4px;
     }
 
     .chat-messages::-webkit-scrollbar-thumb:hover {
-      background: rgba(241, 196, 15, 0.6);
+      background: rgba(var(--lx-sky-rgb), 0.6);
     }
 
     /* Scrollbar styling for popovers */
@@ -179,12 +180,12 @@
     }
 
     #templates-popover::-webkit-scrollbar-thumb {
-      background: rgba(241, 196, 15, 0.4);
+      background: rgba(var(--lx-sky-rgb), 0.4);
       border-radius: 4px;
     }
 
     #templates-popover::-webkit-scrollbar-thumb:hover {
-      background: rgba(241, 196, 15, 0.6);
+      background: rgba(var(--lx-sky-rgb), 0.6);
     }
 
     #active-users-popover::-webkit-scrollbar {
@@ -197,12 +198,12 @@
     }
 
     #active-users-popover::-webkit-scrollbar-thumb {
-      background: rgba(241, 196, 15, 0.4);
+      background: rgba(var(--lx-sky-rgb), 0.4);
       border-radius: 4px;
     }
 
     #active-users-popover::-webkit-scrollbar-thumb:hover {
-      background: rgba(241, 196, 15, 0.6);
+      background: rgba(var(--lx-sky-rgb), 0.6);
     }
 
     /* Generic custom scrollbar for ledger containers */
@@ -226,7 +227,7 @@
     .history-log-container::-webkit-scrollbar-thumb,
     .view-container::-webkit-scrollbar-thumb,
     .change-list-container::-webkit-scrollbar-thumb {
-      background: rgba(241, 196, 15, 0.4);
+      background: rgba(var(--lx-sky-rgb), 0.4);
       border-radius: 5px;
       border: 2px solid rgba(17, 17, 17, 0.9);
     }
@@ -235,7 +236,7 @@
     .history-log-container::-webkit-scrollbar-thumb:hover,
     .view-container::-webkit-scrollbar-thumb:hover,
     .change-list-container::-webkit-scrollbar-thumb:hover {
-      background: rgba(241, 196, 15, 0.7);
+      background: rgba(var(--lx-sky-rgb), 0.7);
     }
 
     .message-wrapper {
@@ -268,8 +269,8 @@
     }
 
     .message.user {
-      background: linear-gradient(135deg, #f1c40f 0%, #d4ac0d 100%);
-      color: #000;
+      background: linear-gradient(135deg, var(--lx-sky) 0%, #1ab2ff 100%);
+      color: #fff;
       border-bottom-right-radius: 4px;
       font-weight: 500;
     }
@@ -278,17 +279,17 @@
       background: rgba(17, 17, 17, 0.95);
       backdrop-filter: blur(10px);
       color: #e0e0e0;
-      border: 1px solid rgba(241, 196, 15, 0.2);
+      border: 1px solid rgba(var(--lx-sky-rgb), 0.2);
       border-bottom-left-radius: 4px;
     }
 
     .message.assistant h3 {
-      color: #f1c40f;
+      color: var(--lx-sky);
       font-weight: 700;
       font-size: 17px;
       margin: 16px 0 10px 0;
       padding-bottom: 8px;
-      border-bottom: 2px solid rgba(241, 196, 15, 0.4);
+      border-bottom: 2px solid rgba(var(--lx-sky-rgb), 0.4);
     }
 
     .message.assistant h3:first-child {
@@ -297,7 +298,7 @@
 
     .message.assistant hr {
       border: none;
-      border-top: 1px solid rgba(241, 196, 15, 0.3);
+      border-top: 1px solid rgba(var(--lx-sky-rgb), 0.3);
       margin: 16px 0;
     }
 
@@ -314,14 +315,14 @@
 
     .message.assistant th,
     .message.assistant td {
-      border: 1px solid rgba(241, 196, 15, 0.2);
+      border: 1px solid rgba(var(--lx-sky-rgb), 0.2);
       padding: 12px 14px;
       text-align: left;
     }
 
     .message.assistant th {
-      background: rgba(241, 196, 15, 0.2);
-      color: #f1c40f;
+      background: rgba(var(--lx-sky-rgb), 0.2);
+      color: var(--lx-sky);
       font-weight: 700;
       text-transform: uppercase;
       font-size: 12px;
@@ -329,7 +330,7 @@
     }
 
     .message.assistant tbody tr:hover {
-      background: rgba(241, 196, 15, 0.05);
+      background: rgba(var(--lx-sky-rgb), 0.05);
     }
 
     .message.assistant ul,
@@ -344,7 +345,7 @@
     }
 
     .message.assistant strong {
-      color: #f1c40f;
+      color: var(--lx-sky);
       font-weight: 700;
     }
 
@@ -354,13 +355,13 @@
     }
 
     .message.assistant code {
-      background: rgba(241, 196, 15, 0.15);
+      background: rgba(var(--lx-sky-rgb), 0.15);
       padding: 2px 6px;
       border-radius: 4px;
       font-family: "Courier New", monospace;
       font-size: 13px;
-      color: #f1c40f;
-      border: 1px solid rgba(241, 196, 15, 0.3);
+      color: var(--lx-sky);
+      border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
     }
 
     .empty-state {
@@ -378,10 +379,10 @@
 
     .empty-state h2 {
       font-size: 28px;
-      color: #f1c40f;
+      color: var(--lx-sky);
       margin-bottom: 16px;
       font-weight: 700;
-      text-shadow: 0 0 20px rgba(241, 196, 15, 0.3);
+      text-shadow: 0 0 20px rgba(var(--lx-sky-rgb), 0.3);
     }
 
     .empty-state p {
@@ -395,13 +396,13 @@
       align-items: center;
       gap: 10px;
       margin-top: 15px;
-      background: rgba(241, 196, 15, 0.1);
+      background: rgba(var(--lx-sky-rgb), 0.1);
       padding: 11px 18px;
       border-radius: 10px;
-      border: 1px solid rgba(241, 196, 15, 0.3);
+      border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
       font-size: 14px;
-      color: #f1c40f;
-      box-shadow: 0 4px 12px rgba(241, 196, 15, 0.1);
+      color: var(--lx-sky);
+      box-shadow: 0 4px 12px rgba(var(--lx-sky-rgb), 0.1);
     }
 
     .typing-wrapper {
@@ -415,7 +416,7 @@
       backdrop-filter: blur(10px);
       border-radius: 16px;
       border-bottom-left-radius: 4px;
-      border: 1px solid rgba(241, 196, 15, 0.2);
+      border: 1px solid rgba(var(--lx-sky-rgb), 0.2);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     }
 
@@ -431,10 +432,10 @@
     .typing-dots span {
       width: 10px;
       height: 10px;
-      background: #f1c40f;
+      background: var(--lx-sky);
       border-radius: 50%;
       animation: typing 1.4s infinite;
-      box-shadow: 0 0 8px rgba(241, 196, 15, 0.5);
+      box-shadow: 0 0 8px rgba(var(--lx-sky-rgb), 0.5);
     }
 
     .typing-dots span:nth-child(2) {
@@ -464,9 +465,9 @@
     .input-container {
       background: rgba(17, 17, 17, 0.98);
       backdrop-filter: blur(20px);
-      border-top: 2px solid rgba(241, 196, 15, 0.2);
+      border-top: 2px solid rgba(var(--lx-sky-rgb), 0.2);
       padding: 24px 32px;
-      box-shadow: 0 -4px 20px rgba(241, 196, 15, 0.1);
+      box-shadow: 0 -4px 20px rgba(var(--lx-sky-rgb), 0.1);
     }
 
     .input-wrapper {
@@ -485,10 +486,10 @@
       padding: 8px 16px;
       border-radius: 12px;
       background: rgba(0, 0, 0, 0.6);
-      border: 2px solid rgba(241, 196, 15, 0.3);
-      color: #f1c40f;
+      border: 2px solid rgba(var(--lx-sky-rgb), 0.3);
+      color: var(--lx-sky);
       resize: none;
-      font-family: "Montserrat", sans-serif;
+      font-family: var(--lx-font-body), "Montserrat", sans-serif;
       font-size: 15px;
       line-height: 1.5;
       transition: all 0.3s;
@@ -496,9 +497,9 @@
 
     .input-wrapper textarea:focus {
       outline: none;
-      border-color: rgba(241, 196, 15, 0.6);
+      border-color: rgba(var(--lx-sky-rgb), 0.6);
       background: rgba(0, 0, 0, 0.8);
-      box-shadow: 0 0 20px rgba(241, 196, 15, 0.2);
+      box-shadow: 0 0 20px rgba(var(--lx-sky-rgb), 0.2);
     }
 
     .input-wrapper textarea::placeholder {
@@ -506,8 +507,8 @@
     }
 
     .send-btn {
-      background: linear-gradient(135deg, #f1c40f 0%, #d4ac0d 100%);
-      color: #000;
+      background: linear-gradient(135deg, var(--lx-sky) 0%, #1ab2ff 100%);
+      color: #fff;
       border: none;
       padding: 19px 25px;
       border-radius: 12px;
@@ -515,15 +516,15 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.3s;
-      box-shadow: 0 4px 16px rgba(241, 196, 15, 0.4);
+      box-shadow: 0 4px 16px rgba(var(--lx-sky-rgb), 0.4);
       text-transform: uppercase;
       letter-spacing: 1px;
     }
 
     .send-btn:hover {
       transform: translateY(-3px);
-      box-shadow: 0 6px 24px rgba(241, 196, 15, 0.6);
-      background: linear-gradient(135deg, #ffd93d 0%, #f1c40f 100%);
+      box-shadow: 0 6px 24px rgba(var(--lx-sky-rgb), 0.6);
+      background: linear-gradient(135deg, #6ddbff 0%, var(--lx-sky) 100%);
     }
 
     .send-btn:active {
@@ -534,12 +535,12 @@
       opacity: 0.5;
       cursor: not-allowed;
       transform: none;
-      box-shadow: 0 4px 16px rgba(241, 196, 15, 0.2);
+      box-shadow: 0 4px 16px rgba(var(--lx-sky-rgb), 0.2);
     }
 
     .spinner {
-      border: 3px solid rgba(0, 0, 0, 0.3);
-      border-top-color: #000;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #fff;
       border-radius: 50%;
       width: 20px;
       height: 20px;
@@ -629,14 +630,15 @@
     .login-page-content h1 {
       font-size: 2rem;
       font-weight: 700;
-      color: #f1c40f;
+      font-family: var(--lx-font-heading), serif;
+      color: var(--lx-sky);
       margin: 0 0 1rem 0;
       letter-spacing: 2px;
     }
 
     .login-page-content>p {
       font-size: 1rem;
-      color: #aaa;
+      color: var(--lx-text-muted);
       margin: 0 0 2rem 0;
     }
 
@@ -651,7 +653,8 @@
     .login-form-card h2 {
       font-size: 2.5rem;
       font-weight: 800;
-      color: #f1c40f;
+      font-family: var(--lx-font-heading), serif;
+      color: var(--lx-sky);
       margin: 0 0 2rem 0;
       letter-spacing: 1px;
       text-transform: uppercase;
@@ -666,7 +669,7 @@
       display: block;
       font-size: 1rem;
       font-weight: 600;
-      color: #f1c40f;
+      color: var(--lx-text);
       margin-bottom: 0.75rem;
     }
 
@@ -678,14 +681,14 @@
       color: #fff;
       border: 1px solid #444;
       border-radius: 6px;
-      font-family: "Montserrat", sans-serif;
+      font-family: var(--lx-font-body), "Montserrat", sans-serif;
       transition: border-color 0.3s ease;
     }
 
     .login-form-group input[type="email"]:focus {
       outline: none;
-      border-color: #f1c40f;
-      box-shadow: 0 0 0 2px rgba(241, 196, 15, 0.1);
+      border-color: var(--lx-sky);
+      box-shadow: 0 0 0 2px rgba(var(--lx-sky-rgb), 0.1);
     }
 
     .login-form-group input[type="email"]::placeholder {
@@ -714,7 +717,7 @@
     }
 
     .login-email-status .status-icon.checking {
-      background-color: #3498db;
+      background-color: var(--lx-sky);
       animation: pulse 1.5s infinite;
     }
 
@@ -742,8 +745,8 @@
       padding: 0.875rem;
       font-size: 1rem;
       font-weight: 700;
-      background-color: #d4ac0d;
-      color: #000;
+      background-color: var(--lx-sky);
+      color: #fff;
       border: none;
       border-radius: 6px;
       cursor: pointer;
@@ -753,8 +756,8 @@
     }
 
     .login-btn:hover:not(:disabled) {
-      background-color: #f1c40f;
-      box-shadow: 0 4px 12px rgba(241, 196, 15, 0.3);
+      background-color: var(--lx-btn-bg-hover);
+      box-shadow: 0 4px 12px rgba(var(--lx-sky-rgb), 0.3);
     }
 
     .login-btn:disabled {
@@ -789,7 +792,7 @@
       top: 80px;
       left: 350px;
       background-color: rgb(26, 26, 26);
-      border: 1px solid rgba(241, 196, 15, 0.4);
+      border: 1px solid rgba(var(--lx-sky-rgb), 0.4);
       border-radius: 8px;
       padding: 12px;
       min-width: auto;
@@ -877,7 +880,7 @@
     .glass-panel {
       background: rgba(26, 26, 26, 0.8);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(241, 196, 15, 0.2);
+      border: 1px solid rgba(var(--lx-sky-rgb), 0.2);
       border-radius: 12px;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
       flex-shrink: 0;
@@ -907,7 +910,7 @@
       letter-spacing: 1px;
       color: #888;
       background: rgba(0, 0, 0, 0.5);
-      border-bottom: 2px solid rgba(241, 196, 15, 0.25);
+      border-bottom: 2px solid rgba(var(--lx-sky-rgb), 0.25);
       position: sticky;
       top: 0;
       z-index: 1;
@@ -925,12 +928,12 @@
     }
 
     .ledger-row:hover {
-      background: rgba(241, 196, 15, 0.06);
+      background: rgba(var(--lx-sky-rgb), 0.06);
     }
 
     .ledger-row.expanded {
-      background: rgba(241, 196, 15, 0.07);
-      border-top: 1px solid rgba(241, 196, 15, 0.2);
+      background: rgba(var(--lx-sky-rgb), 0.07);
+      border-top: 1px solid rgba(var(--lx-sky-rgb), 0.2);
     }
 
     .status-badge {
@@ -945,9 +948,9 @@
     }
 
     .status-pending {
-      background: rgba(241, 196, 15, 0.15);
-      color: #f1c40f;
-      border: 1px solid rgba(241, 196, 15, 0.3);
+      background: rgba(var(--lx-sky-rgb), 0.15);
+      color: var(--lx-sky);
+      border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
     }
 
     .status-approved {
@@ -957,9 +960,9 @@
     }
 
     .status-edited {
-      background: rgba(52, 152, 219, 0.15);
-      color: #3498db;
-      border: 1px solid rgba(52, 152, 219, 0.3);
+      background: rgba(var(--lx-sky-rgb), 0.15);
+      color: var(--lx-sky);
+      border: 1px solid rgba(var(--lx-sky-rgb), 0.35);
     }
 
     .status-deleted {
@@ -1001,31 +1004,31 @@
     }
 
     .stat-value {
-      color: #f1c40f;
+      color: var(--lx-sky);
       font-weight: 700;
       font-size: 18px;
     }
 
     .category-tag {
       padding: 4px 8px;
-      background: rgba(241, 196, 15, 0.1);
+      background: rgba(var(--lx-sky-rgb), 0.1);
       border-radius: 4px;
       font-size: 12px;
-      color: #f1c40f;
+      color: var(--lx-sky);
     }
 
     .audit-details {
       padding: 20px;
       background: rgba(0, 0, 0, 0.3);
       border-radius: 0 0 8px 8px;
-      border-left: 3px solid #f1c40f;
+      border-left: 3px solid var(--lx-sky);
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 20px;
     }
 
     .audit-section h4 {
-      color: #f1c40f;
+      color: var(--lx-sky);
       font-size: 12px;
       margin-bottom: 8px;
       text-transform: uppercase;
@@ -1057,7 +1060,7 @@
     }
 
     .filter-select:focus {
-      border-color: #f1c40f;
+      border-color: var(--lx-sky);
     }
 
     /* Modal Styles */
@@ -1103,9 +1106,9 @@
     .cat-client_communication,
     .cat-intake_review,
     .cat-case_strategy {
-      background: rgba(241, 196, 15, 0.15);
-      color: #f1c40f;
-      border: 1px solid rgba(241, 196, 15, 0.3);
+      background: rgba(var(--lx-sky-rgb), 0.15);
+      color: var(--lx-sky);
+      border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
     }
 
     /* --- Row state highlights --- */
@@ -1168,7 +1171,7 @@
         " onclick="event.target.id === 'save-template-modal' && closeSaveTemplateModal()">
       <div style="
           background: #1a1a1a;
-          border: 1px solid rgba(241, 196, 15, 0.4);
+          border: 1px solid rgba(var(--lx-sky-rgb), 0.4);
           border-radius: 12px;
           padding: 32px;
           max-width: 500px;
@@ -1176,7 +1179,7 @@
           box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
         ">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-          <h2 style="color: #f1c40f; font-size: 20px; font-weight: 700; margin: 0;">Save as Template</h2>
+          <h2 style="color: var(--lx-sky); font-size: 20px; font-weight: 700; margin: 0;">Save as Template</h2>
           <button onclick="closeSaveTemplateModal()" style="
                 background: none;
                 border: none;
@@ -1191,50 +1194,50 @@
                 justify-content: center;
               ">×</button>
         </div>
-        <p style="color: #aaa; margin: 0 0 20px 0; font-size: 14px;">Save this message as a template for future use</p>
+        <p style="color: var(--lx-text-muted); margin: 0 0 20px 0; font-size: 14px;">Save this message as a template for future use</p>
         <form onsubmit="saveMsgAsTemplate(event)" style="display: flex; flex-direction: column; gap: 16px;">
           <div>
             <label
-              style="display: block; color: #f1c40f; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Template
+              style="display: block; color: #fff; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Template
               Name *</label>
             <input id="template-name-input" type="text" placeholder="e.g., Demand Letter v1" required style="
                   width: 100%;
                   padding: 10px 12px;
                   background: rgba(0, 0, 0, 0.6);
-                  border: 1px solid rgba(241, 196, 15, 0.3);
+                  border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
                   border-radius: 6px;
-                  color: #f1c40f;
-                  font-family: 'Montserrat', sans-serif;
+                  color: #fff;
+                  font-family: var(--lx-font-body), sans-serif;
                   font-size: 14px;
                   transition: all 0.3s;
-                " onfocus="this.style.borderColor='rgba(241, 196, 15, 0.6)'"
-              onblur="this.style.borderColor='rgba(241, 196, 15, 0.3)'" />
+                " onfocus="this.style.borderColor='rgba(77, 210, 255, 0.6)'"
+              onblur="this.style.borderColor='rgba(77, 210, 255, 0.3)'" />
           </div>
           <div>
             <label
-              style="display: block; color: #f1c40f; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Description
+              style="display: block; color: #fff; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Description
               *</label>
             <textarea id="template-description-input" placeholder="Brief description of this template" required style="
                   width: 100%;
                   padding: 10px 12px;
                   background: rgba(0, 0, 0, 0.6);
-                  border: 1px solid rgba(241, 196, 15, 0.3);
+                  border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
                   border-radius: 6px;
-                  color: #f1c40f;
-                  font-family: 'Montserrat', sans-serif;
+                  color: #fff;
+                  font-family: var(--lx-font-body), sans-serif;
                   font-size: 14px;
                   resize: vertical;
                   min-height: 80px;
                   transition: all 0.3s;
-                " onfocus="this.style.borderColor='rgba(241, 196, 15, 0.6)'"
-              onblur="this.style.borderColor='rgba(241, 196, 15, 0.3)'"></textarea>
+                " onfocus="this.style.borderColor='rgba(77, 210, 255, 0.6)'"
+              onblur="this.style.borderColor='rgba(77, 210, 255, 0.3)'"></textarea>
           </div>
           <div id="template-modal-message" style="font-size: 14px; text-align: center; display: none;"></div>
           <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px;">
             <button type="button" onclick="closeSaveTemplateModal()" style="
-                  background: rgba(241, 196, 15, 0.1);
-                  color: #f1c40f;
-                  border: 1px solid rgba(241, 196, 15, 0.3);
+                  background: rgba(var(--lx-sky-rgb), 0.1);
+                  color: var(--lx-sky);
+                  border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
                   padding: 10px 20px;
                   border-radius: 6px;
                   font-weight: 600;
@@ -1243,8 +1246,8 @@
                   font-size: 14px;
                 ">Cancel</button>
             <button id="save-template-btn" type="submit" style="
-                  background: #f1c40f;
-                  color: #000;
+                  background: var(--lx-sky);
+                  color: #fff;
                   border: none;
                   padding: 10px 20px;
                   border-radius: 6px;
@@ -1273,7 +1276,7 @@
         " onclick="event.target.id === 'delete-template-modal' && closeDeleteTemplateModal()">
       <div style="
           background: #1a1a1a;
-          border: 1px solid rgba(241, 196, 15, 0.4);
+          border: 1px solid rgba(var(--lx-sky-rgb), 0.4);
           border-radius: 12px;
           padding: 32px;
           max-width: 400px;
@@ -1281,7 +1284,7 @@
           box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
         ">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-          <h2 style="color: #f1c40f; font-size: 20px; font-weight: 700; margin: 0;">Delete Template</h2>
+          <h2 style="color: var(--lx-sky); font-size: 20px; font-weight: 700; margin: 0;">Delete Template</h2>
           <button onclick="closeDeleteTemplateModal()" style="
                 background: none;
                 border: none;
@@ -1302,9 +1305,9 @@
           style="font-size: 14px; text-align: center; margin-bottom: 20px; display: none;"></div>
         <div style="display: flex; gap: 12px; justify-content: flex-end;">
           <button type="button" onclick="closeDeleteTemplateModal()" style="
-                background: rgba(241, 196, 15, 0.1);
-                color: #f1c40f;
-                border: 1px solid rgba(241, 196, 15, 0.3);
+                background: rgba(var(--lx-sky-rgb), 0.1);
+                color: var(--lx-sky);
+                border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
                 padding: 10px 20px;
                 border-radius: 6px;
                 font-weight: 600;
@@ -1346,7 +1349,7 @@
                   padding: 4px 10px;
                   border-radius: 6px;
                   transition: all 0.3s;
-                  color: #f1c40f;
+                  color: var(--lx-sky);
                   font-size: 12px;
                   font-weight: 600;
                 " onclick="toggleActiveUsersPopover()" title="Active users on this tool">
@@ -1366,12 +1369,12 @@
       </div>
       <div class="header-right" style="display: flex; align-items: center; gap: 16px;">
         <button class="new-chat-btn" @click="currentView = currentView === 'chat' ? 'ledger' : 'chat'"
-          style="display: flex; align-items: center; gap: 8px; background-color: #f1c40f; color: #111; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px;">
+          style="display: flex; align-items: center; gap: 8px; background-color: var(--lx-sky); color: #111; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px;">
           <span x-text="currentView === 'chat' ? 'View Ledger' : 'Back to Chat'"></span>
         </button>
 
         <button class="new-chat-btn" @click="currentView = 'upload_ledger'" x-show="currentView === 'chat'"
-          style="display: flex; align-items: center; gap: 8px; background-color: #f1c40f; color: #111; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px;">
+          style="display: flex; align-items: center; gap: 8px; background-color: var(--lx-sky); color: #111; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px;">
           <span>View Summary ledger</span>
         </button>
 
@@ -1379,7 +1382,7 @@
         <!-- NEW CHAT BUTTON -->
         <button class="new-chat-btn" onclick="startNewChat()"
           :style="currentView === 'chat' ? 'display:flex; flex-direction:row; align-items:center; gap:8px;' : 'display:none;'"
-          style="background-color: rgba(241,196,15,0.1); color: #f1c40f; border: 1px solid #f1c40f; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px; white-space: nowrap; flex-shrink: 0;"
+          style="background-color: rgba(241,196,15,0.1); color: var(--lx-sky); border: 1px solid var(--lx-sky); padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px; white-space: nowrap; flex-shrink: 0;"
           title="Start a new conversation">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round"
@@ -1392,7 +1395,7 @@
         <!-- MENU ICON -->
         <button style="background: none; border: none; cursor: pointer; padding: 8px; position: relative;"
           onclick="toggleUserMenu()" title="User menu" x-show="currentView === 'chat'">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f1c40f" stroke-width="2"
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--lx-sky)" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <line x1="4" y1="6" x2="20" y2="6"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -1456,18 +1459,18 @@
         <!-- Ledger File History -->
         <div class="glass-panel" style="display: flex; flex-direction: column; overflow: hidden; margin-bottom: 24px;">
           <div class="filter-bar"
-            style="background: rgba(241, 196, 15, 0.05); border-bottom: 1px solid rgba(241, 196, 15, 0.1);">
+            style="background: rgba(var(--lx-sky-rgb), 0.05); border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.1);">
             <h3
-              style="color: #f1c40f; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">
+              style="color: var(--lx-sky); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">
               Ledger File History</h3>
             <button @click="showUploadFileModal = true"
-              style="margin-left: auto; background: rgba(241,196,15,0.15); color: #f1c40f; border: 1px solid rgba(241,196,15,0.4); padding: 7px 16px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; letter-spacing: 0.5px;">
+              style="margin-left: auto; background: rgba(241,196,15,0.15); color: var(--lx-sky); border: 1px solid rgba(241,196,15,0.4); padding: 7px 16px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; letter-spacing: 0.5px;">
               Upload file</button>
           </div>
           <div class="ledger-table-container" style="margin: 0; max-height: 240px; overflow-y: auto; overflow-x: auto;">
             <div x-show="loadingUploadRuns" style="padding: 40px; text-align: center;">
               <span class="spinner" style="width: 24px; height: 24px; border-width: 3px;"></span>
-              <p style="margin-top: 12px; color: #f1c40f; font-size: 12px;">Fetching file history...</p>
+              <p style="margin-top: 12px; color: var(--lx-sky); font-size: 12px;">Fetching file history...</p>
             </div>
 
             <div x-show="!loadingUploadRuns && uploadLedgerRuns.length === 0"
@@ -1494,14 +1497,14 @@
               <tbody>
                 <template x-for="(run, index) in uploadLedgerRuns" :key="run.run_id">
                   <tr class="ledger-row" @click="selectUploadRun(run.run_id)"
-                    :style="currentUploadLedgerId === run.run_id ? 'background: rgba(241,196,15,0.12); border-left: 4px solid #f1c40f;' : 'cursor: pointer;'">
-                    <td style="font-weight: 600; font-size: 13px; color: #f1c40f; text-align: center;"
+                    :style="currentUploadLedgerId === run.run_id ? 'background: rgba(241,196,15,0.12); border-left: 4px solid var(--lx-sky);' : 'cursor: pointer;'">
+                    <td style="font-weight: 600; font-size: 13px; color: var(--lx-sky); text-align: center;"
                       x-text="index + 1"></td>
                     <td style="font-size: 12px; color: #ccc;" x-text="run.user_email"></td>
                     <td style="font-size: 12px; color: #eee; font-weight: 500;">
                       <div style="display: flex; align-items: center; gap: 8px;">
                         <span x-show="currentUploadLedgerId === run.run_id"
-                          style="color: #f1c40f; font-size: 10px;">▶</span>
+                          style="color: var(--lx-sky); font-size: 10px;">▶</span>
                         <span x-text="run.petition_filename"></span>
                       </div>
                     </td>
@@ -1532,15 +1535,15 @@
           <!-- Section 2: Upload Ledger Table -->
           <div class="glass-panel" style="display: flex; flex-direction: column; overflow: hidden;">
             <div
-              style="padding: 12px 16px; border-bottom: 1px solid rgba(241, 196, 15, 0.1); background: rgba(241, 196, 15, 0.05);">
+              style="padding: 12px 16px; border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.1); background: rgba(var(--lx-sky-rgb), 0.05);">
               <h3
-                style="color: #f1c40f; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">
+                style="color: var(--lx-sky); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">
                 Generated file entries</h3>
             </div>
             <!-- Filter Bar for Uploads (Only role filter as requested) -->
             <div class="filter-bar" style="flex-wrap: nowrap; align-items: center; gap: 8px;">
               <select x-model="uploadFilters.assigned_role" class="filter-select"
-                style="background:#1a1a1a; border:1px solid rgba(241,196,15,0.4); color:#f1c40f; padding:6px 8px; border-radius:6px; font-size:12px; font-weight:600; outline:none; cursor:pointer;">
+                style="background:#1a1a1a; border:1px solid rgba(241,196,15,0.4); color:var(--lx-sky); padding:6px 8px; border-radius:6px; font-size:12px; font-weight:600; outline:none; cursor:pointer;">
                 <option value="">ALL</option>
                 <option value="paralegal">Paralegal</option>
                 <option value="lead_attorney">Lead Attorney</option>
@@ -1550,7 +1553,7 @@
             <div class="ledger-table-container" style="margin: 0; max-height: 520px; overflow-x: auto;">
               <div x-show="loadingUploadLedger" style="padding: 80px; text-align: center;">
                 <span class="spinner" style="width: 40px; height: 40px; border-width: 4px;"></span>
-                <p style="margin-top: 16px; color: #f1c40f; font-size: 14px;">Loading Entries...</p>
+                <p style="margin-top: 16px; color: var(--lx-sky); font-size: 14px;">Loading Entries...</p>
               </div>
 
               <table class="ledger-table" x-show="!loadingUploadLedger" style="table-layout: auto; min-width: 1000px;">
@@ -1567,12 +1570,12 @@
                 <tbody>
                   <template x-for="(entry, index) in filteredUploadEntries" :key="entry.id">
                     <tr class="ledger-row" style="background: transparent;">
-                      <td style="font-weight: 600; font-size: 13px; color: #f1c40f;" x-text="index + 1"></td>
+                      <td style="font-weight: 600; font-size: 13px; color: var(--lx-sky);" x-text="index + 1"></td>
                       <td style="font-weight: 500; font-size: 12px; color: #ccc;" x-text="entry.assigned_role"></td>
                       <td style="color: #fff; font-size: 13px;">
                         <div x-html="entry.task ? entry.task.replace(/\\n/g, '<br/>') : ''"></div>
                       </td>
-                      <td style="color: #f1c40f; font-weight: 600; font-size: 13px;" x-text="entry.hours"></td>
+                      <td style="color: var(--lx-sky); font-weight: 600; font-size: 13px;" x-text="entry.hours"></td>
                       <td style="color: #ccc; font-size: 12px;" x-text="entry.category"></td>
                       <td style="font-size: 12px; color: #888;"
                         x-text="entry.created_at ? new Date(entry.created_at).toLocaleString() : ''"></td>
@@ -1596,18 +1599,18 @@
         <!-- Ledger Runs History -->
         <div class="glass-panel" style="display: flex; flex-direction: column; overflow: hidden; margin-bottom: 24px;">
           <div class="filter-bar"
-            style="background: rgba(241, 196, 15, 0.05); border-bottom: 1px solid rgba(241, 196, 15, 0.1);">
+            style="background: rgba(var(--lx-sky-rgb), 0.05); border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.1);">
             <h3
-              style="color: #f1c40f; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">
+              style="color: var(--lx-sky); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">
               Ledger Run History</h3>
             <button @click="openUploadModal()"
-              style="margin-left: auto; background: rgba(241,196,15,0.15); color: #f1c40f; border: 1px solid rgba(241,196,15,0.4); padding: 7px 16px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; letter-spacing: 0.5px;">
+              style="margin-left: auto; background: rgba(241,196,15,0.15); color: var(--lx-sky); border: 1px solid rgba(241,196,15,0.4); padding: 7px 16px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; letter-spacing: 0.5px;">
               UPLOAD LEDGER</button>
           </div>
           <div class="ledger-table-container" style="margin: 0; max-height: 240px; overflow-y: auto; overflow-x: auto;">
             <div x-show="loadingRuns" style="padding: 40px; text-align: center;">
               <span class="spinner" style="width: 24px; height: 24px; border-width: 3px;"></span>
-              <p style="margin-top: 12px; color: #f1c40f; font-size: 12px;">Fetching run history...</p>
+              <p style="margin-top: 12px; color: var(--lx-sky); font-size: 12px;">Fetching run history...</p>
             </div>
 
             <div x-show="!loadingRuns && ledgerRuns.length === 0"
@@ -1627,11 +1630,11 @@
               <tbody>
                 <template x-for="run in ledgerRuns" :key="run.run_id">
                   <tr class="ledger-row" @click="selectRun(run.run_id)"
-                    :style="currentLedgerId === run.run_id ? 'background: rgba(241,196,15,0.12); border-left: 4px solid #f1c40f;' : 'cursor: pointer;'">
+                    :style="currentLedgerId === run.run_id ? 'background: rgba(241,196,15,0.12); border-left: 4px solid var(--lx-sky);' : 'cursor: pointer;'">
                     <td style="font-size: 12px; color: #ccc; padding-left: 20px;" x-text="run.user_email"></td>
                     <td style="font-size: 12px; color: #eee; font-weight: 500;">
                       <div style="display: flex; align-items: center; gap: 8px;">
-                        <span x-show="currentLedgerId === run.run_id" style="color: #f1c40f; font-size: 10px;">▶</span>
+                        <span x-show="currentLedgerId === run.run_id" style="color: var(--lx-sky); font-size: 10px;">▶</span>
                         <span x-text="run.source_filename"></span>
                       </div>
                     </td>
@@ -1648,7 +1651,7 @@
           <div class="glass-panel" style="display: flex; flex-direction: column; overflow: hidden;">
             <!-- Filter Bar -->
             <div class="filter-bar"
-              style="flex-wrap: nowrap; align-items: center; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #f1c40f73 #2c2c2c; gap: 8px;">
+              style="flex-wrap: nowrap; align-items: center; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--lx-sky)73 #2c2c2c; gap: 8px;">
               <select class="filter-select" x-model="filters.status" style="flex-shrink:0; cursor: pointer;">
                 <option value="">All Statuses</option>
                 <option value="pending">Pending Review</option>
@@ -1686,7 +1689,7 @@
 
               <!-- Loading indicator for workflow fetch -->
               <span x-show="loadingWorkflow"
-                style="flex-shrink:0; display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#f1c40f;">
+                style="flex-shrink:0; display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--lx-sky);">
                 <span class="spinner" style="width:14px; height:14px; border-width:2px;"></span>
                 Loading...
               </span>
@@ -1706,7 +1709,7 @@
               <!-- Right-side actions: always on same row -->
               <div style="margin-left: auto; display: flex; gap: 8px; flex-shrink:0;">
                 <button x-show="selectedEntries.length > 1" @click="showBulkModal = true"
-                  style="background: rgba(241,196,15,0.15); color: #f1c40f; border: 1px solid rgba(241,196,15,0.4); padding: 7px 16px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; letter-spacing: 0.5px; transition: all 0.2s; white-space:nowrap;"
+                  style="background: rgba(241,196,15,0.15); color: var(--lx-sky); border: 1px solid rgba(241,196,15,0.4); padding: 7px 16px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; letter-spacing: 0.5px; transition: all 0.2s; white-space:nowrap;"
                   @mouseover="$el.style.background='rgba(241,196,15,0.22)'"
                   @mouseout="$el.style.background='rgba(241,196,15,0.15)'">
                   BULK APPROVE
@@ -1724,7 +1727,7 @@
             <div class="ledger-table-container" style="margin: 0; max-height: 520px; overflow-x: auto;">
               <div x-show="loadingLedger" style="padding: 80px; text-align: center;">
                 <span class="spinner" style="width: 40px; height: 40px; border-width: 4px;"></span>
-                <p style="margin-top: 16px; color: #f1c40f; font-size: 14px;">Loading Ledger Entries...</p>
+                <p style="margin-top: 16px; color: var(--lx-sky); font-size: 14px;">Loading Ledger Entries...</p>
               </div>
 
               <table class="ledger-table" x-show="!loadingLedger" style="table-layout: auto; min-width: 2500px;">
@@ -1770,7 +1773,7 @@
                           <p style="font-size: 15px; font-weight: 600; color: #888; margin: 0;">No Entries Match the
                             Selected Status</p>
                           <p style="font-size: 13px; color: #555; margin: 0;">There are no entries with status <span
-                              style="color:#f1c40f; font-weight:700;"
+                              style="color:var(--lx-sky); font-weight:700;"
                               x-text="'&quot;' + filters.status.charAt(0).toUpperCase() + filters.status.slice(1) + '&quot;'"></span>.
                             Try selecting a different status or reset the filters.</p>
                         </div>
@@ -1815,7 +1818,7 @@
                             style="display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; white-space: normal; overflow: hidden; text-overflow: ellipsis; line-height: 1.4;"
                             :title="entry.original_text" x-text="entry.original_text || '—'"></div>
                         </td>
-                        <td style="text-align: center; font-weight: 700; font-size: 14px; color: #f1c40f;"
+                        <td style="text-align: center; font-weight: 700; font-size: 14px; color: var(--lx-sky);"
                           x-text="parseFloat(entry.hours).toFixed(1)"></td>
                         <td>
                           <span class="cat-pill" :class="'cat-' + entry.category"
@@ -1843,9 +1846,9 @@
                               @mouseover="$el.style.background='rgba(46,204,113,0.22)'"
                               @mouseout="$el.style.background='rgba(46,204,113,0.1)'">Approve</button>
                             <button @click="openEditModal(entry)"
-                              style="padding: 4px 10px; border-radius: 5px; border: 1px solid rgba(52,152,219,0.45); background: rgba(52,152,219,0.1); color: #3498db; cursor: pointer; font-size: 11px; font-weight: 600; font-family: inherit; letter-spacing: 0.3px; white-space: nowrap; transition: all 0.2s;"
-                              @mouseover="$el.style.background='rgba(52,152,219,0.22)'"
-                              @mouseout="$el.style.background='rgba(52,152,219,0.1)'">Edit</button>
+                              style="padding: 4px 10px; border-radius: 5px; border: 1px solid rgba(var(--lx-sky-rgb), 0.45); background: rgba(var(--lx-sky-rgb), 0.1); color: var(--lx-sky); cursor: pointer; font-size: 11px; font-weight: 600; font-family: inherit; letter-spacing: 0.3px; white-space: nowrap; transition: all 0.2s;"
+                              @mouseover="$el.style.background='rgba(77, 210, 255, 0.22)'"
+                              @mouseout="$el.style.background='rgba(77, 210, 255, 0.1)'">Edit</button>
                             <button @click="openDeleteModal(entry.id)"
                               style="padding: 4px 10px; border-radius: 5px; border: 1px solid rgba(231,76,60,0.45); background: rgba(231,76,60,0.1); color: #e74c3c; cursor: pointer; font-size: 11px; font-weight: 600; font-family: inherit; letter-spacing: 0.3px; white-space: nowrap; transition: all 0.2s;"
                               @mouseover="$el.style.background='rgba(231,76,60,0.22)'"
@@ -1855,7 +1858,7 @@
                       </tr>
                       <tr x-show="expandedRows.includes(entry.id)" style="background: rgba(0,0,0,0.3);">
                         <td colspan="10" style="padding: 0; border-bottom: 2px solid rgba(241,196,15,0.15);">
-                          <div class="audit-details" style="border-left: 3px solid #f1c40f; margin: 0;">
+                          <div class="audit-details" style="border-left: 3px solid var(--lx-sky); margin: 0;">
                             <div class="audit-section">
                               <h4>Entry Details</h4>
                               <div style="display: flex; flex-direction: column; gap: 6px;">
@@ -1873,7 +1876,7 @@
                                     <template x-for="change in entry.change_history">
                                       <div
                                         style="font-size: 11px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 4px;">
-                                        <span style="color:#f1c40f;" x-text="change.timestamp"></span> —
+                                        <span style="color:var(--lx-sky);" x-text="change.timestamp"></span> —
                                         <span style="color:#fff;" x-text="change.user"></span>:
                                         <span style="color:#aaa;"
                                           x-text="change.field + ' → ' + change.new_value"></span>
@@ -1893,7 +1896,7 @@
                               <h4 style="margin-top: 12px;">Classification</h4>
                               <div style="display: flex; flex-direction: column; gap: 6px;">
                                 <div style="font-size: 12px;"><span style="color:#666;">Category:</span> <span
-                                    style="color:#f1c40f; font-weight:600;"
+                                    style="color:var(--lx-sky); font-weight:600;"
                                     x-text="entry.category.replace(/_/g,' ')"></span></div>
                                 <div style="font-size: 12px;"><span style="color:#666;">Source:</span> <span
                                     style="color:#aaa; text-transform:capitalize;" x-text="entry.source"></span></div>
@@ -1915,7 +1918,7 @@
               @click.self="showBulkModal = false">
 
               <div class="glass-panel relative" style="width: 380px; max-width: 92%; padding: 24px 28px; border-radius: 12px; 
-              text-align: center; border: 1px solid #f1c40f73;
+              text-align: center; border: 1px solid var(--lx-sky)73;
               box-shadow: 0 20px 70px rgba(0,0,0,0.7);">
 
                 <!-- Cross icon (top right) -->
@@ -1925,12 +1928,12 @@
                   ×
                 </button>
 
-                <h3 style="color: #f1c40f; font-size: 19px; font-weight: 700; margin: 0 0 18px;">
+                <h3 style="color: var(--lx-sky); font-size: 19px; font-weight: 700; margin: 0 0 18px;">
                   Bulk Actions
                 </h3>
 
                 <div style="margin-bottom: 22px;">
-                  <span style="background: rgba(241,196,15,0.18); color: #f1c40f; 
+                  <span style="background: rgba(241,196,15,0.18); color: var(--lx-sky); 
                    padding: 6px 18px; border-radius: 999px; font-weight: 600; font-size: 14px;">
                     <span x-text="selectedEntries.length"></span> entries selected
                   </span>
@@ -1965,16 +1968,16 @@
           <!-- <div class="glass-panel" style="display: flex; flex-direction: column; overflow: hidden; margin-top: 24px;"
             x-show="currentLedgerId">
             <div class="filter-bar"
-              style="background: rgba(241, 196, 15, 0.05); border-bottom: 1px solid rgba(241, 196, 15, 0.1);">
+              style="background: rgba(var(--lx-sky-rgb), 0.05); border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.1);">
               <h3
-                style="color: #f1c40f; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">
+                style="color: var(--lx-sky); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">
                 Ledger Audit Results
               </h3>
             </div>
             <div class="ledger-table-container" style="margin: 0; max-height: 520px; overflow-x: auto;">
               <div x-show="loadingAudits" style="padding: 80px; text-align: center;">
                 <span class="spinner" style="width: 40px; height: 40px; border-width: 4px;"></span>
-                <p style="margin-top: 16px; color: #f1c40f; font-size: 14px;">Loading Audit Data...</p>
+                <p style="margin-top: 16px; color: var(--lx-sky); font-size: 14px;">Loading Audit Data...</p>
               </div>
 
               <table class="ledger-table" x-show="!loadingAudits" style="table-layout: auto; min-width: 2500px;">
@@ -2008,7 +2011,7 @@
 
                   <template x-for="audit in auditEntries" :key="audit.entry_id">
                     <tr class="ledger-row">
-                      <td style="text-align: center; font-weight: 700; color: #f1c40f;" x-text="audit.entry_id"></td>
+                      <td style="text-align: center; font-weight: 700; color: var(--lx-sky);" x-text="audit.entry_id"></td>
                       <td style="font-size: 11px; color: #ccc; white-space: normal; line-height: 1.4;"
                         x-text="audit.original_memo"></td>
                       <td style="font-size: 11px; color: #aaa; white-space: normal; line-height: 1.4;"
@@ -2028,7 +2031,7 @@
                       <td style="text-align: center;" x-text="audit.cluster_date"></td>
                       <td style="text-align: center;" x-text="audit.mixed ? 'Yes' : 'No'"></td>
                       <td style="font-size: 12px; color: #eee;" x-text="audit.generated_description"></td>
-                      <td style="text-align: center; font-weight: 700; color: #f1c40f;" x-text="audit.generated_hours">
+                      <td style="text-align: center; font-weight: 700; color: var(--lx-sky);" x-text="audit.generated_hours">
                       </td>
                       <td>
                         <span class="cat-pill" :class="'cat-' + audit.generated_category"
@@ -2046,9 +2049,9 @@
           <div class="glass-panel" style="display: flex; flex-direction: column; overflow: visible; margin-top: 24px;"
             x-show="currentLedgerId">
             <div class="filter-bar"
-              style="background: rgba(241, 196, 15, 0.05); border-bottom: 1px solid rgba(241, 196, 15, 0.1);">
+              style="background: rgba(var(--lx-sky-rgb), 0.05); border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.1);">
               <h3
-                style="color: #f1c40f; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0; display: flex; align-items: center; gap: 8px;">
+                style="color: var(--lx-sky); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0; display: flex; align-items: center; gap: 8px;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                   stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="10"></circle>
@@ -2057,7 +2060,7 @@
                 Edit History Log
               </h3>
               <span
-                style="margin-left: auto; font-size: 11px; background: rgba(241, 196, 15, 0.1); color: #f1c40f; padding: 4px 10px; border-radius: 4px; border: 1px solid rgba(241, 196, 15, 0.2); font-weight: 600;">
+                style="margin-left: auto; font-size: 11px; background: rgba(var(--lx-sky-rgb), 0.1); color: var(--lx-sky); padding: 4px 10px; border-radius: 4px; border: 1px solid rgba(var(--lx-sky-rgb), 0.2); font-weight: 600;">
                 <span x-text="editHistory.total_entries_edited || 0"></span> Entities Modified
               </span>
             </div>
@@ -2066,8 +2069,8 @@
               style="padding: 24px; display: flex; flex-direction: column; gap: 24px; min-height: 0;">
               <div x-show="loadingHistory" style="padding: 40px; text-align: center;">
                 <span class="spinner"
-                  style="width: 32px; height: 32px; border-width: 3px; border-top-color: #f1c40f;"></span>
-                <p style="margin-top: 12px; color: #f1c40f; font-size: 13px;">Retrieving mutation logs...</p>
+                  style="width: 32px; height: 32px; border-width: 3px; border-top-color: var(--lx-sky);"></span>
+                <p style="margin-top: 12px; color: var(--lx-sky); font-size: 13px;">Retrieving mutation logs...</p>
               </div>
 
               <!-- Empty State -->
@@ -2087,10 +2090,10 @@
                     style="background: rgba(255, 255, 255, 0.03); padding: 12px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); display: flex; justify-content: space-between; align-items: center;">
                     <div style="display: flex; align-items: center; gap: 12px;">
                       <div
-                        style="width: 28px; height: 28px; background: #f1c40f; color: #000; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;">
+                        style="width: 28px; height: 28px; background: var(--lx-sky); color: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;">
                         #</div>
                       <span style="color: #eee; font-weight: 700; font-size: 14px;">Entry ID: <span
-                          x-text="entry.entry_id" style="color: #f1c40f;"></span></span>
+                          x-text="entry.entry_id" style="color: var(--lx-sky);"></span></span>
                     </div>
                     <div style="display: flex; gap: 8px; align-items: center;">
                       <span
@@ -2105,18 +2108,18 @@
                     <template x-for="(change, idx) in entry.changes" :key="idx">
                       <div
                         style="padding: 16px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.03); display: flex; align-items: flex-start; gap: 16px; transition: all 0.2s;"
-                        onmouseover="this.style.background='rgba(241, 196, 15, 0.03)'"
+                        onmouseover="this.style.background='rgba(var(--lx-sky-rgb), 0.03)'"
                         onmouseout="this.style.background='transparent'">
 
                         <!-- Timeline Node -->
                         <div
                           style="flex-shrink: 0; position: relative; height: 100%; display: flex; flex-direction: column; align-items: center;">
                           <div
-                            style="width: 36px; height: 36px; background: rgba(241, 196, 15, 0.1); border: 1px solid rgba(241, 196, 15, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #f1c40f; font-weight: 800; font-size: 13px; z-index: 2;">
+                            style="width: 36px; height: 36px; background: rgba(var(--lx-sky-rgb), 0.1); border: 1px solid rgba(var(--lx-sky-rgb), 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--lx-sky); font-weight: 800; font-size: 13px; z-index: 2;">
                             <span x-text="change.edited_by.charAt(0).toUpperCase()"></span>
                           </div>
                           <div x-show="idx < entry.changes.length - 1"
-                            style="position: absolute; top: 36px; bottom: -24px; width: 1px; background: rgba(241, 196, 15, 0.1); z-index: 1;">
+                            style="position: absolute; top: 36px; bottom: -24px; width: 1px; background: rgba(var(--lx-sky-rgb), 0.1); z-index: 1;">
                           </div>
                         </div>
 
@@ -2135,7 +2138,7 @@
                                 x-text="new Date(change.edited_at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })"></span>
                             </div>
                             <div
-                              style="background: rgba(241, 196, 15, 0.15); color: #f1c40f; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase;">
+                              style="background: rgba(var(--lx-sky-rgb), 0.15); color: var(--lx-sky); padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase;">
                               <span x-text="change.field"></span>
                             </div>
                           </div>
@@ -2152,14 +2155,14 @@
                                 x-text="change.old_value || 'None'"></div>
                             </div>
                             <div
-                              style="display: flex; align-items: center; justify-content: center; padding: 0 4px; color: #f1c40f; opacity: 0.5;">
+                              style="display: flex; align-items: center; justify-content: center; padding: 0 4px; color: var(--lx-sky); opacity: 0.5;">
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
                                 <polyline points="12 5 19 12 12 19"></polyline>
                               </svg>
                             </div>
-                            <div style="flex: 1; padding: 10px 14px; background: rgba(241, 196, 15, 0.02);">
+                            <div style="flex: 1; padding: 10px 14px; background: rgba(var(--lx-sky-rgb), 0.02);">
                               <div
                                 style="font-size: 9px; color: #555; text-transform: uppercase; font-weight: 800; letter-spacing: 1px; margin-bottom: 4px;">
                                 Modified</div>
@@ -2193,7 +2196,7 @@
               border: none;
               cursor: pointer;
               padding: 8px;
-              color: #f1c40f;
+              color: var(--lx-sky);
               transition: all 0.3s;
               position: relative;
               display: flex;
@@ -2202,7 +2205,7 @@
               width: 44px;
               height: 44px;
               border-radius: 8px;
-            " onmouseover="this.style.background='rgba(241, 196, 15, 0.1)'" onmouseout="this.style.background='none'"
+            " onmouseover="this.style.background='rgba(var(--lx-sky-rgb), 0.1)'" onmouseout="this.style.background='none'"
           onclick="toggleTemplatesPopover(event)" title="Load template message">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
@@ -2223,7 +2226,7 @@
           bottom: 90px;
           right: 32px;
           background-color: #1a1a1a;
-          border: 1px solid rgba(241, 196, 15, 0.4);
+          border: 1px solid rgba(var(--lx-sky-rgb), 0.4);
           border-radius: 8px;
           padding: 12px;
           min-width: auto;
@@ -2236,8 +2239,8 @@
       <div style="
           padding: 8px 0;
           margin-bottom: 8px;
-          border-bottom: 1px solid rgba(241, 196, 15, 0.3);
-          color: #f1c40f;
+          border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.3);
+          color: var(--lx-sky);
           font-size: 12px;
           font-weight: 600;
         ">Templates</div>
@@ -2251,8 +2254,8 @@
       <div style="
           padding: 8px 0;
           margin-bottom: 8px;
-          border-bottom: 1px solid rgba(241, 196, 15, 0.3);
-          color: #f1c40f;
+          border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.3);
+          color: var(--lx-sky);
           font-size: 12px;
           font-weight: 600;
         ">Active Users</div>
@@ -2265,20 +2268,20 @@
     <div class="modal-backdrop" :style="showEditModal ? 'display: flex;' : 'display: none;'">
       <div class="glass-panel modal-content" style="padding: 32px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-          <h2 style="color: #f1c40f; font-size: 20px; font-weight: 700;">Edit Ledger Entry</h2>
+          <h2 style="color: var(--lx-sky); font-size: 20px; font-weight: 700;">Edit Ledger Entry</h2>
           <button @click="showEditModal = false" class="text-gray-500 text-2xl">×</button>
         </div>
 
         <form @submit.prevent="updateEntry()" class="grid grid-cols-2 gap-6">
           <div class="col-span-1">
-            <label class="block text-xs font-bold text-[#f1c40f] mb-2 uppercase">Date</label>
+            <label class="block text-xs font-bold text-[var(--lx-sky)] mb-2 uppercase">Date</label>
             <input type="date" x-model="editingEntry.date" onclick="this.showPicker()"
               class="login-form-group !mb-0 w-full bg-black border border-[#444] rounded p-2 text-white"
               style="color-scheme: dark; cursor: pointer;">
           </div>
 
           <div class="col-span-1">
-            <label class="block text-xs font-bold text-[#f1c40f] mb-2 uppercase">Assigned Role</label>
+            <label class="block text-xs font-bold text-[var(--lx-sky)] mb-2 uppercase">Assigned Role</label>
             <select x-model="editingEntry.assigned_role"
               class="login-form-group !mb-0 w-full bg-black border border-[#444] rounded p-2 text-white">
               <option value="lead_attorney">Lead Attorney</option>
@@ -2287,17 +2290,17 @@
           </div>
 
           <div class="col-span-2">
-            <label class="block text-xs font-bold text-[#f1c40f] mb-2 uppercase">Description</label>
+            <label class="block text-xs font-bold text-[var(--lx-sky)] mb-2 uppercase">Description</label>
             <textarea x-model="editingEntry.description" rows="3"
               class="login-form-group !mb-0 w-full bg-black border border-[#444] rounded p-2 text-white resize-none"></textarea>
           </div>
           <div class="col-span-1">
-            <label class="block text-xs font-bold text-[#f1c40f] mb-2 uppercase">Hours</label>
+            <label class="block text-xs font-bold text-[var(--lx-sky)] mb-2 uppercase">Hours</label>
             <input type="number" step="0.1" x-model="editingEntry.hours"
               class="login-form-group !mb-0 w-full bg-black border border-[#444] rounded p-2 text-white">
           </div>
           <div class="col-span-1">
-            <label class="block text-xs font-bold text-[#f1c40f] mb-2 uppercase">Category</label>
+            <label class="block text-xs font-bold text-[var(--lx-sky)] mb-2 uppercase">Category</label>
             <select x-model="editingEntry.category"
               class="login-form-group !mb-0 w-full bg-black border border-[#444] rounded p-2 text-white">
               <option value="medical_records">Medical Records</option>
@@ -2314,7 +2317,7 @@
           </div>
 
           <div class="col-span-2 flex gap-4 mt-4">
-            <button type="submit" class="login-btn flex-1 !bg-[#f1c40f] flex items-center justify-center gap-2">
+            <button type="submit" class="login-btn flex-1 !bg-[var(--lx-sky)] flex items-center justify-center gap-2">
               <span x-show="isSaving" class="spinner" style="width: 14px; height: 14px; border-width: 2px;"></span>
               <span x-text="isSaving ? 'Saving...' : 'Save Changes'"></span>
             </button>
@@ -2327,23 +2330,23 @@
     <div class="modal-backdrop" :style="showUploadModal ? 'display: flex;' : 'display: none;'">
       <div class="glass-panel modal-content" style="padding: 32px; max-width: 500px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-          <h2 style="color: #f1c40f; font-size: 20px; font-weight: 700;">Upload Legal Ledger</h2>
+          <h2 style="color: var(--lx-sky); font-size: 20px; font-weight: 700;">Upload Legal Ledger</h2>
           <button @click="showUploadModal = false" class="text-gray-500 text-2xl">×</button>
         </div>
 
         <form @submit.prevent="runGeneration()" class="flex flex-col gap-6">
           <div>
-            <label class="block text-xs font-bold text-[#f1c40f] mb-2 uppercase">File</label>
+            <label class="block text-xs font-bold text-[var(--lx-sky)] mb-2 uppercase">File</label>
             <input type="file" @change="uploadFile = $event.target.files[0]" required accept=".xlsx,.xls"
               class="w-full bg-black border border-[#444] rounded p-2 text-white">
           </div>
           <div x-show="isGenerating" class="text-center p-4">
             <span class="spinner"></span>
-            <p class="mt-2 text-[#f1c40f]">AI is processing the ledger...</p>
+            <p class="mt-2 text-[var(--lx-sky)]">AI is processing the ledger...</p>
           </div>
 
           <button x-show="!isGenerating" type="submit"
-            class="login-btn w-full !bg-[#f1c40f] !text-black !font-bold">UPLOAD</button>
+            class="login-btn w-full !bg-[var(--lx-sky)] !text-white !font-bold">UPLOAD</button>
         </form>
       </div>
     </div>
@@ -2375,40 +2378,40 @@
     <div class="modal-backdrop" :style="showUploadFileModal ? 'display: flex;' : 'display: none;'">
       <div class="glass-panel modal-content" style="padding: 32px; max-width: 500px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-          <h2 style="color: #f1c40f; font-size: 20px; font-weight: 700;">Upload File</h2>
+          <h2 style="color: var(--lx-sky); font-size: 20px; font-weight: 700;">Upload File</h2>
           <button @click="showUploadFileModal = false" class="text-gray-500 text-2xl" type="button">×</button>
         </div>
 
         <form @submit.prevent="runUploadGeneration()" class="flex flex-col gap-6">
           <div>
-            <label class="block text-xs font-bold text-[#f1c40f] mb-2 uppercase">Petition File (<span
+            <label class="block text-xs font-bold text-[var(--lx-sky)] mb-2 uppercase">Petition File (<span
                 style="color:#fff;text-transform:none">PDF</span>)</label>
             <input type="file" @change="uploadPetitionFile = $event.target.files[0]" required accept=".pdf,.doc,.docx"
               class="w-full bg-black border border-[#444] rounded p-2 text-white">
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#f1c40f] mb-2 uppercase">Exhibits File (<span
+            <label class="block text-xs font-bold text-[var(--lx-sky)] mb-2 uppercase">Exhibits File (<span
                 style="color:#fff;text-transform:none">PDF</span>)</label>
             <input type="file" @change="uploadExhibitsFile = $event.target.files[0]" required accept=".pdf,.doc,.docx"
               class="w-full bg-black border border-[#444] rounded p-2 text-white">
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#f1c40f] mb-2 uppercase">Paralegal Entries</label>
+            <label class="block text-xs font-bold text-[var(--lx-sky)] mb-2 uppercase">Paralegal Entries</label>
             <input type="number" x-model="uploadParalegalEntries" required
               class="w-full bg-black border border-[#444] rounded p-2 text-white">
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#f1c40f] mb-2 uppercase">Total Paralegal Hours</label>
+            <label class="block text-xs font-bold text-[var(--lx-sky)] mb-2 uppercase">Total Paralegal Hours</label>
             <input type="number" x-model="uploadTotalParalegalHours" required step="0.1"
               class="w-full bg-black border border-[#444] rounded p-2 text-white">
           </div>
           <div x-show="isUploadGenerating" class="text-center p-4">
             <span class="spinner"></span>
-            <p class="mt-2 text-[#f1c40f]">Uploading and regenerating...</p>
+            <p class="mt-2 text-[var(--lx-sky)]">Uploading and regenerating...</p>
           </div>
 
           <button x-show="!isUploadGenerating" type="submit"
-            class="login-btn w-full !bg-[#f1c40f] !text-black !font-bold">UPLOAD</button>
+            class="login-btn w-full !bg-[var(--lx-sky)] !text-white !font-bold">UPLOAD</button>
         </form>
       </div>
     </div>
@@ -2417,7 +2420,7 @@
   </div>
 
   <script>
-    const API_BASE_URL = window.location.origin;
+    const API_BASE_URL = ' https://unpossessable-marylee-unsnobbish.ngrok-free.dev';
     let threadId = null;
     let isProcessing = false;
     let currentMessageToSave = ""; // Store message for saving as template
@@ -2597,7 +2600,7 @@
         saveBtn.style.cssText = `
             background: none;
             border: none;
-            color: #f1c40f;
+            color: var(--lx-sky);
             cursor: pointer;
             padding: 4px 8px;
             border-radius: 4px;
@@ -2608,7 +2611,7 @@
           `;
         saveBtn.title = "Save this message as template";
         saveBtn.innerHTML = "💾";
-        saveBtn.onmouseover = function () { this.style.background = "rgba(241, 196, 15, 0.2)"; };
+        saveBtn.onmouseover = function () { this.style.background = "rgba(var(--lx-sky-rgb), 0.2)"; };
         saveBtn.onmouseout = function () { this.style.background = "none"; };
         saveBtn.onclick = function (e) {
           e.stopPropagation();
@@ -3644,13 +3647,13 @@
               usersList.innerHTML = data.map(user => `
                   <div style="
                     padding: 10px 8px;
-                    border-bottom: 1px solid rgba(241, 196, 15, 0.2);
+                    border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.2);
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
                     gap: 16px;
                   ">
-                    <span style="color: #f1c40f; font-weight: 500; flex: 1;">${user.email}</span>
+                    <span style="color: var(--lx-sky); font-weight: 500; flex: 1;">${user.email}</span>
                     <span style="color: #aaa; font-size: 12px; white-space: nowrap; flex-shrink: 0;">${formatLastActive(user.last_active)}</span>
                   </div>
                 `).join("");
@@ -3752,7 +3755,7 @@
         saveBtn.disabled = true;
         saveBtn.textContent = "Saving...";
         messageDiv.style.display = "block";
-        messageDiv.style.color = "#f1c40f";
+        messageDiv.style.color = "var(--lx-sky)";
         messageDiv.textContent = "Saving...";
 
         const token = localStorage.getItem("jwtvicp");
@@ -3825,7 +3828,7 @@
             <div
               style="
                 padding: 12px 8px;
-                border-bottom: 1px solid rgba(241, 196, 15, 0.2);
+                border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.2);
                 display: flex;
                 justify-content: space-between;
                 align-items: flex-start;
@@ -3833,7 +3836,7 @@
                 transition: all 0.2s;
                 border-radius: 4px;
               "
-              onmouseover="this.style.background='rgba(241, 196, 15, 0.1)'"
+              onmouseover="this.style.background='rgba(var(--lx-sky-rgb), 0.1)'"
               onmouseout="this.style.background='transparent'"
             >
               <div
@@ -3843,7 +3846,7 @@
                   cursor: pointer;
                 "
               >
-                <div style="color: #f1c40f; font-weight: 600; font-size: 13px;">${escapeHtml(template.name)}</div>
+                <div style="color: var(--lx-sky); font-weight: 600; font-size: 13px;">${escapeHtml(template.name)}</div>
                 <div style="color: #888; font-size: 12px; margin-top: 4px;">${escapeHtml(template.description)}</div>
               </div>
               <button
@@ -3943,7 +3946,7 @@
         deleteBtn.disabled = true;
         deleteBtn.textContent = "Deleting...";
         messageDiv.style.display = "block";
-        messageDiv.style.color = "#f1c40f";
+        messageDiv.style.color = "var(--lx-sky)";
         messageDiv.textContent = "Deleting...";
 
         const token = localStorage.getItem("jwtvicp");

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth lx-sky">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,17 +15,14 @@
       defer
       src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
     ></script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="/static/css/common-sky-typography.css" />
 
     <style>
       body,
       html {
-        font-family: "Montserrat", sans-serif;
+        font-family: var(--lx-font-body), "Montserrat", sans-serif;
         background: radial-gradient(circle at top, #05101a, #000000 70%);
-        color: #4dd2ff;
+        color: var(--lx-text);
       }
 
       /* Scrollbar styling */
@@ -38,17 +35,17 @@
       }
 
       ::-webkit-scrollbar-thumb {
-        background: #4dd2ff;
+        background: var(--lx-sky);
         border-radius: 5px;
       }
 
       ::-webkit-scrollbar-thumb:hover {
-        background: #4dd2ff;
+        background: var(--lx-sky);
       }
 
       /* Firefox scrollbar */
       * {
-        scrollbar-color: #4dd2ff #1a1a1a;
+        scrollbar-color: var(--lx-sky) #1a1a1a;
         scrollbar-width: thin;
       }
 
@@ -65,7 +62,7 @@
         background-color: rgba(17, 17, 17, 0.95);
         border-radius: 16px;
         border: 1px solid #333;
-        box-shadow: 0 8px 32px rgba(77, 210, 255, 0.06);
+        box-shadow: 0 8px 32px rgba(var(--lx-sky-rgb), 0.06);
         backdrop-filter: blur(10px);
       }
 
@@ -88,8 +85,8 @@
       }
 
       .spinner {
-        border: 4px solid rgba(77, 210, 255, 0.2);
-        border-top: 4px solid #4dd2ff;
+        border: 4px solid rgba(var(--lx-sky-rgb), 0.2);
+        border-top: 4px solid var(--lx-sky);
         border-radius: 50%;
         width: 50px;
         height: 50px;
@@ -106,7 +103,7 @@
       }
 
       .loader-text {
-        color: #4dd2ff;
+        color: var(--lx-sky);
         margin-top: 20px;
         font-size: 18px;
         font-weight: 600;
@@ -114,8 +111,8 @@
 
       /* Small spinner for chat send button */
       .spinner-small {
-        border: 2px solid rgba(0, 0, 0, 0.2);
-        border-top: 2px solid #000;
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        border-top: 2px solid #fff;
         border-radius: 50%;
         width: 16px;
         height: 16px;
@@ -151,13 +148,13 @@
       }
 
       .chat-message.user .chat-message-bubble {
-        background-color: #4dd2ff;
+        background-color: var(--lx-sky);
         color: #000;
       }
 
       .chat-message.bot .chat-message-bubble {
         background-color: #2b2b2b;
-        color: #4dd2ff;
+        color: var(--lx-sky);
       }
 
       .chat-window-input {
@@ -175,7 +172,7 @@
         background-color: #0a0a0a;
         border: 1px solid #2b2b2b;
         border-radius: 6px;
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-family: "Montserrat", sans-serif;
         font-size: 14px;
         resize: none;
@@ -187,8 +184,8 @@
       .chat-window-input input:focus,
       .chat-window-input textarea:focus {
         outline: none;
-        border-color: #4dd2ff;
-        box-shadow: 0 0 8px rgba(77, 210, 255, 0.2);
+        border-color: var(--lx-sky);
+        box-shadow: 0 0 8px rgba(var(--lx-sky-rgb), 0.2);
       }
 
       /* Analysis content formatting */
@@ -202,19 +199,19 @@
 
       #explanation-text h1 {
         font-size: 24px;
-        color: #4dd2ff;
+        color: var(--lx-sky);
       }
 
       #explanation-text h2 {
         font-size: 20px;
-        color: #4dd2ff;
-        border-bottom: 2px solid rgba(77, 210, 255, 0.3);
+        color: var(--lx-sky);
+        border-bottom: 2px solid rgba(var(--lx-sky-rgb), 0.3);
         padding-bottom: 8px;
       }
 
       #explanation-text h3 {
         font-size: 16px;
-        color: #4dd2ff;
+        color: var(--lx-sky);
       }
 
       #explanation-text p {
@@ -236,7 +233,7 @@
       }
 
       #explanation-text strong {
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-weight: 600;
       }
 
@@ -246,16 +243,16 @@
       }
 
       #explanation-text code {
-        background-color: rgba(77, 210, 255, 0.1);
+        background-color: rgba(var(--lx-sky-rgb), 0.1);
         padding: 2px 6px;
         border-radius: 4px;
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-family: "Courier New", monospace;
         font-size: 14px;
       }
 
       #explanation-text blockquote {
-        border-left: 4px solid #4dd2ff;
+        border-left: 4px solid var(--lx-sky);
         margin-left: 0;
         padding-left: 16px;
         color: #b0b0b0;
@@ -265,7 +262,7 @@
       /* Analysis bubble styling for chat */
       .analysis-bubble {
         background-color: rgba(17, 17, 17, 0.95);
-        border-left: 4px solid #4dd2ff;
+        border-left: 4px solid var(--lx-sky);
         padding: 16px;
         border-radius: 8px;
         max-width: 100%;
@@ -282,19 +279,19 @@
 
       .analysis-bubble h1 {
         font-size: 22px;
-        color: #4dd2ff;
+        color: var(--lx-sky);
       }
 
       .analysis-bubble h2 {
         font-size: 18px;
-        color: #4dd2ff;
-        border-bottom: 2px solid rgba(77, 210, 255, 0.3);
+        color: var(--lx-sky);
+        border-bottom: 2px solid rgba(var(--lx-sky-rgb), 0.3);
         padding-bottom: 8px;
       }
 
       .analysis-bubble h3 {
         font-size: 16px;
-        color: #4dd2ff;
+        color: var(--lx-sky);
       }
 
       .analysis-bubble p {
@@ -316,7 +313,7 @@
       }
 
       .analysis-bubble strong {
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-weight: 600;
       }
 
@@ -326,16 +323,16 @@
       }
 
       .analysis-bubble code {
-        background-color: rgba(77, 210, 255, 0.1);
+        background-color: rgba(var(--lx-sky-rgb), 0.1);
         padding: 2px 6px;
         border-radius: 4px;
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-family: "Courier New", monospace;
         font-size: 14px;
       }
 
       .analysis-bubble blockquote {
-        border-left: 4px solid #4dd2ff;
+        border-left: 4px solid var(--lx-sky);
         margin-left: 0;
         padding-left: 16px;
         color: #b0b0b0;
@@ -373,13 +370,13 @@
       }
 
       .chat-message.user .chat-message-bubble {
-        background-color: #4dd2ff;
+        background-color: var(--lx-sky);
         color: #000;
       }
 
       .chat-message.bot .chat-message-bubble {
         background-color: #2b2b2b;
-        color: #4dd2ff;
+        color: var(--lx-sky);
       }
 
       .chat-window-input {
@@ -397,7 +394,7 @@
         background-color: #0a0a0a;
         border: 1px solid #2b2b2b;
         border-radius: 6px;
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-family: "Montserrat", sans-serif;
         font-size: 14px;
         resize: none;
@@ -409,13 +406,13 @@
       .chat-window-input input:focus,
       .chat-window-input textarea:focus {
         outline: none;
-        border-color: #4dd2ff;
-        box-shadow: 0 0 8px rgba(77, 210, 255, 0.2);
+        border-color: var(--lx-sky);
+        box-shadow: 0 0 8px rgba(var(--lx-sky-rgb), 0.2);
       }
 
       .chat-window-input button {
         padding: 10px 16px;
-        background-color: #4dd2ff;
+        background-color: var(--lx-sky);
         color: #000;
         border: none;
         border-radius: 6px;
@@ -429,7 +426,7 @@
       }
 
       .chat-window-input button:hover {
-        background-color: #4dd2ff;
+        background-color: var(--lx-sky);
       }
 
       /* Expandable message styles */
@@ -451,7 +448,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-weight: 600;
         gap: 8px;
       }
@@ -490,11 +487,11 @@
       .scoring-item {
         margin-bottom: 12px;
         padding-left: 10px;
-        border-left: 3px solid #4dd2ff;
+        border-left: 3px solid var(--lx-sky);
       }
 
       .scoring-item-title {
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-weight: 600;
         margin-bottom: 4px;
       }
@@ -528,18 +525,18 @@
       .progress-bar-container {
         flex: 1;
         height: 6px;
-        background-color: rgba(77, 210, 255, 0.1);
+        background-color: rgba(var(--lx-sky-rgb), 0.1);
         border-radius: 3px;
         overflow: hidden;
       }
 
       .progress-bar-fill {
         height: 100%;
-        background: linear-gradient(90deg, #4dd2ff, #4dd2ff);
+        background: linear-gradient(90deg, var(--lx-sky), var(--lx-sky));
         width: 0%;
         transition: width 0.3s ease;
         border-radius: 3px;
-        box-shadow: 0 0 10px rgba(77, 210, 255, 0.5);
+        box-shadow: 0 0 10px rgba(var(--lx-sky-rgb), 0.5);
       }
 
       .progress-bar-fill.complete {
@@ -548,7 +545,7 @@
       }
 
       .progress-percentage {
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-weight: 600;
         font-size: 13px;
         min-width: 35px;
@@ -559,7 +556,7 @@
       @keyframes blink {
         0%,
         49% {
-          border-right-color: #4dd2ff;
+          border-right-color: var(--lx-sky);
         }
         50%,
         100% {
@@ -569,13 +566,13 @@
 
       .typewriter-text {
         display: none;
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-size: 13px;
         margin-top: 8px;
         font-weight: 500;
         min-height: 20px;
         white-space: nowrap;
-        border-right: 2px solid #4dd2ff;
+        border-right: 2px solid var(--lx-sky);
         animation: blink 0.7s infinite;
         letter-spacing: 0.05em;
       }
@@ -618,7 +615,7 @@
       .login-page-content h1 {
         font-size: 2rem;
         font-weight: 700;
-        color: #4dd2ff;
+        color: var(--lx-sky);
         margin: 0 0 1rem 0;
         letter-spacing: 2px;
       }
@@ -640,7 +637,7 @@
       .login-form-card h2 {
         font-size: 2.5rem;
         font-weight: 800;
-        color: #4dd2ff;
+        color: var(--lx-sky);
         margin: 0 0 2rem 0;
         letter-spacing: 1px;
         text-transform: uppercase;
@@ -655,7 +652,7 @@
         display: block;
         font-size: 1rem;
         font-weight: 600;
-        color: #4dd2ff;
+        color: var(--lx-sky);
         margin-bottom: 0.75rem;
       }
 
@@ -673,8 +670,8 @@
 
       .login-form-group input[type="email"]:focus {
         outline: none;
-        border-color: #4dd2ff;
-        box-shadow: 0 0 0 2px rgba(77, 210, 255, 0.1);
+        border-color: var(--lx-sky);
+        box-shadow: 0 0 0 2px rgba(var(--lx-sky-rgb), 0.1);
       }
 
       .login-form-group input[type="email"]::placeholder {
@@ -731,7 +728,7 @@
         padding: 0.875rem;
         font-size: 1rem;
         font-weight: 700;
-        background-color: #4dd2ff;
+        background-color: var(--lx-sky);
         color: #000;
         border: none;
         border-radius: 6px;
@@ -742,8 +739,8 @@
       }
 
       .login-btn:hover:not(:disabled) {
-        background-color: #4dd2ff;
-        box-shadow: 0 4px 12px rgba(77, 210, 255, 0.3);
+        background-color: var(--lx-sky);
+        box-shadow: 0 4px 12px rgba(var(--lx-sky-rgb), 0.3);
       }
 
       .login-btn:disabled {
@@ -785,7 +782,7 @@
  .header_bar_top_in h1 {
 font-size: 20px !important;
     font-weight: 600 !important;
-    color: #4dd2ff;
+    color: var(--lx-sky);
     letter-spacing: 0;
     line-height: normal !important;
 }
@@ -812,12 +809,12 @@ font-size: 20px !important;
       }
 
       #templates-popover::-webkit-scrollbar-thumb {
-        background: #4dd2ff;
+        background: var(--lx-sky);
         border-radius: 10px;
       }
 
       #templates-popover::-webkit-scrollbar-thumb:hover {
-        background: #4dd2ff;
+        background: var(--lx-sky);
       }
 
       /* Scrollbar styling for active users popover */
@@ -831,12 +828,12 @@ font-size: 20px !important;
       }
 
       #active-users-popover::-webkit-scrollbar-thumb {
-        background: #4dd2ff;
+        background: var(--lx-sky);
         border-radius: 10px;
       }
 
       #active-users-popover::-webkit-scrollbar-thumb:hover {
-        background: #4dd2ff;
+        background: var(--lx-sky);
       }
         textarea{
         overflow: auto !important;
@@ -980,7 +977,7 @@ div#active-users-popover {
       style="display: none; width: 100vw; height: 100svh; position: fixed; top: 0; left: 0;"
       class="flex flex-col"
     >
-      <div style="flex-shrink: 0; padding: 20px 20px; border-bottom: 2px solid rgba(77, 210, 255, 0.2); position: relative; z-index: 100; background-color: rgba(17, 17, 17, 0.98);">
+      <div style="flex-shrink: 0; padding: 20px 20px; border-bottom: 2px solid rgba(var(--lx-sky-rgb), 0.2); position: relative; z-index: 100; background-color: rgba(17, 17, 17, 0.98);">
         <div style="display: flex; align-items: center; justify-content: space-between; position: relative;">
           <div style="display: flex; align-items: center; gap: 20px;"  class="header_bar_top_in">
             <img
@@ -988,7 +985,7 @@ div#active-users-popover {
               class="h-16"
             />
             <div>
-              <h1 style="font-size: 24px; font-weight: 700; color: #4dd2ff; letter-spacing: 1px; margin: 0 0 8px 0; text-shadow: 0 0 20px rgba(77, 210, 255, 0.4);">
+              <h1 style="font-size: 24px; font-weight: 700; color: var(--lx-sky); letter-spacing: 1px; margin: 0 0 8px 0; text-shadow: 0 0 20px rgba(var(--lx-sky-rgb), 0.4);">
                 Settlement Optimizer
               </h1>
               <div style="display: flex; align-items: center; gap: 12px;">
@@ -1006,7 +1003,7 @@ div#active-users-popover {
                     padding: 4px 10px;
                     border-radius: 6px;
                     transition: all 0.3s;
-                    color: #4dd2ff;
+                    color: var(--lx-sky);
                     font-size: 12px;
                     font-weight: 600;
                   "
@@ -1032,7 +1029,7 @@ div#active-users-popover {
             <button 
               id="start-new-test-btn-top"
               onclick="startNewTest()"
-              style="display: flex; align-items: center; gap: 8px; background-color: #4dd2ff; color: #111; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px; position: relative; z-index: 101;"
+              style="display: flex; align-items: center; gap: 8px; background-color: var(--lx-sky); color: #111; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px; position: relative; z-index: 101;"
               title="Start a new analysis"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1045,7 +1042,7 @@ div#active-users-popover {
               onclick="toggleUserMenu()"
               title="User menu"
             >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4dd2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--lx-sky)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="4" y1="6" x2="20" y2="6"></line>
                 <line x1="4" y1="12" x2="20" y2="12"></line>
                 <line x1="4" y1="18" x2="20" y2="18"></line>
@@ -1106,7 +1103,7 @@ div#active-users-popover {
           <!-- Initial Case Details Message -->
           <div class="flex justify-start w-full">
             <div
-              class="px-4 py-2 rounded-lg bg-[#2b2b2b] text-[#4dd2ff]"
+              class="px-4 py-2 rounded-lg bg-[#2b2b2b] text-[var(--lx-sky)]"
               style="
                 max-width: 90%;
                 word-break: break-word;
@@ -1217,7 +1214,7 @@ div#active-users-popover {
                 border: none;
                 cursor: pointer;
                 padding: 8px;
-                color: #4dd2ff;
+                color: var(--lx-sky);
                 transition: all 0.3s;
                 position: relative;
                 display: flex;
@@ -1227,7 +1224,7 @@ div#active-users-popover {
                 height: 44px;
                 border-radius: 8px;
               "
-              onmouseover="this.style.background='rgba(77, 210, 255, 0.1)'"
+              onmouseover="this.style.background='rgba(var(--lx-sky-rgb), 0.1)'"
               onmouseout="this.style.background='none'"
               onclick="toggleTemplatesPopover(event)"
               title="Load template message"
@@ -1241,7 +1238,7 @@ div#active-users-popover {
             <button
               id="initial-chat-send-btn"
               onclick="sendInitialMessage()"
-              class="bg-[#4dd2ff] text-black px-4 py-2 rounded font-bold  transition flex-shrink-0 text-sm h-[50px]"
+              class="bg-[var(--lx-sky)] text-white px-4 py-2 rounded font-bold  transition flex-shrink-0 text-sm h-[50px]"
             >
               Analyze Case
             </button>
@@ -1286,7 +1283,7 @@ div#active-users-popover {
               border: none;
               cursor: pointer;
               padding: 8px;
-              color: #4dd2ff;
+              color: var(--lx-sky);
               transition: all 0.3s;
               position: relative;
               display: flex;
@@ -1296,7 +1293,7 @@ div#active-users-popover {
               height: 44px;
               border-radius: 8px;
             "
-            onmouseover="this.style.background='rgba(77, 210, 255, 0.1)'"
+            onmouseover="this.style.background='rgba(var(--lx-sky-rgb), 0.1)'"
             onmouseout="this.style.background='none'"
             onclick="toggleTemplatesPopover(event)"
             title="Load template message"
@@ -1310,7 +1307,7 @@ div#active-users-popover {
           <button
             id="chat-send-btn"
             onclick="sendChatMessage()"
-            class="bg-[#4dd2ff] text-black px-4 py-2 rounded font-bold transition flex-shrink-0 text-sm h-[50px]"
+            class="bg-[var(--lx-sky)] text-white px-4 py-2 rounded font-bold transition flex-shrink-0 text-sm h-[50px]"
           >
             Send
           </button>
@@ -1345,7 +1342,7 @@ div#active-users-popover {
     >
       <div style="
         background: #1a1a1a;
-        border: 1px solid rgba(77, 210, 255, 0.4);
+        border: 1px solid rgba(var(--lx-sky-rgb), 0.4);
         border-radius: 12px;
         padding: 32px;
         max-width: 500px;
@@ -1353,7 +1350,7 @@ div#active-users-popover {
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
       ">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-          <h2 style="color: #4dd2ff; font-size: 20px; font-weight: 700; margin: 0;">Save as Template</h2>
+          <h2 style="color: var(--lx-sky); font-size: 20px; font-weight: 700; margin: 0;">Save as Template</h2>
           <button
             onclick="closeSaveTemplateModal()"
             style="
@@ -1374,7 +1371,7 @@ div#active-users-popover {
         <p style="color: #aaa; margin: 0 0 20px 0; font-size: 14px;">Save this message as a template for future use</p>
         <form onsubmit="saveMsgAsTemplate(event)" style="display: flex; flex-direction: column; gap: 16px;">
           <div>
-            <label style="display: block; color: #4dd2ff; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Template Name *</label>
+            <label style="display: block; color: var(--lx-sky); font-size: 13px; font-weight: 600; margin-bottom: 8px;">Template Name *</label>
             <input
               id="template-name-input"
               type="text"
@@ -1384,19 +1381,19 @@ div#active-users-popover {
                 width: 100%;
                 padding: 10px 12px;
                 background: rgba(0, 0, 0, 0.6);
-                border: 1px solid rgba(77, 210, 255, 0.3);
+                border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
                 border-radius: 6px;
-                color: #4dd2ff;
+                color: var(--lx-sky);
                 font-family: 'Montserrat', sans-serif;
                 font-size: 14px;
                 transition: all 0.3s;
               "
-              onfocus="this.style.borderColor='rgba(77, 210, 255, 0.6)'"
-              onblur="this.style.borderColor='rgba(77, 210, 255, 0.3)'"
+              onfocus="this.style.borderColor='rgba(var(--lx-sky-rgb), 0.6)'"
+              onblur="this.style.borderColor='rgba(var(--lx-sky-rgb), 0.3)'"
             />
           </div>
           <div>
-            <label style="display: block; color: #4dd2ff; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Description *</label>
+            <label style="display: block; color: var(--lx-sky); font-size: 13px; font-weight: 600; margin-bottom: 8px;">Description *</label>
             <textarea
               id="template-description-input"
               placeholder="Brief description of this template"
@@ -1405,9 +1402,9 @@ div#active-users-popover {
                 width: 100%;
                 padding: 10px 12px;
                 background: rgba(0, 0, 0, 0.6);
-                border: 1px solid rgba(77, 210, 255, 0.3);
+                border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
                 border-radius: 6px;
-                color: #4dd2ff;
+                color: var(--lx-sky);
                 font-family: 'Montserrat', sans-serif;
                 font-size: 14px;
                 resize: vertical;
@@ -1415,8 +1412,8 @@ div#active-users-popover {
                 transition: all 0.3s;
                 overflow: auto;
             "
-              onfocus="this.style.borderColor='rgba(77, 210, 255, 0.6)'"
-              onblur="this.style.borderColor='rgba(77, 210, 255, 0.3)'"
+              onfocus="this.style.borderColor='rgba(var(--lx-sky-rgb), 0.6)'"
+              onblur="this.style.borderColor='rgba(var(--lx-sky-rgb), 0.3)'"
             ></textarea>
           </div>
           <div id="template-modal-message" style="font-size: 14px; text-align: center; display: none;"></div>
@@ -1425,9 +1422,9 @@ div#active-users-popover {
               type="button"
               onclick="closeSaveTemplateModal()"
               style="
-                background: rgba(77, 210, 255, 0.1);
-                color: #4dd2ff;
-                border: 1px solid rgba(77, 210, 255, 0.3);
+                background: rgba(var(--lx-sky-rgb), 0.1);
+                color: var(--lx-sky);
+                border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
                 padding: 10px 20px;
                 border-radius: 6px;
                 font-weight: 600;
@@ -1440,7 +1437,7 @@ div#active-users-popover {
               id="save-template-btn"
               type="submit"
               style="
-                background: #4dd2ff;
+                background: var(--lx-sky);
                 color: #000;
                 border: none;
                 padding: 10px 20px;
@@ -1475,7 +1472,7 @@ div#active-users-popover {
     >
       <div style="
         background: #1a1a1a;
-        border: 1px solid rgba(77, 210, 255, 0.4);
+        border: 1px solid rgba(var(--lx-sky-rgb), 0.4);
         border-radius: 12px;
         padding: 32px;
         max-width: 400px;
@@ -1483,7 +1480,7 @@ div#active-users-popover {
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
       ">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-          <h2 style="color: #4dd2ff; font-size: 20px; font-weight: 700; margin: 0;">Delete Template</h2>
+          <h2 style="color: var(--lx-sky); font-size: 20px; font-weight: 700; margin: 0;">Delete Template</h2>
           <button
             onclick="closeDeleteTemplateModal()"
             style="
@@ -1508,9 +1505,9 @@ div#active-users-popover {
             type="button"
             onclick="closeDeleteTemplateModal()"
             style="
-              background: rgba(77, 210, 255, 0.1);
-              color: #4dd2ff;
-              border: 1px solid rgba(77, 210, 255, 0.3);
+              background: rgba(var(--lx-sky-rgb), 0.1);
+              color: var(--lx-sky);
+              border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
               padding: 10px 20px;
               border-radius: 6px;
               font-weight: 600;
@@ -1547,7 +1544,7 @@ div#active-users-popover {
         bottom: 90px;
         right: 32px;
         background-color: #1a1a1a;
-        border: 1px solid rgba(77, 210, 255, 0.4);
+        border: 1px solid rgba(var(--lx-sky-rgb), 0.4);
         border-radius: 8px;
         padding: 12px;
         min-width: 280px;
@@ -1561,8 +1558,8 @@ div#active-users-popover {
       <div style="
         padding: 8px 0;
         margin-bottom: 8px;
-        border-bottom: 1px solid rgba(77, 210, 255, 0.3);
-        color: #4dd2ff;
+        border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.3);
+        color: var(--lx-sky);
         font-size: 12px;
         font-weight: 600;
       ">Templates</div>
@@ -1579,7 +1576,7 @@ div#active-users-popover {
         top: 80px;
         left: 350px;
             background-color: rgb(26, 26, 26);
-    border: 1px solid rgba(77, 210, 255, 0.4);
+    border: 1px solid rgba(var(--lx-sky-rgb), 0.4);
     border-radius: 8px;
     padding: 12px;
     min-width: auto;
@@ -1594,8 +1591,8 @@ div#active-users-popover {
       <div style="
         padding: 8px 0;
         margin-bottom: 8px;
-        border-bottom: 1px solid rgba(77, 210, 255, 0.3);
-        color: #4dd2ff;
+        border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.3);
+        color: var(--lx-sky);
         font-size: 12px;
         font-weight: 600;
       ">Active Users</div>
@@ -1606,7 +1603,7 @@ div#active-users-popover {
 
     <script>
       // API Base URL
-      const API_BASE_URL = window.location.origin;
+      const API_BASE_URL = ' https://unpossessable-marylee-unsnobbish.ngrok-free.dev';
 
       // Track which threads have had the Optimize button shown
       const optimizeButtonShownForThread = {};
@@ -1675,7 +1672,7 @@ div#active-users-popover {
           initialChatMessages.innerHTML = `
           <!-- Initial Case Details Message -->
           <div class="flex justify-start w-full">
-            <div class="px-4 py-2 rounded-lg bg-[#2b2b2b] text-[#4dd2ff]" style="max-width: 90%; word-break: break-word; overflow-wrap: break-word;">
+            <div class="px-4 py-2 rounded-lg bg-[#2b2b2b] text-[var(--lx-sky)]" style="max-width: 90%; word-break: break-word; overflow-wrap: break-word;">
               Example Description: My client is a 42-year-old female (Likability: 9/10). She was T-boned by a 2023 Ford F-150 (Commercial Tier) while driving her 2018 Toyota Camry. The at-fault driver is insured by Liberty Mutual with $100k limits. Her car was totaled. Airbags deployed.
               <br/><br/>
               Medical: $45k in past bills including injections and PT. No treatment gaps. Social: She is employed but stressed about Low credit score below 600. No opioid history. Firm: Demand package was Top Tier (5/5). My Confidence Score is 4/5.
@@ -1869,7 +1866,7 @@ div#active-users-popover {
               position: absolute;
               top: 8px;
               right: 8px;
-              background: #4dd2ff;
+              background: var(--lx-sky);
               color: #000;
               border: none;
               padding: 6px 10px;
@@ -1892,8 +1889,8 @@ div#active-users-popover {
         } else {
           messageBubble.className = `px-4 py-2 rounded-lg ${
             sender === "user"
-              ? "bg-[#4dd2ff] text-black"
-              : "bg-[#2b2b2b] text-[#4dd2ff]"
+              ? "bg-[var(--lx-sky)] text-white"
+              : "bg-[#2b2b2b] text-[var(--lx-sky)]"
           }`;
           messageBubble.style.maxWidth = "90%";
           messageBubble.style.wordBreak = "break-word";
@@ -1911,7 +1908,7 @@ div#active-users-popover {
           saveBtn.style.cssText = `
             background: none;
             border: none;
-            color: #4dd2ff;
+            color: var(--lx-sky);
             cursor: pointer;
             padding: 4px 8px;
             border-radius: 4px;
@@ -1921,7 +1918,7 @@ div#active-users-popover {
           `;
           saveBtn.title = "Save this message as template";
           saveBtn.innerHTML = "💾";
-          saveBtn.onmouseover = function() { this.style.background = "rgba(77, 210, 255, 0.2)"; };
+          saveBtn.onmouseover = function() { this.style.background = "rgba(var(--lx-sky-rgb), 0.2)"; };
           saveBtn.onmouseout = function() { this.style.background = "none"; };
           saveBtn.onclick = function(e) {
             e.stopPropagation();
@@ -2019,8 +2016,8 @@ div#active-users-popover {
         const messageBubble = document.createElement("div");
         messageBubble.className = `px-4 py-2 rounded-lg ${
           sender === "user"
-            ? "bg-[#4dd2ff] text-black"
-            : "bg-[#2b2b2b] text-[#4dd2ff]"
+            ? "bg-[var(--lx-sky)] text-white"
+            : "bg-[#2b2b2b] text-[var(--lx-sky)]"
         }`;
         messageBubble.style.maxWidth = "90%";
         messageBubble.style.wordBreak = "break-word";
@@ -2035,7 +2032,7 @@ div#active-users-popover {
           saveBtn.style.cssText = `
             background: none;
             border: none;
-            color: #4dd2ff;
+            color: var(--lx-sky);
             cursor: pointer;
             padding: 4px 8px;
             border-radius: 4px;
@@ -2045,7 +2042,7 @@ div#active-users-popover {
           `;
           saveBtn.title = "Save this message as template";
           saveBtn.innerHTML = "💾";
-          saveBtn.onmouseover = function() { this.style.background = "rgba(77, 210, 255, 0.2)"; };
+          saveBtn.onmouseover = function() { this.style.background = "rgba(var(--lx-sky-rgb), 0.2)"; };
           saveBtn.onmouseout = function() { this.style.background = "none"; };
           saveBtn.onclick = function(e) {
             e.stopPropagation();
@@ -2509,7 +2506,7 @@ div#active-users-popover {
           initialChatMessages.innerHTML = `
           <!-- Initial Case Details Message -->
           <div class="flex justify-start w-full">
-            <div class="px-4 py-2 rounded-lg bg-[#2b2b2b] text-[#4dd2ff]" style="max-width: 90%; word-break: break-word; overflow-wrap: break-word;">
+            <div class="px-4 py-2 rounded-lg bg-[#2b2b2b] text-[var(--lx-sky)]" style="max-width: 90%; word-break: break-word; overflow-wrap: break-word;">
               Example Description: My client is a 42-year-old female (Likability: 9/10). She was T-boned by a 2023 Ford F-150 (Commercial Tier) while driving her 2018 Toyota Camry. The at-fault driver is insured by Liberty Mutual with $100k limits. Her car was totaled. Airbags deployed.
               <br/><br/>
               Medical: $45k in past bills including injections and PT. No treatment gaps. Social: She is employed but stressed about Low credit score below 600. No opioid history. Firm: Demand package was Top Tier (5/5). My Confidence Score is 4/5.
@@ -2582,7 +2579,7 @@ div#active-users-popover {
           initialChatMessages.innerHTML = `
           <!-- Initial Case Details Message -->
           <div class="flex justify-start w-full">
-            <div class="px-4 py-2 rounded-lg bg-[#2b2b2b] text-[#4dd2ff]" style="max-width: 90%; word-break: break-word; overflow-wrap: break-word;">
+            <div class="px-4 py-2 rounded-lg bg-[#2b2b2b] text-[var(--lx-sky)]" style="max-width: 90%; word-break: break-word; overflow-wrap: break-word;">
               Example Description: My client is a 42-year-old female (Likability: 9/10). She was T-boned by a 2023 Ford F-150 (Commercial Tier) while driving her 2018 Toyota Camry. The at-fault driver is insured by Liberty Mutual with $100k limits. Her car was totaled. Airbags deployed.
               <br/><br/>
               Medical: $45k in past bills including injections and PT. No treatment gaps. Social: She is employed but stressed about Low credit score below 600. No opioid history. Firm: Demand package was Top Tier (5/5). My Confidence Score is 4/5.
@@ -2677,13 +2674,13 @@ div#active-users-popover {
                 usersList.innerHTML = data.map(user => `
                   <div style="
                     padding: 10px 8px;
-                    border-bottom: 1px solid rgba(77, 210, 255, 0.2);
+                    border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.2);
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
                     gap: 16px;
                   ">
-                    <span style="color: #4dd2ff; font-weight: 500; flex: 1;">${user.email}</span>
+                    <span style="color: var(--lx-sky); font-weight: 500; flex: 1;">${user.email}</span>
                     <span style="color: #aaa; font-size: 12px; white-space: nowrap; flex-shrink: 0;">${formatLastActive(user.last_active)}</span>
                   </div>
                 `).join("");
@@ -2808,7 +2805,7 @@ div#active-users-popover {
           saveBtn.disabled = true;
           saveBtn.textContent = "Saving...";
           messageDiv.style.display = "block";
-          messageDiv.style.color = "#4dd2ff";
+          messageDiv.style.color = "var(--lx-sky)";
           messageDiv.textContent = "Saving...";
 
           const token = localStorage.getItem("jwtsettle");
@@ -2884,7 +2881,7 @@ div#active-users-popover {
             <div
               style="
                 padding: 12px 8px;
-                border-bottom: 1px solid rgba(77, 210, 255, 0.2);
+                border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.2);
                 display: flex;
                 justify-content: space-between;
                 align-items: flex-start;
@@ -2892,7 +2889,7 @@ div#active-users-popover {
                 transition: all 0.2s;
                 border-radius: 4px;
               "
-              onmouseover="this.style.background='rgba(77, 210, 255, 0.1)'"
+              onmouseover="this.style.background='rgba(var(--lx-sky-rgb), 0.1)'"
               onmouseout="this.style.background='transparent'"
             >
               <div
@@ -2902,7 +2899,7 @@ div#active-users-popover {
                   cursor: pointer;
                 "
               >
-                <div style="color: #4dd2ff; font-weight: 600; font-size: 13px;">${escapeHtml(template.template_name || template.name)}</div>
+                <div style="color: var(--lx-sky); font-weight: 600; font-size: 13px;">${escapeHtml(template.template_name || template.name)}</div>
                 <div style="color: #888; font-size: 12px; margin-top: 4px;">${escapeHtml(template.description)}</div>
               </div>
               <button
@@ -3029,7 +3026,7 @@ div#active-users-popover {
           deleteBtn.disabled = true;
           deleteBtn.textContent = "Deleting...";
           messageDiv.style.display = "block";
-          messageDiv.style.color = "#4dd2ff";
+          messageDiv.style.color = "var(--lx-sky)";
           messageDiv.textContent = "Deleting...";
 
           const token = localStorage.getItem("jwtsettle");

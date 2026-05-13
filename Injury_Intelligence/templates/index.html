@@ -1,14 +1,10 @@
-﻿﻿<!DOCTYPE html>
-<html lang="en">
+﻿<!doctype html>
+<html lang="en" class="lx-sky">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Injury Intelligence:Vision</title>
-    <link
-      rel="icon"
-      type="image/webp"
-      href="/Designer.png"
-    />
+    <link rel="icon" type="image/webp" href="/Designer.png" />
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -16,10 +12,7 @@
       defer
       src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
     ></script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="/static/css/common-sky-typography.css" />
 
     <style>
       * {
@@ -30,9 +23,9 @@
 
       body,
       html {
-        font-family: "Montserrat", sans-serif;
+        font-family: var(--lx-font-body), "Montserrat", sans-serif;
         background-color: #111;
-        color: #4dd2ff;
+        color: var(--lx-text);
         margin: 0;
         padding: 0;
         box-sizing: border-box;
@@ -73,12 +66,12 @@
       .app-header {
         background: rgba(17, 17, 17, 0.98);
         backdrop-filter: blur(20px);
-        border-bottom: 2px solid rgba(77, 210, 255, 0.2);
+        border-bottom: 2px solid rgba(var(--lx-sky-rgb), 0.2);
         padding: 12px 16px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        box-shadow: 0 4px 20px rgba(77, 210, 255, 0.15);
+        box-shadow: 0 4px 20px rgba(var(--lx-sky-rgb), 0.15);
       }
 
       .header-left {
@@ -90,20 +83,21 @@
       .logo {
         height: 56px;
         width: auto;
-        filter: drop-shadow(0 0 10px rgba(77, 210, 255, 0.3));
+        filter: drop-shadow(0 0 10px rgba(var(--lx-sky-rgb), 0.3));
       }
 
       .header-title h1 {
         font-size: 24px;
         font-weight: 700;
-        color: #4dd2ff;
+        font-family: var(--lx-font-heading), serif;
+        color: var(--lx-sky);
         letter-spacing: 1px;
-        text-shadow: 0 0 20px rgba(77, 210, 255, 0.4);
+        text-shadow: 0 0 20px rgba(var(--lx-sky-rgb), 0.4);
       }
 
       .header-title p {
         font-size: 13px;
-        color: #999;
+        color: var(--lx-text-muted);
         margin-top: 4px;
       }
 
@@ -114,9 +108,9 @@
       }
 
       .new-chat-btn {
-        background: rgba(77, 210, 255, 0.15);
-        color: #4dd2ff;
-        border: 1px solid rgba(77, 210, 255, 0.4);
+        background: var(--lx-sky);
+        color: #fff;
+        border: 1px solid rgba(var(--lx-sky-rgb), 0.55);
         padding: 10px 20px;
         border-radius: 8px;
         font-size: 14px;
@@ -132,10 +126,10 @@
       }
 
       .new-chat-btn:hover {
-        background: rgba(77, 210, 255, 0.25);
-        border-color: rgba(77, 210, 255, 0.6);
+        background: var(--lx-btn-bg-hover);
+        border-color: rgba(var(--lx-sky-rgb), 0.75);
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(77, 210, 255, 0.3);
+        box-shadow: 0 4px 12px rgba(var(--lx-sky-rgb), 0.3);
       }
 
       .tooltip {
@@ -144,7 +138,7 @@
         left: 50%;
         transform: translateX(-50%);
         background: rgba(17, 17, 17, 0.95);
-        color: #4dd2ff;
+        color: #fff;
         padding: 6px 12px;
         border-radius: 6px;
         font-size: 12px;
@@ -152,7 +146,7 @@
         pointer-events: none;
         opacity: 0;
         transition: opacity 0.3s;
-        border: 1px solid rgba(77, 210, 255, 0.4);
+        border: 1px solid rgba(var(--lx-sky-rgb), 0.4);
         z-index: 1000;
       }
 
@@ -161,9 +155,9 @@
       }
 
       .menu-icon-btn {
-        background: rgba(77, 210, 255, 0.15);
-        color: #4dd2ff;
-        border: 1px solid rgba(77, 210, 255, 0.4);
+        background: rgba(var(--lx-sky-rgb), 0.12);
+        color: #fff;
+        border: 1px solid rgba(var(--lx-sky-rgb), 0.4);
         padding: 10px;
         border-radius: 8px;
         cursor: pointer;
@@ -175,8 +169,8 @@
       }
 
       .menu-icon-btn:hover {
-        background: rgba(77, 210, 255, 0.25);
-        border-color: rgba(77, 210, 255, 0.6);
+        background: rgba(var(--lx-sky-rgb), 0.22);
+        border-color: rgba(var(--lx-sky-rgb), 0.6);
       }
 
       .popover {
@@ -184,7 +178,7 @@
         top: calc(100% + 8px);
         right: 0;
         background: rgba(17, 17, 17, 0.98);
-        border: 2px solid rgba(77, 210, 255, 0.3);
+        border: 2px solid rgba(var(--lx-sky-rgb), 0.3);
         border-radius: 12px;
         padding: 8px;
         min-width: 220px;
@@ -208,12 +202,12 @@
       }
 
       .popover-item:hover {
-        background: rgba(77, 210, 255, 0.15);
+        background: rgba(var(--lx-sky-rgb), 0.15);
       }
 
       .popover-item.email-info {
         cursor: default;
-        border-bottom: 1px solid rgba(77, 210, 255, 0.2);
+        border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.2);
         margin-bottom: 4px;
       }
 
@@ -222,13 +216,13 @@
       }
 
       .popover-email {
-        color: #4dd2ff;
+        color: var(--lx-text);
         font-weight: 600;
         font-size: 14px;
       }
 
       .popover-status {
-        color: #999;
+        color: var(--lx-text-muted);
         font-size: 12px;
       }
 
@@ -257,7 +251,7 @@
         top: 0 !important;
         left: 0 !important;
       }
-      
+
       [x-data="injuryApp()"][style*="display"] {
         display: flex !important;
       }
@@ -299,7 +293,7 @@
         margin: 0 !important;
         background: rgba(17, 17, 17, 0.95) !important;
         backdrop-filter: blur(10px) !important;
-        border-top: 1px solid rgba(77, 210, 255, 0.2) !important;
+        border-top: 1px solid rgba(var(--lx-sky-rgb), 0.2) !important;
         box-sizing: border-box !important;
       }
 
@@ -374,12 +368,12 @@
       }
 
       .chat-messages::-webkit-scrollbar-thumb {
-        background: rgba(77, 210, 255, 0.4);
+        background: rgba(var(--lx-sky-rgb), 0.4);
         border-radius: 4px;
       }
 
       .chat-messages::-webkit-scrollbar-thumb:hover {
-        background: rgba(77, 210, 255, 0.6);
+        background: rgba(var(--lx-sky-rgb), 0.6);
       }
 
       /* Scrollbar styling for popovers */
@@ -393,12 +387,12 @@
       }
 
       #templates-popover::-webkit-scrollbar-thumb {
-        background: rgba(77, 210, 255, 0.4);
+        background: rgba(var(--lx-sky-rgb), 0.4);
         border-radius: 4px;
       }
 
       #templates-popover::-webkit-scrollbar-thumb:hover {
-        background: rgba(77, 210, 255, 0.6);
+        background: rgba(var(--lx-sky-rgb), 0.6);
       }
 
       #active-users-popover::-webkit-scrollbar {
@@ -411,12 +405,12 @@
       }
 
       #active-users-popover::-webkit-scrollbar-thumb {
-        background: rgba(77, 210, 255, 0.4);
+        background: rgba(var(--lx-sky-rgb), 0.4);
         border-radius: 4px;
       }
 
       #active-users-popover::-webkit-scrollbar-thumb:hover {
-        background: rgba(77, 210, 255, 0.6);
+        background: rgba(var(--lx-sky-rgb), 0.6);
       }
 
       .message-wrapper {
@@ -449,7 +443,11 @@
       }
 
       .message.user {
-        background: linear-gradient(135deg, #4dd2ff 0%, #3498db 100%);
+        background: linear-gradient(
+          135deg,
+          var(--lx-sky) 0%,
+          var(--lx-sky) 100%
+        );
         color: #000;
         border-bottom-right-radius: 4px;
         font-weight: 500;
@@ -459,17 +457,17 @@
         background: rgba(17, 17, 17, 0.95);
         backdrop-filter: blur(10px);
         color: #e0e0e0;
-        border: 1px solid rgba(77, 210, 255, 0.2);
+        border: 1px solid rgba(var(--lx-sky-rgb), 0.2);
         border-bottom-left-radius: 4px;
       }
 
       .message.assistant h3 {
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-weight: 700;
         font-size: 17px;
         margin: 16px 0 10px 0;
         padding-bottom: 8px;
-        border-bottom: 2px solid rgba(77, 210, 255, 0.4);
+        border-bottom: 2px solid rgba(var(--lx-sky-rgb), 0.4);
       }
 
       .message.assistant h3:first-child {
@@ -478,7 +476,7 @@
 
       .message.assistant hr {
         border: none;
-        border-top: 1px solid rgba(77, 210, 255, 0.3);
+        border-top: 1px solid rgba(var(--lx-sky-rgb), 0.3);
         margin: 16px 0;
       }
 
@@ -495,14 +493,14 @@
 
       .message.assistant th,
       .message.assistant td {
-        border: 1px solid rgba(77, 210, 255, 0.2);
+        border: 1px solid rgba(var(--lx-sky-rgb), 0.2);
         padding: 12px 14px;
         text-align: left;
       }
 
       .message.assistant th {
-        background: rgba(77, 210, 255, 0.2);
-        color: #4dd2ff;
+        background: rgba(var(--lx-sky-rgb), 0.2);
+        color: var(--lx-sky);
         font-weight: 700;
         text-transform: uppercase;
         font-size: 12px;
@@ -510,7 +508,7 @@
       }
 
       .message.assistant tbody tr:hover {
-        background: rgba(77, 210, 255, 0.05);
+        background: rgba(var(--lx-sky-rgb), 0.05);
       }
 
       .message.assistant ul,
@@ -525,7 +523,7 @@
       }
 
       .message.assistant strong {
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-weight: 700;
       }
 
@@ -535,13 +533,13 @@
       }
 
       .message.assistant code {
-        background: rgba(77, 210, 255, 0.15);
+        background: rgba(var(--lx-sky-rgb), 0.15);
         padding: 2px 6px;
         border-radius: 4px;
         font-family: "Courier New", monospace;
         font-size: 13px;
-        color: #4dd2ff;
-        border: 1px solid rgba(77, 210, 255, 0.3);
+        color: var(--lx-sky);
+        border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
       }
 
       .message.initial-message {
@@ -561,12 +559,12 @@
       }
 
       .message.initial-message::-webkit-scrollbar-thumb {
-        background: rgba(77, 210, 255, 0.4);
+        background: rgba(var(--lx-sky-rgb), 0.4);
         border-radius: 3px;
       }
 
       .message.initial-message::-webkit-scrollbar-thumb:hover {
-        background: rgba(77, 210, 255, 0.6);
+        background: rgba(var(--lx-sky-rgb), 0.6);
       }
 
       .empty-state {
@@ -584,16 +582,16 @@
 
       .empty-state h2 {
         font-size: 28px;
-        color: #4dd2ff;
+        color: var(--lx-sky);
         margin-bottom: 16px;
         font-weight: 700;
-        text-shadow: 0 0 20px rgba(77, 210, 255, 0.3);
+        text-shadow: 0 0 20px rgba(var(--lx-sky-rgb), 0.3);
       }
 
       .empty-state p {
         font-size: 16px;
         margin-bottom: 10px;
-        color: #999;
+        color: var(--lx-text-muted);
       }
 
       .empty-state .hint {
@@ -601,13 +599,13 @@
         align-items: center;
         gap: 10px;
         margin-top: 15px;
-        background: rgba(77, 210, 255, 0.1);
+        background: rgba(var(--lx-sky-rgb), 0.1);
         padding: 11px 18px;
         border-radius: 10px;
-        border: 1px solid rgba(77, 210, 255, 0.3);
+        border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
         font-size: 14px;
-        color: #4dd2ff;
-        box-shadow: 0 4px 12px rgba(77, 210, 255, 0.1);
+        color: var(--lx-sky);
+        box-shadow: 0 4px 12px rgba(var(--lx-sky-rgb), 0.1);
       }
 
       .typing-wrapper {
@@ -621,7 +619,7 @@
         backdrop-filter: blur(10px);
         border-radius: 16px;
         border-bottom-left-radius: 4px;
-        border: 1px solid rgba(77, 210, 255, 0.2);
+        border: 1px solid rgba(var(--lx-sky-rgb), 0.2);
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
       }
 
@@ -637,10 +635,10 @@
       .typing-dots span {
         width: 10px;
         height: 10px;
-        background: #4dd2ff;
+        background: var(--lx-sky);
         border-radius: 50%;
         animation: typing 1.4s infinite;
-        box-shadow: 0 0 8px rgba(77, 210, 255, 0.5);
+        box-shadow: 0 0 8px rgba(var(--lx-sky-rgb), 0.5);
       }
 
       .typing-dots span:nth-child(2) {
@@ -698,10 +696,10 @@
         padding: 6px 10px;
         border-radius: 8px;
         background: rgba(0, 0, 0, 0.6);
-        border: 2px solid rgba(77, 210, 255, 0.3);
-        color: #4dd2ff;
+        border: 2px solid rgba(var(--lx-sky-rgb), 0.3);
+        color: var(--lx-sky);
         resize: none;
-        font-family: "Montserrat", sans-serif;
+        font-family: var(--lx-font-body), "Montserrat", sans-serif;
         font-size: 13px;
         line-height: 1.3;
         transition: all 0.3s;
@@ -710,9 +708,9 @@
 
       .input-wrapper textarea:focus {
         outline: none;
-        border-color: rgba(77, 210, 255, 0.6);
+        border-color: rgba(var(--lx-sky-rgb), 0.6);
         background: rgba(0, 0, 0, 0.8);
-        box-shadow: 0 0 20px rgba(77, 210, 255, 0.2);
+        box-shadow: 0 0 20px rgba(var(--lx-sky-rgb), 0.2);
       }
 
       .input-wrapper textarea::placeholder {
@@ -725,7 +723,7 @@
         bottom: 12px;
         background: none;
         border: none;
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-size: 20px;
         cursor: pointer;
         transition: all 0.3s;
@@ -739,7 +737,7 @@
       }
 
       .upload-icon-btn:hover {
-        color: #3498db;;
+        color: var(--lx-sky);
         transform: scale(1.15);
       }
 
@@ -767,7 +765,7 @@
         align-items: center !important;
         pointer-events: none !important;
       }
-      
+
       .attachment-indicator {
         display: flex;
         align-items: center;
@@ -781,15 +779,15 @@
         transition: opacity 0.2s;
         padding: 0;
       }
-      
+
       .attachment-indicator:hover {
         opacity: 1;
       }
-      
+
       .attachment-indicator svg {
         width: 18px;
         height: 18px;
-        color: #4dd2ff;
+        color: var(--lx-sky);
       }
 
       .attachment-item {
@@ -813,7 +811,11 @@
       }
 
       .send-btn {
-        background: linear-gradient(135deg, #4dd2ff 0%, #3498db 100%);
+        background: linear-gradient(
+          135deg,
+          var(--lx-sky) 0%,
+          var(--lx-sky) 100%
+        );
         color: #000;
         border: none;
         padding: 8px 18px;
@@ -822,7 +824,7 @@
         font-weight: 600;
         cursor: pointer;
         transition: all 0.3s;
-        box-shadow: 0 4px 16px rgba(77, 210, 255, 0.4);
+        box-shadow: 0 4px 16px rgba(var(--lx-sky-rgb), 0.4);
         text-transform: uppercase;
         letter-spacing: 0.5px;
         min-height: 32px;
@@ -834,8 +836,12 @@
 
       .send-btn:hover {
         transform: translateY(-3px);
-        box-shadow: 0 6px 24px rgba(77, 210, 255, 0.6);
-        background: linear-gradient(135deg, #3498db 0%, #4dd2ff 100%);
+        box-shadow: 0 6px 24px rgba(var(--lx-sky-rgb), 0.6);
+        background: linear-gradient(
+          135deg,
+          var(--lx-sky) 0%,
+          var(--lx-sky) 100%
+        );
       }
 
       .send-btn:active {
@@ -846,13 +852,13 @@
         opacity: 0.5;
         cursor: not-allowed;
         transform: none;
-        box-shadow: 0 4px 16px rgba(77, 210, 255, 0.2);
+        box-shadow: 0 4px 16px rgba(var(--lx-sky-rgb), 0.2);
       }
 
       .icon-btn {
         background: transparent;
         border: none;
-        color: #4dd2ff;
+        color: var(--lx-sky);
         padding: 8px 6px;
         border-radius: 8px;
         cursor: pointer;
@@ -866,8 +872,8 @@
       }
 
       .icon-btn:hover {
-        background: rgba(77, 210, 255, 0.2);
-        color: #3498db;
+        background: rgba(var(--lx-sky-rgb), 0.2);
+        color: var(--lx-sky);
       }
 
       .input-icons {
@@ -904,7 +910,7 @@
       .modal-content {
         background: rgba(17, 17, 17, 0.98);
         backdrop-filter: blur(20px);
-        border: 2px solid rgba(77, 210, 255, 0.3);
+        border: 2px solid rgba(var(--lx-sky-rgb), 0.3);
         border-radius: 16px;
         padding: 32px;
         max-width: 500px;
@@ -921,7 +927,7 @@
       }
 
       .modal-header h2 {
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-size: 20px;
         font-weight: 700;
         margin: 0;
@@ -930,7 +936,7 @@
       .modal-close-btn {
         background: none;
         border: none;
-        color: #4dd2ff;
+        color: var(--lx-sky);
         font-size: 24px;
         cursor: pointer;
         transition: all 0.3s;
@@ -943,7 +949,7 @@
       }
 
       .modal-close-btn:hover {
-        color: #3498db;
+        color: var(--lx-sky);
         transform: scale(1.2);
       }
 
@@ -952,9 +958,9 @@
         padding: 12px 16px;
         border-radius: 10px;
         background: rgba(0, 0, 0, 0.6);
-        border: 2px solid rgba(77, 210, 255, 0.3);
-        color: #4dd2ff;
-        font-family: "Montserrat", sans-serif;
+        border: 2px solid rgba(var(--lx-sky-rgb), 0.3);
+        color: var(--lx-sky);
+        font-family: var(--lx-font-body), "Montserrat", sans-serif;
         font-size: 15px;
         margin-bottom: 16px;
         transition: all 0.3s;
@@ -962,9 +968,9 @@
 
       .modal-input:focus {
         outline: none;
-        border-color: rgba(77, 210, 255, 0.6);
+        border-color: rgba(var(--lx-sky-rgb), 0.6);
         background: rgba(0, 0, 0, 0.8);
-        box-shadow: 0 0 20px rgba(77, 210, 255, 0.2);
+        box-shadow: 0 0 20px rgba(var(--lx-sky-rgb), 0.2);
       }
 
       .modal-input::placeholder {
@@ -972,7 +978,11 @@
       }
 
       .modal-btn {
-        background: linear-gradient(135deg, #4dd2ff 0%, #3498db 100%);
+        background: linear-gradient(
+          135deg,
+          var(--lx-sky) 0%,
+          var(--lx-sky) 100%
+        );
         color: #000;
         border: none;
         padding: 12px 24px;
@@ -986,7 +996,7 @@
 
       .modal-btn:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(77, 210, 255, 0.3);
+        box-shadow: 0 4px 12px rgba(var(--lx-sky-rgb), 0.3);
       }
 
       .spinner {
@@ -1073,14 +1083,15 @@
       .login-page-content h1 {
         font-size: 2rem;
         font-weight: 700;
-        color: #4dd2ff;
+        font-family: var(--lx-font-heading), serif;
+        color: var(--lx-sky);
         margin: 0 0 1rem 0;
         letter-spacing: 2px;
       }
 
       .login-page-content > p {
         font-size: 1rem;
-        color: #aaa;
+        color: var(--lx-text-muted);
         margin: 0 0 2rem 0;
       }
 
@@ -1095,7 +1106,8 @@
       .login-form-card h2 {
         font-size: 2.5rem;
         font-weight: 800;
-        color: #4dd2ff;
+        font-family: var(--lx-font-heading), serif;
+        color: var(--lx-sky);
         margin: 0 0 2rem 0;
         letter-spacing: 1px;
         text-transform: uppercase;
@@ -1110,7 +1122,7 @@
         display: block;
         font-size: 1rem;
         font-weight: 600;
-        color: #4dd2ff;
+        color: var(--lx-text);
         margin-bottom: 0.75rem;
       }
 
@@ -1122,14 +1134,14 @@
         color: #fff;
         border: 1px solid #444;
         border-radius: 6px;
-        font-family: "Montserrat", sans-serif;
+        font-family: var(--lx-font-body), "Montserrat", sans-serif;
         transition: border-color 0.3s ease;
       }
 
       .login-form-group input[type="email"]:focus {
         outline: none;
-        border-color: #4dd2ff;
-        box-shadow: 0 0 0 2px rgba(77, 210, 255, 0.1);
+        border-color: var(--lx-sky);
+        box-shadow: 0 0 0 2px rgba(var(--lx-sky-rgb), 0.1);
       }
 
       .login-form-group input[type="email"]::placeholder {
@@ -1158,7 +1170,7 @@
       }
 
       .login-email-status .status-icon.checking {
-        background-color: #3498db;
+        background-color: var(--lx-sky);
         animation: pulse 1.5s infinite;
       }
 
@@ -1186,8 +1198,8 @@
         padding: 0.875rem;
         font-size: 1rem;
         font-weight: 700;
-        background-color: #3498db;
-        color: #000;
+        background-color: var(--lx-sky);
+        color: #fff;
         border: none;
         border-radius: 6px;
         cursor: pointer;
@@ -1197,8 +1209,8 @@
       }
 
       .login-btn:hover:not(:disabled) {
-        background-color: #4dd2ff;
-        box-shadow: 0 4px 12px rgba(77, 210, 255, 0.3);
+        background-color: var(--lx-btn-bg-hover);
+        box-shadow: 0 4px 12px rgba(var(--lx-sky-rgb), 0.3);
       }
 
       .login-btn:disabled {
@@ -1228,91 +1240,83 @@
         }
       }
 
-
-
-@media (max-width: 768px) {
-  .header-left {
-    gap: 8px;
-    flex-wrap: wrap !important;
-}
-.logo {
-    max-height: 40px !important;
-}
-.new-chat-btn {
-    padding: 10px 10px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 600;
-    gap: 4px;
-}
-.chat-container {
-    position: relative !important;
-    z-index: -1 !important;
-
-}
-.message.initial-message {
-    max-width: 100%;
-}
-.upload-icon-btn {
-    right: 4px;
-    bottom: 12px;
-    font-size: 20px;
-    height: 38px;
-    width: 38px;
-}
-[x-data="injuryApp()"] .input-wrapper {
-    align-items: center !important;
-} 
-.message {
-    padding: 10px 15px;
-}
-} 
- textarea{
+      @media (max-width: 768px) {
+        .header-left {
+          gap: 8px;
+          flex-wrap: wrap !important;
+        }
+        .logo {
+          max-height: 40px !important;
+        }
+        .new-chat-btn {
+          padding: 10px 10px;
+          border-radius: 4px;
+          font-size: 12px;
+          font-weight: 600;
+          gap: 4px;
+        }
+        .chat-container {
+          position: relative !important;
+          z-index: -1 !important;
+        }
+        .message.initial-message {
+          max-width: 100%;
+        }
+        .upload-icon-btn {
+          right: 4px;
+          bottom: 12px;
+          font-size: 20px;
+          height: 38px;
+          width: 38px;
+        }
+        [x-data="injuryApp()"] .input-wrapper {
+          align-items: center !important;
+        }
+        .message {
+          padding: 10px 15px;
+        }
+      }
+      textarea {
         overflow: auto !important;
       }
       #active-users-list > div:last-child {
-  border-bottom: 0 !important;
-} 
+        border-bottom: 0 !important;
+      }
 
-@media (max-width: 991px) {
-div#active-users-popover {
-    top:  80px !important;
-}
+      @media (max-width: 991px) {
+        div#active-users-popover {
+          top: 80px !important;
+        }
+      }
+      @media (max-width: 600px) {
+        div#active-users-popover {
+          top: 80px !important;
+          left: 5% !important;
+          padding: 9px;
+          min-width: auto;
+          min-height: auto;
+          max-height: fit-content;
+        }
+      }
 
-}
-@media (max-width: 600px) {
-div#active-users-popover {
-    top:  80px !important;
-    left: 5% !important;
-    padding: 9px;
-    min-width: auto;
-    min-height: auto;
-    max-height: fit-content;
-}
-}
+      @media (max-width: 480px) {
+        div#active-users-popover {
+          top: 150px !important;
+          left: 5%;
+          padding: 9px;
+          min-width: auto;
+          min-height: auto;
+          max-height: fit-content;
+        }
+      }
 
-@media (max-width: 480px) {
-div#active-users-popover {
-    top: 150px !important;
-    left: 5%;
-    padding: 9px;
-    min-width: auto;
-    min-height: auto;
-    max-height: fit-content;
-}
-} 
+      #active-users-popover {
+        display: none !important;
+      }
 
-
-#active-users-popover {
-  display: none !important;
-}
-
-#active-users-popover.open {
-  display: block !important;
-}
-
-
-
+      #active-users-popover.open {
+        display: block !important;
+      }
     </style>
   </head>
 
@@ -1323,9 +1327,9 @@ div#active-users-popover {
         const hasToken = localStorage.getItem("jwtinjury");
         const loginPage = document.querySelector(".login-page-wrapper");
         const mainApp = document.getElementById("main-app-container");
-        
+
         console.log("[updateDisplay] Token exists:", !!hasToken);
-        
+
         if (hasToken) {
           // Show main app, hide login
           if (loginPage) loginPage.style.display = "none";
@@ -1348,10 +1352,10 @@ div#active-users-popover {
           }
         }
       }
-      
+
       // Run on DOMContentLoaded
       document.addEventListener("DOMContentLoaded", updateDisplay);
-      
+
       // Listen for login success event
       window.addEventListener("login-success", () => {
         console.log("[login-success event] Showing main app");
@@ -1359,7 +1363,7 @@ div#active-users-popover {
           updateDisplay();
         }, 100);
       });
-      
+
       // Listen for logout event
       window.addEventListener("logout-success", () => {
         console.log("[logout event] Hiding main app");
@@ -1376,7 +1380,7 @@ div#active-users-popover {
           loginPage.style.opacity = "1";
         }
       });
-      
+
       // Initial check before DOMContentLoaded
       if (document.readyState === "loading") {
         updateDisplay();
@@ -1395,10 +1399,7 @@ div#active-users-popover {
       <div class="login-page-content">
         <!-- LOGO AND TITLE -->
         <div class="login-logo-section">
-          <img
-            src="/Designer.png"
-            alt=""
-          />
+          <img src="/Designer.png" alt="" />
           <h1>Injury Intelligence:Vision</h1>
           <p>Secure Access for Authorized Users</p>
         </div>
@@ -1415,7 +1416,8 @@ div#active-users-popover {
               type="email"
               placeholder="Enter your email"
               x-model="email"
-              @input.debounce.500="verifyEmail()" @keydown.enter="emailValid && login()"
+              @input.debounce.500="verifyEmail()"
+              @keydown.enter="emailValid && login()"
             />
 
             <!-- Email Status -->
@@ -1433,7 +1435,7 @@ div#active-users-popover {
                 x-text="emailChecking ? 'Checking email...' : emailValid ? 'Email authorized' : 'Email not authorized'"
               ></span>
             </div>
-          </div>  
+          </div>
 
           <!-- Error Message -->
           <div x-show="error" x-text="error" class="login-error-message"></div>
@@ -1474,14 +1476,10 @@ div#active-users-popover {
     >
       <div class="app-header">
         <div class="header-left">
-          <img
-            src="/Designer.png"
-            alt=""
-            class="logo"
-          />
+          <img src="/Designer.png" alt="" class="logo" />
           <div class="header-title">
             <h1>Injury Intelligence:Vision</h1>
-            <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px">
               <p>AI-Powered Injury Intelligence</p>
               <!-- Active Users Count -->
               <button
@@ -1496,31 +1494,45 @@ div#active-users-popover {
                   padding: 4px 10px;
                   border-radius: 6px;
                   transition: all 0.3s;
-                  color: #4dd2ff;
+                  color: var(--lx-sky);
                   font-size: 12px;
                   font-weight: 600;
                 "
                 onclick="toggleActiveUsersPopover()"
                 title="Active users on this tool"
               >
-                <span style="
-                  display: inline-block;
-                  width: 8px;
-                  height: 8px;
-                  background: #2ecc71;
-                  border-radius: 50%;
-                  box-shadow: 0 0 8px #2ecc71;
-                "></span>
+                <span
+                  style="
+                    display: inline-block;
+                    width: 8px;
+                    height: 8px;
+                    background: #2ecc71;
+                    border-radius: 50%;
+                    box-shadow: 0 0 8px #2ecc71;
+                  "
+                ></span>
                 <span id="active-count">0</span>
-                <span style="margin-left: 4px;">Active Users</span>
+                <span style="margin-left: 4px">Active Users</span>
               </button>
             </div>
           </div>
         </div>
         <div class="header-right">
           <button class="new-chat-btn" onclick="startNewChat()">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+              ></path>
               <line x1="12" y1="8" x2="12" y2="12"></line>
               <line x1="12" y1="12" x2="15" y2="12"></line>
               <line x1="12" y1="12" x2="9" y2="12"></line>
@@ -1530,7 +1542,17 @@ div#active-users-popover {
           </button>
           <div style="position: relative">
             <button class="menu-icon-btn" onclick="toggleUserMenu()">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <line x1="3" y1="12" x2="21" y2="12"></line>
                 <line x1="3" y1="6" x2="21" y2="6"></line>
                 <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -1541,7 +1563,10 @@ div#active-users-popover {
                 <span class="popover-email" x-text="userEmail"></span>
                 <span class="popover-status">Logged in</span>
               </div>
-              <div class="popover-item logout-btn" @click="logout(); toggleUserMenu()">
+              <div
+                class="popover-item logout-btn"
+                @click="logout(); toggleUserMenu()"
+              >
                 Logout
               </div>
             </div>
@@ -1578,14 +1603,14 @@ div#active-users-popover {
               >
                 <path
                   d="M 150 80 C 150 65 138 53 123 53 C 121 53 119 53.2 117 53.5 C 112 38 98 27 81 27 C 60 27 43 44 43 65 C 43 66 43 67 43.1 68 C 32 71 24 81 24 93 C 24 107 35 118 49 118 L 145 118 C 162 118 176 104 176 87 C 176 72 165 60 150 60 C 150 66.5 150 73 150 80 Z"
-                  fill="#4dd2ff"
-                  stroke="#4dd2ff"
+                  fill="var(--lx-sky)"
+                  stroke="var(--lx-sky)"
                   stroke-width="6"
                   stroke-linejoin="round"
                 />
                 <g
-                  fill="#4dd2ff"
-                  stroke="#4dd2ff"
+                  fill="var(--lx-sky)"
+                  stroke="var(--lx-sky)"
                   stroke-width="8"
                   stroke-linecap="round"
                   stroke-linejoin="round"
@@ -1610,7 +1635,7 @@ div#active-users-popover {
               border: none;
               cursor: pointer;
               padding: 8px;
-              color: #4dd2ff;
+              color: var(--lx-sky);
               transition: all 0.3s;
               position: relative;
               display: flex;
@@ -1620,13 +1645,24 @@ div#active-users-popover {
               height: 44px;
               border-radius: 8px;
             "
-            onmouseover="this.style.background='rgba(77, 210, 255, 0.1)'"
-            onmouseout="this.style.background='none'"
+            onmouseover="this.style.background = 'rgba(var(--lx-sky-rgb), 0.1)'"
+            onmouseout="this.style.background = 'none'"
             onclick="toggleTemplatesPopover(event)"
             title="Load template message"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"
+              ></path>
               <polyline points="17 21 17 13 7 13 7 21"></polyline>
               <polyline points="7 3 7 8 15 8"></polyline>
             </svg>
@@ -1654,25 +1690,45 @@ div#active-users-popover {
           justify-content: center;
           z-index: 2000;
         "
-        onclick="event.target.id === 'save-template-modal' && closeSaveTemplateModal()"
+        onclick="
+          event.target.id === 'save-template-modal' && closeSaveTemplateModal()
+        "
       >
-        <div style="
-          background: #1a1a1a;
-          border: 1px solid rgba(77, 210, 255, 0.4);
-          border-radius: 12px;
-          padding: 32px;
-          max-width: 500px;
-          width: 90%;
-          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-        ">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-            <h2 style="color: #4dd2ff; font-size: 20px; font-weight: 700; margin: 0;">Save as Template</h2>
+        <div
+          style="
+            background: #1a1a1a;
+            border: 1px solid rgba(var(--lx-sky-rgb), 0.4);
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+          "
+        >
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 24px;
+            "
+          >
+            <h2
+              style="
+                color: var(--lx-sky);
+                font-size: 20px;
+                font-weight: 700;
+                margin: 0;
+              "
+            >
+              Save as Template
+            </h2>
             <button
               onclick="closeSaveTemplateModal()"
               style="
                 background: none;
                 border: none;
-                color: #999;
+                color: var(--lx-text-muted);
                 font-size: 24px;
                 cursor: pointer;
                 padding: 0;
@@ -1682,12 +1738,28 @@ div#active-users-popover {
                 align-items: center;
                 justify-content: center;
               "
-            >�</button>
+            >
+              �
+            </button>
           </div>
-          <p style="color: #aaa; margin: 0 0 20px 0; font-size: 14px;">Save this message as a template for future use</p>
-          <form onsubmit="saveMsgAsTemplate(event)" style="display: flex; flex-direction: column; gap: 16px;">
+          <p style="color: #aaa; margin: 0 0 20px 0; font-size: 14px">
+            Save this message as a template for future use
+          </p>
+          <form
+            onsubmit="saveMsgAsTemplate(event)"
+            style="display: flex; flex-direction: column; gap: 16px"
+          >
             <div>
-              <label style="display: block; color: #4dd2ff; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Template Name *</label>
+              <label
+                style="
+                  display: block;
+                  color: var(--lx-sky);
+                  font-size: 13px;
+                  font-weight: 600;
+                  margin-bottom: 8px;
+                "
+                >Template Name *</label
+              >
               <input
                 id="template-name-input"
                 type="text"
@@ -1697,19 +1769,30 @@ div#active-users-popover {
                   width: 100%;
                   padding: 10px 12px;
                   background: rgba(0, 0, 0, 0.6);
-                  border: 1px solid rgba(77, 210, 255, 0.3);
+                  border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
                   border-radius: 6px;
-                  color: #4dd2ff;
-                  font-family: 'Montserrat', sans-serif;
+                  color: var(--lx-sky);
+                  font-family: &quot;Montserrat&quot;, sans-serif;
                   font-size: 14px;
                   transition: all 0.3s;
                 "
-                onfocus="this.style.borderColor='rgba(77, 210, 255, 0.6)'"
-                onblur="this.style.borderColor='rgba(77, 210, 255, 0.3)'"
+                onfocus="
+                  this.style.borderColor = 'rgba(var(--lx-sky-rgb), 0.6)'
+                "
+                onblur="this.style.borderColor = 'rgba(var(--lx-sky-rgb), 0.3)'"
               />
             </div>
             <div>
-              <label style="display: block; color: #4dd2ff; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Description *</label>
+              <label
+                style="
+                  display: block;
+                  color: var(--lx-sky);
+                  font-size: 13px;
+                  font-weight: 600;
+                  margin-bottom: 8px;
+                "
+                >Description *</label
+              >
               <textarea
                 id="template-description-input"
                 placeholder="Brief description of this template"
@@ -1718,28 +1801,40 @@ div#active-users-popover {
                   width: 100%;
                   padding: 10px 12px;
                   background: rgba(0, 0, 0, 0.6);
-                  border: 1px solid rgba(77, 210, 255, 0.3);
+                  border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
                   border-radius: 6px;
-                  color: #4dd2ff;
-                  font-family: 'Montserrat', sans-serif;
+                  color: var(--lx-sky);
+                  font-family: &quot;Montserrat&quot;, sans-serif;
                   font-size: 14px;
                   resize: vertical;
                   min-height: 80px;
                   transition: all 0.3s;
                 "
-                onfocus="this.style.borderColor='rgba(77, 210, 255, 0.6)'"
-                onblur="this.style.borderColor='rgba(77, 210, 255, 0.3)'"
+                onfocus="
+                  this.style.borderColor = 'rgba(var(--lx-sky-rgb), 0.6)'
+                "
+                onblur="this.style.borderColor = 'rgba(var(--lx-sky-rgb), 0.3)'"
               ></textarea>
             </div>
-            <div id="template-modal-message" style="font-size: 14px; text-align: center; display: none;"></div>
-            <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px;">
+            <div
+              id="template-modal-message"
+              style="font-size: 14px; text-align: center; display: none"
+            ></div>
+            <div
+              style="
+                display: flex;
+                gap: 12px;
+                justify-content: flex-end;
+                margin-top: 8px;
+              "
+            >
               <button
                 type="button"
                 onclick="closeSaveTemplateModal()"
                 style="
-                  background: rgba(77, 210, 255, 0.1);
-                  color: #4dd2ff;
-                  border: 1px solid rgba(77, 210, 255, 0.3);
+                  background: rgba(var(--lx-sky-rgb), 0.1);
+                  color: var(--lx-sky);
+                  border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
                   padding: 10px 20px;
                   border-radius: 6px;
                   font-weight: 600;
@@ -1747,12 +1842,14 @@ div#active-users-popover {
                   transition: all 0.3s;
                   font-size: 14px;
                 "
-              >Cancel</button>
+              >
+                Cancel
+              </button>
               <button
                 id="save-template-btn"
                 type="submit"
                 style="
-                  background: #4dd2ff;
+                  background: var(--lx-sky);
                   color: #000;
                   border: none;
                   padding: 10px 20px;
@@ -1762,7 +1859,9 @@ div#active-users-popover {
                   transition: all 0.3s;
                   font-size: 14px;
                 "
-              >Save Template</button>
+              >
+                Save Template
+              </button>
             </div>
           </form>
         </div>
@@ -1783,25 +1882,46 @@ div#active-users-popover {
           justify-content: center;
           z-index: 2000;
         "
-        onclick="event.target.id === 'delete-template-modal' && closeDeleteTemplateModal()"
+        onclick="
+          event.target.id === 'delete-template-modal' &&
+            closeDeleteTemplateModal()
+        "
       >
-        <div style="
-          background: #1a1a1a;
-          border: 1px solid rgba(77, 210, 255, 0.4);
-          border-radius: 12px;
-          padding: 32px;
-          max-width: 400px;
-          width: 90%;
-          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-        ">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-            <h2 style="color: #4dd2ff; font-size: 20px; font-weight: 700; margin: 0;">Delete Template</h2>
+        <div
+          style="
+            background: #1a1a1a;
+            border: 1px solid rgba(var(--lx-sky-rgb), 0.4);
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+          "
+        >
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 24px;
+            "
+          >
+            <h2
+              style="
+                color: var(--lx-sky);
+                font-size: 20px;
+                font-weight: 700;
+                margin: 0;
+              "
+            >
+              Delete Template
+            </h2>
             <button
               onclick="closeDeleteTemplateModal()"
               style="
                 background: none;
                 border: none;
-                color: #999;
+                color: var(--lx-text-muted);
                 font-size: 24px;
                 cursor: pointer;
                 padding: 0;
@@ -1811,18 +1931,31 @@ div#active-users-popover {
                 align-items: center;
                 justify-content: center;
               "
-            >�</button>
+            >
+              �
+            </button>
           </div>
-          <p style="color: #aaa; margin: 0 0 24px 0; font-size: 14px;">Are you sure you want to delete this template? This action cannot be undone.</p>
-          <div id="delete-template-message" style="font-size: 14px; text-align: center; margin-bottom: 20px; display: none;"></div>
-          <div style="display: flex; gap: 12px; justify-content: flex-end;">
+          <p style="color: #aaa; margin: 0 0 24px 0; font-size: 14px">
+            Are you sure you want to delete this template? This action cannot be
+            undone.
+          </p>
+          <div
+            id="delete-template-message"
+            style="
+              font-size: 14px;
+              text-align: center;
+              margin-bottom: 20px;
+              display: none;
+            "
+          ></div>
+          <div style="display: flex; gap: 12px; justify-content: flex-end">
             <button
               type="button"
               onclick="closeDeleteTemplateModal()"
               style="
-                background: rgba(77, 210, 255, 0.1);
-                color: #4dd2ff;
-                border: 1px solid rgba(77, 210, 255, 0.3);
+                background: rgba(var(--lx-sky-rgb), 0.1);
+                color: var(--lx-sky);
+                border: 1px solid rgba(var(--lx-sky-rgb), 0.3);
                 padding: 10px 20px;
                 border-radius: 6px;
                 font-weight: 600;
@@ -1830,7 +1963,9 @@ div#active-users-popover {
                 transition: all 0.3s;
                 font-size: 14px;
               "
-            >Cancel</button>
+            >
+              Cancel
+            </button>
             <button
               id="confirm-delete-btn"
               type="button"
@@ -1846,7 +1981,9 @@ div#active-users-popover {
                 transition: all 0.3s;
                 font-size: 14px;
               "
-            >Delete</button>
+            >
+              Delete
+            </button>
           </div>
         </div>
       </div>
@@ -1859,7 +1996,7 @@ div#active-users-popover {
           bottom: 90px;
           right: 32px;
           background-color: #1a1a1a;
-          border: 1px solid rgba(77, 210, 255, 0.4);
+          border: 1px solid rgba(var(--lx-sky-rgb), 0.4);
           border-radius: 8px;
           padding: 12px;
           min-width: 280px;
@@ -1870,16 +2007,20 @@ div#active-users-popover {
           overflow-y: auto;
         "
       >
-        <div style="
-          padding: 8px 0;
-          margin-bottom: 8px;
-          border-bottom: 1px solid rgba(77, 210, 255, 0.3);
-          color: #4dd2ff;
-          font-size: 12px;
-          font-weight: 600;
-        ">Templates</div>
-        <div id="templates-list" style="color: #aaa; font-size: 13px;">
-          <div style="padding: 8px 0; color: #666;">Loading...</div>
+        <div
+          style="
+            padding: 8px 0;
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.3);
+            color: var(--lx-sky);
+            font-size: 12px;
+            font-weight: 600;
+          "
+        >
+          Templates
+        </div>
+        <div id="templates-list" style="color: #aaa; font-size: 13px">
+          <div style="padding: 8px 0; color: #666">Loading...</div>
         </div>
       </div>
 
@@ -1890,38 +2031,43 @@ div#active-users-popover {
           position: fixed;
           top: 80px;
           left: 350px;
-                  background-color: rgb(26, 26, 26);
-    border: 1px solid rgba(77, 210, 255, 0.4);
-    border-radius: 8px;
-    padding: 12px;
-    min-width: auto;
-    min-height: auto;
-    max-height: 400px;
-    display: block;
-    z-index: 2100;
-    box-shadow: rgba(0, 0, 0, 0.5) 0px 4px 20px;
-    overflow-y: auto;
+          background-color: rgb(26, 26, 26);
+          border: 1px solid rgba(var(--lx-sky-rgb), 0.4);
+          border-radius: 8px;
+          padding: 12px;
+          min-width: auto;
+          min-height: auto;
+          max-height: 400px;
+          display: block;
+          z-index: 2100;
+          box-shadow: rgba(0, 0, 0, 0.5) 0px 4px 20px;
+          overflow-y: auto;
         "
       >
-        <div style="
-          padding: 8px 0;
-          margin-bottom: 8px;
-          border-bottom: 1px solid rgba(77, 210, 255, 0.3);
-          color: #4dd2ff;
-          font-size: 12px;
-          font-weight: 600;
-        ">Active Users</div>
-        <div id="active-users-list" style="color: #aaa; font-size: 13px;">
-          <div style="padding: 8px 0; color: #666;">Loading...</div>
+        <div
+          style="
+            padding: 8px 0;
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.3);
+            color: var(--lx-sky);
+            font-size: 12px;
+            font-weight: 600;
+          "
+        >
+          Active Users
+        </div>
+        <div id="active-users-list" style="color: #aaa; font-size: 13px">
+          <div style="padding: 8px 0; color: #666">Loading...</div>
         </div>
       </div>
     </div>
     <!-- END MAIN APPLICATION CONTAINER -->
 
-      <div class="modal-overlay" id="link-modal"></div>
+    <div class="modal-overlay" id="link-modal"></div>
 
     <script>
-      const API_BASE_URL = window.location.origin;
+      const API_BASE_URL =
+        " https://unpossessable-marylee-unsnobbish.ngrok-free.dev";
       let threadId = null;
       let isProcessing = false;
       let uploadedImages = [];
@@ -1936,16 +2082,16 @@ div#active-users-popover {
 
       // Toggle user menu popover
       function toggleUserMenu() {
-        const popover = document.getElementById('user-menu-popover');
-        popover.classList.toggle('active');
+        const popover = document.getElementById("user-menu-popover");
+        popover.classList.toggle("active");
       }
 
       // Close popover when clicking outside
-      document.addEventListener('click', function(event) {
-        const popover = document.getElementById('user-menu-popover');
-        const menuBtn = event.target.closest('.menu-icon-btn');
+      document.addEventListener("click", function (event) {
+        const popover = document.getElementById("user-menu-popover");
+        const menuBtn = event.target.closest(".menu-icon-btn");
         if (!menuBtn && popover && !popover.contains(event.target)) {
-          popover.classList.remove('active');
+          popover.classList.remove("active");
         }
       });
 
@@ -2110,16 +2256,21 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
       }
 
       function renderAttachmentPreviews() {
-        const indicatorsContainer = document.getElementById("attachment-indicators");
+        const indicatorsContainer = document.getElementById(
+          "attachment-indicators",
+        );
         if (!indicatorsContainer) return;
-        
+
         indicatorsContainer.innerHTML = "";
 
         // Show image icon if images uploaded
         if (uploadedImages.length > 0) {
           const imgIndicator = document.createElement("div");
           imgIndicator.className = "attachment-indicator";
-          imgIndicator.title = uploadedImages.length + " image" + (uploadedImages.length > 1 ? "s" : "");
+          imgIndicator.title =
+            uploadedImages.length +
+            " image" +
+            (uploadedImages.length > 1 ? "s" : "");
           imgIndicator.innerHTML = `
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
               <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75-3.54c-.3-.38-.77-.62-1.3-.62-.92 0-1.66.74-1.66 1.66 0 .53.24 1 .62 1.3l2.75 3.54c.3.38.77.62 1.3.62.92 0 1.66-.74 1.66-1.66 0-.53-.24-1-.62-1.3z"></path>
@@ -2132,7 +2283,8 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
         if (imageLinks.length > 0) {
           const linkIndicator = document.createElement("div");
           linkIndicator.className = "attachment-indicator";
-          linkIndicator.title = imageLinks.length + " link" + (imageLinks.length > 1 ? "s" : "");
+          linkIndicator.title =
+            imageLinks.length + " link" + (imageLinks.length > 1 ? "s" : "");
           linkIndicator.innerHTML = `
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -2258,10 +2410,10 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
               mode: "cors",
               headers: {
                 ...getAuthHeaders(),
-                'ngrok-skip-browser-warning': 'true'
+                "ngrok-skip-browser-warning": "true",
               },
               body: formData,
-            }
+            },
           );
 
           const data = await response.json();
@@ -2293,7 +2445,7 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
         userImages = [],
         userLinks = [],
         shouldScroll = true,
-        isInitial = false
+        isInitial = false,
       ) {
         const messagesDiv = document.getElementById("chat-messages");
 
@@ -2358,7 +2510,7 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
             saveBtn.style.cssText = `
               background: none;
               border: none;
-              color: #4dd2ff;
+              color: var(--lx-sky);
               cursor: pointer;
               padding: 4px 8px;
               border-radius: 4px;
@@ -2370,9 +2522,13 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
             `;
             saveBtn.title = "Save this message as template";
             saveBtn.innerHTML = "??";
-            saveBtn.onmouseover = function() { this.style.background = "rgba(77, 210, 255, 0.2)"; };
-            saveBtn.onmouseout = function() { this.style.background = "none"; };
-            saveBtn.onclick = function(e) {
+            saveBtn.onmouseover = function () {
+              this.style.background = "rgba(var(--lx-sky-rgb), 0.2)";
+            };
+            saveBtn.onmouseout = function () {
+              this.style.background = "none";
+            };
+            saveBtn.onclick = function (e) {
               e.stopPropagation();
               currentMessageToSave = content;
               openSaveTemplateModal();
@@ -2457,7 +2613,7 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
         if (rows.length === 0) return "";
 
         let separatorIndex = rows.findIndex((row) =>
-          row.every((cell) => /^[\s\-]+$/.test(cell) || cell === "")
+          row.every((cell) => /^[\s\-]+$/.test(cell) || cell === ""),
         );
 
         let headerRow, dataRows;
@@ -2474,7 +2630,7 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
 
         const numCols = Math.max(
           headerRow.length,
-          ...dataRows.map((row) => row.length)
+          ...dataRows.map((row) => row.length),
         );
 
         while (headerRow.length < numCols) {
@@ -2510,12 +2666,21 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
         loadInitialMessage();
         // Check main app visibility
         setTimeout(() => {
-          const mainApp = document.getElementById('main-app-container');
+          const mainApp = document.getElementById("main-app-container");
           if (mainApp) {
             const computed = window.getComputedStyle(mainApp);
-            console.log('[Alpine check] Main app computed display:', computed.display);
-            console.log('[Alpine check] Main app computed visibility:', computed.visibility);
-            console.log('[Alpine check] Main app style.display:', mainApp.style.display);
+            console.log(
+              "[Alpine check] Main app computed display:",
+              computed.display,
+            );
+            console.log(
+              "[Alpine check] Main app computed visibility:",
+              computed.visibility,
+            );
+            console.log(
+              "[Alpine check] Main app style.display:",
+              mainApp.style.display,
+            );
           }
         }, 500);
         // Don't scroll to bottom on initial load
@@ -2574,9 +2739,9 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
               {
                 method: "GET",
                 headers: {
-                  'ngrok-skip-browser-warning': 'true'
-                }
-              }
+                  "ngrok-skip-browser-warning": "true",
+                },
+              },
             )
               .then((res) => res.json())
               .then((json) => {
@@ -2616,7 +2781,7 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
             fetch(`${API_BASE_URL}/Injury_Intelligence/login`, {
               method: "POST",
               headers: {
-                'ngrok-skip-browser-warning': 'true'
+                "ngrok-skip-browser-warning": "true",
               },
               body: data,
             })
@@ -2669,18 +2834,26 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
               this.userEmail = email;
               console.log("[injuryApp.init] Set isLoggedIn to true");
             } else {
-              console.log("[injuryApp.init] No token/email, keeping isLoggedIn false");
+              console.log(
+                "[injuryApp.init] No token/email, keeping isLoggedIn false",
+              );
             }
-            
+
             // Log current state and element display
             console.log("[injuryApp.init] Final isLoggedIn:", this.isLoggedIn);
-            console.log("[injuryApp.init] Main app element display:", document.querySelector('[x-data="injuryApp()"]')?.style.display);
+            console.log(
+              "[injuryApp.init] Main app element display:",
+              document.querySelector('[x-data="injuryApp()"]')?.style.display,
+            );
 
             // Listen for login success
             window.addEventListener("login-success", () => {
               this.isLoggedIn = true;
               this.userEmail = localStorage.getItem("injuryEmail");
-              console.log("[injuryApp] Login success event - isLoggedIn:", this.isLoggedIn);
+              console.log(
+                "[injuryApp] Login success event - isLoggedIn:",
+                this.isLoggedIn,
+              );
             });
 
             // Listen for logout
@@ -2688,7 +2861,10 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
               console.log("[injuryApp] Logout success event received");
               this.isLoggedIn = false;
               this.userEmail = "";
-              console.log("[injuryApp] After logout - isLoggedIn:", this.isLoggedIn);
+              console.log(
+                "[injuryApp] After logout - isLoggedIn:",
+                this.isLoggedIn,
+              );
             });
           },
 
@@ -2703,7 +2879,10 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
             // Reset state
             this.isLoggedIn = false;
             this.userEmail = "";
-            console.log("[injuryApp.logout] State reset - isLoggedIn:", this.isLoggedIn);
+            console.log(
+              "[injuryApp.logout] State reset - isLoggedIn:",
+              this.isLoggedIn,
+            );
             // Small delay to ensure event is processed
             setTimeout(() => {
               console.log("[injuryApp.logout] Reloading page");
@@ -2724,14 +2903,14 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
             {
               method: "GET",
               headers: {
-                "Authorization": `Bearer ${token}`,
-                "ngrok-skip-browser-warning": "true"
-              }
-            }
+                Authorization: `Bearer ${token}`,
+                "ngrok-skip-browser-warning": "true",
+              },
+            },
           );
 
           const data = await response.json();
-          
+
           if (Array.isArray(data)) {
             // Update active users count
             const count = data.length;
@@ -2744,21 +2923,26 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
             const usersList = document.getElementById("active-users-list");
             if (usersList) {
               if (count === 0) {
-                usersList.innerHTML = '<div style="padding: 8px 0; color: #666;">No active users</div>';
+                usersList.innerHTML =
+                  '<div style="padding: 8px 0; color: #666;">No active users</div>';
               } else {
-                usersList.innerHTML = data.map(user => `
+                usersList.innerHTML = data
+                  .map(
+                    (user) => `
                   <div style="
                     padding: 10px 8px;
-                    border-bottom: 1px solid rgba(77, 210, 255, 0.2);
+                    border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.2);
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
                     gap: 16px;
                   ">
-                    <span style="color: #4dd2ff; font-weight: 500; flex: 1;">${user.email}</span>
+                    <span style="color: var(--lx-sky); font-weight: 500; flex: 1;">${user.email}</span>
                     <span style="color: #aaa; font-size: 12px; white-space: nowrap; flex-shrink: 0;">${formatLastActive(user.last_active)}</span>
                   </div>
-                `).join("");
+                `,
+                  )
+                  .join("");
               }
             }
           }
@@ -2780,7 +2964,7 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
           if (diffMins < 60) return `${diffMins}m ago`;
           if (diffHours < 24) return `${diffHours}h ago`;
           if (diffDays < 7) return `${diffDays}d ago`;
-          
+
           return date.toLocaleDateString();
         } catch (e) {
           return dateStr;
@@ -2797,20 +2981,19 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
       //   }
       // }
 
-        document.getElementById("active-users-btn").addEventListener("click", () => {
-                    const popover = document.getElementById("active-users-popover");
-                    const isOpening = !popover.classList.contains("open");
-                    popover.classList.toggle("open");
-                    if (isOpening) {
-                      loadActiveUsers();
-                    }
-                  });
-
-
-
+      document
+        .getElementById("active-users-btn")
+        .addEventListener("click", () => {
+          const popover = document.getElementById("active-users-popover");
+          const isOpening = !popover.classList.contains("open");
+          popover.classList.toggle("open");
+          if (isOpening) {
+            loadActiveUsers();
+          }
+        });
 
       // Close active users popover when clicking outside
-      document.addEventListener("click", function(event) {
+      document.addEventListener("click", function (event) {
         const popover = document.getElementById("active-users-popover");
         const btn = document.getElementById("active-users-btn");
         if (!btn.contains(event.target) && !popover.contains(event.target)) {
@@ -2825,17 +3008,17 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
         const descInput = document.getElementById("template-description-input");
         const messageDiv = document.getElementById("template-modal-message");
         const saveBtn = document.getElementById("save-template-btn");
-        
+
         modal.style.display = "flex";
         nameInput.value = "";
         descInput.value = "";
         messageDiv.style.display = "none";
         messageDiv.textContent = "";
-        
+
         // Reset button state
         saveBtn.disabled = false;
         saveBtn.textContent = "Save Template";
-        
+
         nameInput.focus();
       }
 
@@ -2847,7 +3030,7 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
 
       async function saveMsgAsTemplate(event) {
         event.preventDefault();
-        
+
         const nameInput = document.getElementById("template-name-input");
         const descInput = document.getElementById("template-description-input");
         const saveBtn = document.getElementById("save-template-btn");
@@ -2868,7 +3051,7 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
           saveBtn.disabled = true;
           saveBtn.textContent = "Saving...";
           messageDiv.style.display = "block";
-          messageDiv.style.color = "#4dd2ff";
+          messageDiv.style.color = "var(--lx-sky)";
           messageDiv.textContent = "Saving...";
 
           const token = localStorage.getItem("jwtinjury");
@@ -2883,11 +3066,11 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
             {
               method: "POST",
               headers: {
-                "Authorization": `Bearer ${token}`,
-                "ngrok-skip-browser-warning": "true"
+                Authorization: `Bearer ${token}`,
+                "ngrok-skip-browser-warning": "true",
               },
-              body: payload
-            }
+              body: payload,
+            },
           );
 
           if (response.ok) {
@@ -2928,26 +3111,29 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
             {
               method: "GET",
               headers: {
-                "Authorization": `Bearer ${token}`,
-                "ngrok-skip-browser-warning": "true"
-              }
-            }
+                Authorization: `Bearer ${token}`,
+                "ngrok-skip-browser-warning": "true",
+              },
+            },
           );
 
           const templates = await response.json();
           cachedTemplates = templates; // Store templates globally
-          
+
           const templatesList = document.getElementById("templates-list");
           if (!Array.isArray(templates) || templates.length === 0) {
-            templatesList.innerHTML = '<div style="padding: 8px 0; color: #666;">No templates yet</div>';
+            templatesList.innerHTML =
+              '<div style="padding: 8px 0; color: #666;">No templates yet</div>';
             return;
           }
 
-          templatesList.innerHTML = templates.map((template, index) => `
+          templatesList.innerHTML = templates
+            .map(
+              (template, index) => `
             <div
               style="
                 padding: 12px 8px;
-                border-bottom: 1px solid rgba(77, 210, 255, 0.2);
+                border-bottom: 1px solid rgba(var(--lx-sky-rgb), 0.2);
                 display: flex;
                 justify-content: space-between;
                 align-items: flex-start;
@@ -2955,7 +3141,7 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
                 transition: all 0.2s;
                 border-radius: 4px;
               "
-              onmouseover="this.style.background='rgba(77, 210, 255, 0.1)'"
+              onmouseover="this.style.background='rgba(var(--lx-sky-rgb), 0.1)'"
               onmouseout="this.style.background='transparent'"
             >
               <div
@@ -2965,7 +3151,7 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
                   cursor: pointer;
                 "
               >
-                <div style="color: #4dd2ff; font-weight: 600; font-size: 13px;">${escapeHtml(template.template_name || template.name)}</div>
+                <div style="color: var(--lx-sky); font-weight: 600; font-size: 13px;">${escapeHtml(template.template_name || template.name)}</div>
                 <div style="color: #888; font-size: 12px; margin-top: 4px;">${escapeHtml(template.description)}</div>
               </div>
               <button
@@ -2986,11 +3172,14 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
                 onmouseout="this.style.background='none'"
               >???</button>
             </div>
-          `).join("");
+          `,
+            )
+            .join("");
         } catch (error) {
           console.error("Failed to load templates:", error);
           const templatesList = document.getElementById("templates-list");
-          templatesList.innerHTML = '<div style="padding: 8px 0; color: #e74c3c;">Failed to load templates</div>';
+          templatesList.innerHTML =
+            '<div style="padding: 8px 0; color: #e74c3c;">Failed to load templates</div>';
         }
       }
 
@@ -2998,72 +3187,76 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
         event.stopPropagation();
         const popover = document.getElementById("templates-popover");
         const btn = document.getElementById("templates-btn");
-        
+
         if (popover.style.display === "none" || popover.style.display === "") {
           popover.style.display = "block";
           // Show loading and fetch templates
           const templatesList = document.getElementById("templates-list");
-          templatesList.innerHTML = '<div style="padding: 8px 0; color: #666;">Loading...</div>';
+          templatesList.innerHTML =
+            '<div style="padding: 8px 0; color: #666;">Loading...</div>';
           loadTemplates();
-          
+
           // Change button to show loader
-          btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 0.8s linear infinite;"><circle cx="12" cy="12" r="10"></circle></svg>';
+          btn.innerHTML =
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 0.8s linear infinite;"><circle cx="12" cy="12" r="10"></circle></svg>';
         } else {
           popover.style.display = "none";
-          btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>';
+          btn.innerHTML =
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>';
         }
       }
 
       function selectTemplate(templateIndex) {
         const input = document.getElementById("message-input");
-        
+
         // Get template from cached array
         const template = cachedTemplates[templateIndex];
         if (!template) {
-          console.error('Template not found at index:', templateIndex);
+          console.error("Template not found at index:", templateIndex);
           return;
         }
-        
+
         // Extract text from template
-        let textContent = '';
+        let textContent = "";
         uploadedImages = [];
         imageLinks = [];
-        
+
         // Handle different response formats
         if (template.content_parts && Array.isArray(template.content_parts)) {
           // New format with content_parts
-          template.content_parts.forEach(part => {
-            if (part.type === 'input_text') {
-              textContent += part.text || '';
-            } else if (part.type === 'input_image' && part.image_url) {
+          template.content_parts.forEach((part) => {
+            if (part.type === "input_text") {
+              textContent += part.text || "";
+            } else if (part.type === "input_image" && part.image_url) {
               imageLinks.push(part.image_url);
             }
           });
         } else {
           // Old format - use Full Text or template_text field
-          textContent = template['Full Text'] || template.template_text || '';
+          textContent = template["Full Text"] || template.template_text || "";
         }
-        
+
         input.value = textContent;
-        
+
         // Update attachment indicators if images/links are present
         if (imageLinks.length > 0) {
           updateAttachmentIndicators();
         }
-        
+
         // Close popover
         const popover = document.getElementById("templates-popover");
         const btn = document.getElementById("templates-btn");
         popover.style.display = "none";
-        btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>';
-        
+        btn.innerHTML =
+          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>';
+
         // Focus on input
         input.focus();
       }
 
       async function deleteTemplate(templateId, event) {
         event.stopPropagation();
-        
+
         // Store template ID in global variable for confirmation
         window.templateToDelete = templateId;
         openDeleteTemplateModal();
@@ -3073,7 +3266,7 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
         const modal = document.getElementById("delete-template-modal");
         const messageDiv = document.getElementById("delete-template-message");
         const deleteBtn = document.getElementById("confirm-delete-btn");
-        
+
         modal.style.display = "flex";
         messageDiv.style.display = "none";
         messageDiv.textContent = "";
@@ -3098,7 +3291,7 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
           deleteBtn.disabled = true;
           deleteBtn.textContent = "Deleting...";
           messageDiv.style.display = "block";
-          messageDiv.style.color = "#4dd2ff";
+          messageDiv.style.color = "var(--lx-sky)";
           messageDiv.textContent = "Deleting...";
 
           const token = localStorage.getItem("jwtinjury");
@@ -3109,10 +3302,10 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
             {
               method: "DELETE",
               headers: {
-                "Authorization": `Bearer ${token}`,
-                "ngrok-skip-browser-warning": "true"
-              }
-            }
+                Authorization: `Bearer ${token}`,
+                "ngrok-skip-browser-warning": "true",
+              },
+            },
           );
 
           if (response.ok) {
@@ -3144,18 +3337,19 @@ The report I generate is a synthetic, data-inspired estimate for preliminary ana
       }
 
       // Close templates popover when clicking outside
-      document.addEventListener("click", function(event) {
+      document.addEventListener("click", function (event) {
         const popover = document.getElementById("templates-popover");
         const btn = document.getElementById("templates-btn");
-        
+
         // Don't close if clicking on the button or popover itself
         if (btn && btn.contains(event.target)) return;
         if (popover && popover.contains(event.target)) return;
-        
+
         if (popover && popover.style.display === "block") {
           popover.style.display = "none";
           if (btn) {
-            btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>';
+            btn.innerHTML =
+              '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>';
           }
         }
       });

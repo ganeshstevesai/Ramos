@@ -1,0 +1,266 @@
+/**
+ * Common typography + sky / white palette.
+ * Mirrors font families and sizing from static/index.html (≈ lines 9–311); colours only differ.
+ *
+ * Usage:
+ *   <link rel="stylesheet" href="/static/css/common-sky-typography.css" />
+ *   <body class="lx-sky"> … </body>
+ *
+ * Optional utility classes match Zane & West layout names where helpful.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap");
+
+:root {
+  --lx-font-heading: "Cormorant Garamond", serif;
+  --lx-font-body: "Montserrat", sans-serif;
+
+  --lx-sky: #4dd2ff;
+  --lx-sky-rgb: 77, 210, 255;
+  --lx-sky-soft: rgba(var(--lx-sky-rgb), 0.35);
+  --lx-white: #ffffff;
+  --lx-text: var(--lx-white);
+  --lx-text-muted: rgba(255, 255, 255, 0.55);
+
+  --lx-btn-bg: var(--lx-sky);
+  --lx-btn-text: var(--lx-white);
+  --lx-btn-bg-hover: #6ddbff;
+}
+
+/* ── Scoped base (same body font stack as index) ─────────────────────────── */
+.lx-sky {
+  font-family: var(--lx-font-body), sans-serif;
+  color: var(--lx-text);
+}
+
+html.lx-sky body {
+  font-family: var(--lx-font-body), sans-serif;
+  color: var(--lx-text);
+}
+
+.lx-sky h1,
+.lx-sky h2,
+.lx-sky h3,
+.lx-sky h4,
+.lx-sky h5,
+.lx-sky h6 {
+  font-family: var(--lx-font-heading), serif;
+  color: var(--lx-sky);
+  font-weight: 600;
+}
+
+.lx-sky h1 {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.5px;
+}
+
+.lx-sky h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.lx-sky h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.lx-sky p {
+  font-size: 0.92rem;
+  line-height: 1.85;
+  font-weight: 300;
+  letter-spacing: 0.3px;
+  color: var(--lx-text);
+}
+
+.lx-sky a {
+  color: var(--lx-sky);
+}
+
+.lx-sky a:hover {
+  color: var(--lx-btn-bg-hover);
+}
+
+/* ── Eyebrow / section label (subheading scale from index) ───────────────── */
+.lx-sky .eyebrow,
+.lx-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--lx-sky);
+  font-weight: 500;
+}
+
+.lx-sky .section-label,
+.lx-section-label {
+  font-size: 0.65rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--lx-sky);
+  font-weight: 500;
+}
+
+/* Hero title: same scale as .hero h1; heading colour */
+.lx-sky .hero h1,
+.lx-display {
+  font-family: var(--lx-font-heading), serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.5px;
+  color: var(--lx-sky);
+}
+
+.lx-sky .hero h1 em,
+.lx-display em {
+  font-style: italic;
+  color: var(--lx-sky);
+  text-shadow: 0 0 40px var(--lx-sky-soft);
+}
+
+.lx-sky .hero p,
+.lx-lead {
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: var(--lx-text);
+  font-weight: 300;
+  letter-spacing: 0.3px;
+}
+
+.lx-sky .hero p {
+  color: var(--lx-text);
+}
+
+/* Muted paragraph (replaces --text-dim look with white-based dim) */
+.lx-sky .hero p.lx-muted,
+.lx-muted {
+  color: var(--lx-text-muted);
+}
+
+/* ── Top bar wordmark scale ─────────────────────────────────────────────── */
+.lx-sky .topbar-logo span,
+.lx-wordmark {
+  font-family: var(--lx-font-heading), serif;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: var(--lx-sky);
+  font-weight: 300;
+  text-transform: uppercase;
+}
+
+/* ── Cards (same sizes as index; heading line = sky, body = white) ──────── */
+.lx-sky .card-title,
+.lx-card-title {
+  font-family: var(--lx-font-heading), serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--lx-sky);
+}
+
+.lx-sky .card-number,
+.lx-card-meta {
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: var(--lx-sky);
+  font-weight: 500;
+}
+
+.lx-sky .card-desc,
+.lx-card-desc {
+  font-size: 0.75rem;
+  color: var(--lx-text);
+  line-height: 1.7;
+  font-weight: 300;
+  letter-spacing: 0.2px;
+}
+
+.lx-sky .card-arrow,
+.lx-card-arrow {
+  font-size: 0.75rem;
+  color: var(--lx-sky);
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+/* Card body default when not using .card-desc */
+.lx-sky .card {
+  color: var(--lx-text);
+}
+
+/* ── Stats strip ───────────────────────────────────────────────────────── */
+.lx-sky .stat-num,
+.lx-stat-num {
+  font-family: var(--lx-font-heading), serif;
+  font-size: 2.6rem;
+  font-weight: 300;
+  color: var(--lx-sky);
+  line-height: 1;
+}
+
+.lx-sky .stat-label,
+.lx-stat-label {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--lx-text-muted);
+  text-transform: uppercase;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.lx-sky footer,
+.lx-footer {
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  color: var(--lx-text-muted);
+  text-transform: uppercase;
+}
+
+.lx-sky footer span,
+.lx-footer-accent {
+  color: var(--lx-sky);
+}
+
+/* ── Buttons: sky background, white text (same letter sizing as .admin-btn) ─ */
+.lx-sky .admin-btn,
+.lx-btn {
+  font-family: var(--lx-font-body), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--lx-btn-text);
+  background: var(--lx-btn-bg);
+  border: 1px solid transparent;
+  padding: 9px 22px;
+  border-radius: 2px;
+  display: inline-block;
+  cursor: pointer;
+  transition: background 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.lx-sky .admin-btn:hover,
+.lx-btn:hover {
+  background: var(--lx-btn-bg-hover);
+  box-shadow: 0 4px 18px rgba(var(--lx-sky-rgb), 0.35);
+}
+
+.lx-sky .admin-btn::before {
+  display: none;
+}
+
+.lx-sky .admin-btn span {
+  position: static;
+}
+
+/* Responsive: match index breakpoint for hero title */
+@media (max-width: 600px) {
+  .lx-sky .hero h1,
+  .lx-sky h1,
+  .lx-display {
+    font-size: 2.4rem;
+  }
+}
