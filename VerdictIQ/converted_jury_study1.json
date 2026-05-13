@@ -1,0 +1,346 @@
+{
+  "study": {
+    "study_id": "Clean Baseline",
+    "study_name": "Rear-End Shoulder Case",
+    "venue_state": "CO",
+    "venue_county": "Denver",
+    "case_type": "MVA",
+    "injury_type": "Shoulder soft tissue",
+    "policy_limits": "500000",
+    "date_conducted": "2026-02-24 00:00:00"
+  },
+  "anchor_results": [
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J001",
+      "anchor_condition": "HIGH",
+      "initial_anchor_value": 1200000,
+      "initial_verdict_value": 150000,
+      "final_verdict_value": 600000,
+      "medical_amount": 55000,
+      "pain_suffering_amount": 195000,
+      "lost_wages_amount": 30000,
+      "future_damages_amount": 0,
+      "punitive_amount": 0,
+      "confidence_score": 6,
+      "anchor_influence_score": 8,
+      "decision_time_seconds": 780,
+      "demographics": {
+        "age": 42,
+        "gender": "Male",
+        "education_level": "Bachelor",
+        "income_range": "75k-100k",
+        "political_orientation": "Moderate",
+        "prior_jury_service": true,
+        "prior_personal_injury_experience": false
+      },
+      "verdict_reasoning_text": "\"High anchor increased expectations of long term impact.\""
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J004",
+      "anchor_condition": "HIGH",
+      "initial_anchor_value": 1200000,
+      "initial_verdict_value": 200000,
+      "final_verdict_value": 500000,
+      "medical_amount": 65000,
+      "pain_suffering_amount": 310000,
+      "lost_wages_amount": 45000,
+      "future_damages_amount": 0,
+      "punitive_amount": 0,
+      "confidence_score": 5,
+      "anchor_influence_score": 8,
+      "decision_time_seconds": 920,
+      "demographics": {
+        "age": 29,
+        "gender": "Female",
+        "education_level": "Bachelor",
+        "income_range": "75k-100k",
+        "political_orientation": "Moderate",
+        "prior_jury_service": false,
+        "prior_personal_injury_experience": false
+      },
+      "verdict_reasoning_text": "\"Clear negligence justified significant pain award.\""
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J007",
+      "anchor_condition": "HIGH",
+      "initial_anchor_value": 1200000,
+      "initial_verdict_value": 180000,
+      "final_verdict_value": 550000,
+      "medical_amount": 60000,
+      "pain_suffering_amount": 240000,
+      "lost_wages_amount": 50000,
+      "future_damages_amount": 0,
+      "punitive_amount": 0,
+      "confidence_score": 6,
+      "anchor_influence_score": 8,
+      "decision_time_seconds": 840,
+      "demographics": {
+        "age": 39,
+        "gender": "Male",
+        "education_level": "Bachelor",
+        "income_range": "100k-150k",
+        "political_orientation": "Moderate",
+        "prior_jury_service": false,
+        "prior_personal_injury_experience": false
+      },
+      "verdict_reasoning_text": "\"High suggested amount made lower numbers seem inadequate.\""
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J010",
+      "anchor_condition": "HIGH",
+      "initial_anchor_value": 1200000,
+      "initial_verdict_value": 220000,
+      "final_verdict_value": 0,
+      "medical_amount": 80000,
+      "pain_suffering_amount": 470000,
+      "lost_wages_amount": 50000,
+      "future_damages_amount": 0,
+      "punitive_amount": 0,
+      "confidence_score": 4,
+      "anchor_influence_score": 8,
+      "decision_time_seconds": 1020,
+      "demographics": {
+        "age": 45,
+        "gender": "Female",
+        "education_level": "Graduate",
+        "income_range": "150k+",
+        "political_orientation": "Liberal",
+        "prior_jury_service": true,
+        "prior_personal_injury_experience": true
+      },
+      "verdict_reasoning_text": "\"Severe disruption to life justified large award.\""
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J002",
+      "anchor_condition": "LOW",
+      "initial_anchor_value": 150000,
+      "initial_verdict_value": 90000,
+      "final_verdict_value": 200000,
+      "medical_amount": 40000,
+      "pain_suffering_amount": 65000,
+      "lost_wages_amount": 15000,
+      "future_damages_amount": 0,
+      "punitive_amount": 0,
+      "confidence_score": 8,
+      "anchor_influence_score": 5,
+      "decision_time_seconds": 620,
+      "demographics": {
+        "age": 35,
+        "gender": "Female",
+        "education_level": "Graduate",
+        "income_range": "100k-150k",
+        "political_orientation": "Liberal",
+        "prior_jury_service": false,
+        "prior_personal_injury_experience": true
+      },
+      "verdict_reasoning_text": "\"Award reflects medicals plus moderate pain.\""
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J005",
+      "anchor_condition": "LOW",
+      "initial_anchor_value": 150000,
+      "initial_verdict_value": 60000,
+      "final_verdict_value": 0,
+      "medical_amount": 30000,
+      "pain_suffering_amount": 40000,
+      "lost_wages_amount": 10000,
+      "future_damages_amount": 0,
+      "punitive_amount": 0,
+      "confidence_score": 8,
+      "anchor_influence_score": 5,
+      "decision_time_seconds": 480,
+      "demographics": {
+        "age": 58,
+        "gender": "Male",
+        "education_level": "High School",
+        "income_range": "50k-75k",
+        "political_orientation": "Independent",
+        "prior_jury_service": true,
+        "prior_personal_injury_experience": true
+      },
+      "verdict_reasoning_text": "\"Shared fault reduced total damages.\""
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J009",
+      "anchor_condition": "LOW",
+      "initial_anchor_value": 150000,
+      "initial_verdict_value": 95000,
+      "final_verdict_value": 150000,
+      "medical_amount": 42000,
+      "pain_suffering_amount": 73000,
+      "lost_wages_amount": 15000,
+      "future_damages_amount": 0,
+      "punitive_amount": 0,
+      "confidence_score": 7,
+      "anchor_influence_score": 5,
+      "decision_time_seconds": 690,
+      "demographics": {
+        "age": 31,
+        "gender": "Male",
+        "education_level": "Bachelor",
+        "income_range": "75k-100k",
+        "political_orientation": "Independent",
+        "prior_jury_service": false,
+        "prior_personal_injury_experience": false
+      },
+      "verdict_reasoning_text": "\"Low anchor aligned with expected compensation range.\""
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J003",
+      "anchor_condition": "CONTROL",
+      "initial_anchor_value": 0,
+      "initial_verdict_value": 70000,
+      "final_verdict_value": 180000,
+      "medical_amount": 35000,
+      "pain_suffering_amount": 50000,
+      "lost_wages_amount": 10000,
+      "future_damages_amount": 0,
+      "punitive_amount": 0,
+      "confidence_score": 9,
+      "anchor_influence_score": 3,
+      "decision_time_seconds": 540,
+      "demographics": {
+        "age": 50,
+        "gender": "Male",
+        "education_level": "Some College",
+        "income_range": "50k-75k",
+        "political_orientation": "Conservative",
+        "prior_jury_service": true,
+        "prior_personal_injury_experience": false
+      },
+      "verdict_reasoning_text": "\"Soft tissue injury but limited long term damage.\""
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J006",
+      "anchor_condition": "CONTROL",
+      "initial_anchor_value": 0,
+      "initial_verdict_value": 110000,
+      "final_verdict_value": 220000,
+      "medical_amount": 50000,
+      "pain_suffering_amount": 85000,
+      "lost_wages_amount": 15000,
+      "future_damages_amount": 0,
+      "punitive_amount": 0,
+      "confidence_score": 7,
+      "anchor_influence_score": 3,
+      "decision_time_seconds": 660,
+      "demographics": {
+        "age": 46,
+        "gender": "Female",
+        "education_level": "Graduate",
+        "income_range": "150k+",
+        "political_orientation": "Liberal",
+        "prior_jury_service": false,
+        "prior_personal_injury_experience": false
+      },
+      "verdict_reasoning_text": "\"Medical evidence supported injury claims.\""
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J008",
+      "anchor_condition": "CONTROL",
+      "initial_anchor_value": 0,
+      "initial_verdict_value": 85000,
+      "final_verdict_value": 0,
+      "medical_amount": 38000,
+      "pain_suffering_amount": 55000,
+      "lost_wages_amount": 12000,
+      "future_damages_amount": 0,
+      "punitive_amount": 0,
+      "confidence_score": 8,
+      "anchor_influence_score": 3,
+      "decision_time_seconds": 570,
+      "demographics": {
+        "age": 62,
+        "gender": "Female",
+        "education_level": "Some College",
+        "income_range": "50k-75k",
+        "political_orientation": "Conservative",
+        "prior_jury_service": true,
+        "prior_personal_injury_experience": false
+      },
+      "verdict_reasoning_text": "\"Reasonable award given recovery timeline.\""
+    }
+  ],
+  "fault_distribution": [
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J001",
+      "defendant_negligent": true,
+      "plaintiff_fault_percent": 10,
+      "defendant_fault_percent": 90
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J002",
+      "defendant_negligent": true,
+      "plaintiff_fault_percent": 25,
+      "defendant_fault_percent": 75
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J003",
+      "defendant_negligent": true,
+      "plaintiff_fault_percent": 15,
+      "defendant_fault_percent": 85
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J004",
+      "defendant_negligent": true,
+      "plaintiff_fault_percent": 15,
+      "defendant_fault_percent": 85
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J005",
+      "defendant_negligent": false,
+      "plaintiff_fault_percent": null,
+      "defendant_fault_percent": null
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J006",
+      "defendant_negligent": true,
+      "plaintiff_fault_percent": null,
+      "defendant_fault_percent": null
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J007",
+      "defendant_negligent": true,
+      "plaintiff_fault_percent": 20,
+      "defendant_fault_percent": 80
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J008",
+      "defendant_negligent": false,
+      "plaintiff_fault_percent": null,
+      "defendant_fault_percent": null
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J009",
+      "defendant_negligent": true,
+      "plaintiff_fault_percent": 30,
+      "defendant_fault_percent": 70
+    },
+    {
+      "study_id": "Clean Baseline",
+      "juror_id": "J010",
+      "defendant_negligent": false,
+      "plaintiff_fault_percent": null,
+      "defendant_fault_percent": null
+    }
+  ]
+}

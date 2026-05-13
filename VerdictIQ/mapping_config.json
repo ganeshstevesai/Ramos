@@ -1,0 +1,38 @@
+{
+    "column_mapping": {
+        "study_id": "study_id",
+        "study_name": "study_name",
+        "venue_state": "venue_state",
+        "venue_county": "venue_county",
+        "case_type": "case_type",
+        "injury_type": "injury_type",
+        "policy_limits": "policy_limits",
+        "date_conducted": "date_conducted",
+        "juror_id": "juror_id",
+        "anchor_group": "anchor_condition",
+        "anchor_value_presented": "initial_anchor_value",
+        "initial_verdict_value": "initial_verdict_value",
+        "final_verdict_value": "final_verdict_value",
+        "medical_amount": "medical_amount",
+        "pain_suffering_amount": "pain_suffering_amount",
+        "lost_wages_amount": "lost_wages_amount",
+        "future_damages_amount": "future_damages_amount",
+        "punitive_amount": "punitive_amount",
+        "confidence_score": "confidence_score",
+        "anchor_influence_score": "anchor_influence_score",
+        "decision_time_seconds": "decision_time_seconds",
+        "verdict_reasoning_text": "verdict_reasoning_text",
+        "defendant_negligent": "defendant_negligent",
+        "plaintiff_fault_percent": "plaintiff_fault_percent",
+        "defendant_fault_percent": "defendant_fault_percent"
+    },
+    "demographic_fields": [
+        "age",
+        "gender",
+        "education_level",
+        "income_range",
+        "political_orientation",
+        "prior_jury_service",
+        "prior_personal_injury_experience"
+    ]
+}

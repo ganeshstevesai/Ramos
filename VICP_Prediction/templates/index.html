@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VICP Case Outcome Predictor</title>
+    <link rel="icon" type="image/webp"
+        href="https://www.ramoslaw.com/wp-content/uploads/2024/02/ramos-law-injury-intelligence-cross.webp" />
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            font-family: "Montserrat", sans-serif;
+            background-color: #111;
+            color: #4dd2ff;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url("https://static.vecteezy.com/system/resources/previews/007/596/744/non_2x/abstract-digital-glossy-particles-and-lines-connected-3d-illustration-on-black-background-free-photo.jpg");
+            background-size: cover;
+            background-position: center top 150px;
+            z-index: -2;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: -1;
+        }
+
+        .login-page-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .login-page-content {
+            width: 100%;
+            max-width: 520px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .login-logo-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .login-logo-section img {
+            width: 72px;
+            height: 72px;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 12px rgba(241, 196, 15, 0.4));
+        }
+
+        .login-page-content h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4dd2ff;
+            margin: 0 0 0.5rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(241, 196, 15, 0.4);
+        }
+
+        .login-page-content>p {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin: 0 0 2rem;
+        }
+
+        .login-form-card {
+            background-color: #1a1a1a;
+            border: 1px solid rgba(241, 196, 15, 0.25);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .login-form-card h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #4dd2ff;
+            margin: 0 0 1.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .login-form-group {
+            margin-bottom: 1.8rem;
+            text-align: left;
+        }
+
+        .login-form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #4dd2ff;
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .login-form-group input[type="email"] {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            font-size: 0.9rem;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: #4dd2ff;
+            border: 2px solid rgba(77, 210, 255, 0.3);
+            border-radius: 8px;
+            font-family: "Montserrat", sans-serif;
+            transition: all 0.3s;
+        }
+
+        .login-form-group input[type="email"]:focus {
+            outline: none;
+            border-color: rgba(77, 210, 255, 0.7);
+            box-shadow: 0 0 16px rgba(77, 210, 255, 0.15);
+        }
+
+        .login-form-group input[type="email"]::placeholder {
+            color: #555;
+        }
+
+        .login-email-status {
+            display: flex;
+            align-items: center;
+            margin-top: 0.65rem;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .login-email-status.visible {
+            opacity: 1;
+        }
+
+        .status-icon {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .status-icon.checking {
+            background: #3498db;
+            animation: pulse 1.2s infinite;
+        }
+
+        .status-icon.valid {
+            background: #2ecc71;
+        }
+
+        .status-icon.invalid {
+            background: #e74c3c;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .login-error-message {
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            padding: 0.7rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 1.2rem;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.875rem;
+            font-size: 1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f1c40f 0%, #d4ac0d 100%);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: "Montserrat", sans-serif;
+        }
+
+        .login-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(241, 196, 15, 0.45);
+        }
+
+        .login-btn:disabled {
+            background: #555;
+            color: #888;
+            cursor: not-allowed;
+        }
+
+        .login-btn-spinner {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .app-header {
+            background: rgba(17, 17, 17, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid rgba(241, 196, 15, 0.2);
+            padding: 20px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(241, 196, 15, 0.15);
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            height: 56px;
+            width: auto;
+            filter: drop-shadow(0 0 10px rgba(241, 196, 15, 0.3));
+        }
+
+        .header-title h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #4dd2ff;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(77, 210, 255, 0.4);
+        }
+
+        .header-title p {
+            font-size: 13px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-email-label {
+            font-size: 13px;
+            color: #888;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            background: rgba(231, 76, 60, 0.15);
+            color: #e74c3c;
+            border: 1px solid rgba(231, 76, 60, 0.4);
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: "Montserrat", sans-serif;
+        }
+
+        .logout-btn:hover {
+            background: rgba(231, 76, 60, 0.28);
+            border-color: rgba(231, 76, 60, 0.7);
+            transform: translateY(-1px);
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px 24px;
+        }
+
+        .main-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .main-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        .main-content::-webkit-scrollbar-thumb {
+            background: rgba(241, 196, 15, 0.4);
+            border-radius: 4px;
+        }
+
+        .main-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(241, 196, 15, 0.6);
+        }
+
+        .form-card {
+            max-width: 860px;
+            margin: 0 auto;
+            background: rgba(17, 17, 17, 0.95);
+            border: 1px solid rgba(241, 196, 15, 0.2);
+            border-radius: 16px;
+            padding: 36px 40px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #4dd2ff;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-card .subtitle {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 32px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #4dd2ff;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .field-group select {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(77, 210, 255, 0.3);
+            color: #4dd2ff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-family: "Montserrat", sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23f1c40f' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+        }
+
+        .field-group select:focus {
+            outline: none;
+            border-color: rgba(241, 196, 15, 0.6);
+            background-color: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 20px rgba(241, 196, 15, 0.15);
+        }
+
+        .field-group select option {
+            background: #1a1a1a;
+            color: #4dd2ff;
+        }
+
+        .section-heading {
+            font-size: 12px;
+            font-weight: 700;
+            color: #4dd2ff;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(241, 196, 15, 0.2);
+            margin-bottom: 20px;
+            margin-top: 8px;
+        }
+
+        .checkbox-single {
+            margin-bottom: 24px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            display: none;
+        }
+
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(241, 196, 15, 0.4);
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.5);
+            flex-shrink: 0;
+            margin-top: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .checkbox-row input[type="checkbox"]:checked+.custom-checkbox {
+            background: #4dd2ff;
+            border-color: #4dd2ff;
+            box-shadow: 0 0 10px rgba(77, 210, 255, 0.3);
+        }
+
+        .custom-checkbox::after {
+            content: "";
+            width: 5px;
+            height: 9px;
+            border: 2px solid #000;
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg) translateY(-1px);
+            display: none;
+        }
+
+        .checkbox-row input[type="checkbox"]:checked+.custom-checkbox::after {
+            display: block;
+        }
+
+        .checkbox-text-group {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .checkbox-text-group .cb-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+
+        .checkbox-text-group .cb-hint {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .checks-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 32px;
+            margin-bottom: 24px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4dd2ff 0%, #1ab2ff 100%);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-family: "Montserrat", sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(241, 196, 15, 0.35);
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(241, 196, 15, 0.55);
+            background: linear-gradient(135deg, #ffd93d 0%, #f1c40f 100%);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .spinner-inline {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(0, 0, 0, 0.3);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .error-banner {
+            background: rgba(231, 76, 60, 0.1);
+            border: 1px solid rgba(231, 76, 60, 0.4);
+            border-radius: 8px;
+            padding: 14px 18px;
+            color: #e74c3c;
+            font-size: 13px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .error-banner.visible {
+            display: block;
+        }
+
+        .success-banner {
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            border-radius: 8px;
+            padding: 14px 18px;
+            color: #2ecc71;
+            font-size: 13px;
+            margin-top: 16px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .success-banner.visible {
+            display: block;
+        }
+
+        .results-card {
+            max-width: 860px;
+            margin: 24px auto 0;
+            background: rgba(17, 17, 17, 0.95);
+            border: 1px solid rgba(241, 196, 15, 0.3);
+            border-radius: 16px;
+            padding: 36px 40px;
+            box-shadow: 0 8px 40px rgba(241, 196, 15, 0.08);
+            display: none;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .results-card.visible {
+            display: block;
+        }
+
+        .results-card h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #f1c40f;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(241, 196, 15, 0.2);
+            margin-bottom: 24px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .metric-box {
+            background: rgba(241, 196, 15, 0.06);
+            border: 1px solid rgba(241, 196, 15, 0.15);
+            border-radius: 10px;
+            padding: 16px 18px;
+            transition: all 0.2s;
+        }
+
+        .metric-box:hover {
+            border-color: rgba(241, 196, 15, 0.35);
+            background: rgba(241, 196, 15, 0.1);
+        }
+
+        .metric-box.highlight {
+            border-color: rgba(241, 196, 15, 0.4);
+            background: rgba(241, 196, 15, 0.12);
+            box-shadow: 0 0 20px rgba(241, 196, 15, 0.1);
+        }
+
+        .metric-box .metric-label {
+            font-size: 11px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .metric-box .metric-value {
+            font-size: 22px;
+            font-weight: 800;
+            color: #f1c40f;
+        }
+
+        .metric-box .metric-sublabel {
+            font-size: 10px;
+            color: #666;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* ── Attorney hours box sits below Predicted Award ── */
+        .attorney-hours-row {
+            margin-bottom: 16px;
+        }
+
+        .attorney-hours-row .metric-box {
+            /* only as wide as its natural content column, not full-width */
+            display: inline-block;
+            min-width: 180px;
+        }
+
+        .text-result {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(241, 196, 15, 0.15);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+        }
+
+        .text-result .tr-key {
+            font-size: 11px;
+            font-weight: 700;
+            color: #f1c40f;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+        }
+
+        .text-result .tr-val {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .result-timestamp {
+            font-size: 11px;
+            color: #555;
+            margin-top: 18px;
+            text-align: right;
+        }
+
+        .expander {
+            margin-top: 20px;
+            border: 1px solid rgba(241, 196, 15, 0.15);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .expander-header {
+            padding: 12px 18px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #888;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .expander-header:hover {
+            background: rgba(241, 196, 15, 0.05);
+            color: #f1c40f;
+        }
+
+        .expander-chevron {
+            transition: transform 0.3s;
+            color: #f1c40f;
+        }
+
+        .expander-body {
+            display: none;
+            padding: 16px 18px;
+            background: rgba(0, 0, 0, 0.4);
+            border-top: 1px solid rgba(241, 196, 15, 0.15);
+        }
+
+        .expander-body.open {
+            display: block;
+        }
+
+        .expander-chevron.open {
+            transform: rotate(180deg);
+        }
+
+        .expander-body pre {
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            color: #f1c40f;
+            white-space: pre-wrap;
+            word-break: break-all;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .app-header {
+                padding: 16px 20px;
+            }
+
+            .header-title h1 {
+                font-size: 16px;
+            }
+
+            .header-title p {
+                display: none;
+            }
+
+            .logo {
+                height: 42px;
+            }
+
+            .user-email-label {
+                display: none;
+            }
+
+            .form-card,
+            .results-card {
+                padding: 22px 18px;
+            }
+
+            .grid-2,
+            .checks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .main-content {
+                padding: 18px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="video-background"></div>
+    <div class="overlay"></div> <!-- LOGIN PAGE -->
+    <div id="login-page-wrapper" class="login-page-wrapper" x-data="loginApp()" style="display:none">
+        <div class="login-page-content">
+            <div class="login-logo-section"> <img
+                    src="https://www.ramoslaw.com/wp-content/uploads/2024/02/ramos-law-injury-intelligence-cross.webp"
+                    alt="Logo" />
+                <h1>VICP Predictor</h1>
+                <p>Case Outcome &amp; Award Prediction Platform</p>
+            </div>
+            <div class="login-form-card">
+                <h2>Login</h2>
+                <div x-show="error" class="login-error-message" x-text="error"></div>
+                <form @submit.prevent="login()">
+                    <div class="login-form-group"> <label for="login-email">Email Address</label> <input type="email"
+                            id="login-email" x-model="email" @input.debounce.500="verifyEmail()"
+                            @keydown.enter="emailValid && login()" placeholder="Enter your email" required />
+                        <div class="login-email-status" :class="{ visible: emailChecking || emailValid !== null }">
+                            <span class="status-icon"
+                                :class="emailChecking ? 'checking' : (emailValid ? 'valid' : 'invalid')"></span> <span
+                                x-text="emailChecking ? 'Checking...' : (emailValid ? 'Email verified' : 'Email not found')"></span>
+                        </div>
+                    </div> <button type="submit" class="login-btn" :disabled="emailValid !== true || loggingIn"> <span
+                            x-show="!loggingIn">LOGIN</span> <span x-show="loggingIn" class="login-btn-spinner"> <span
+                                class="spinner-inline"></span> Logging in... </span> </button>
+                </form>
+            </div>
+        </div>
+    </div> <!-- MAIN APP -->
+    <div id="main-app-wrapper" class="app-container" style="display:none">
+        <header class="app-header">
+            <div class="header-left"> <img class="logo"
+                    src="https://www.ramoslaw.com/wp-content/uploads/2024/02/ramos-law-injury-intelligence-cross.webp"
+                    alt="Ramos Law" />
+                <div class="header-title">
+                    <h1>VICP Case Outcome &amp; Award Predictor</h1>
+                </div>
+            </div>
+            <div class="header-right"> <span class="user-email-label" id="header-email"></span> <button
+                    class="logout-btn" onclick="logout()">Logout</button> </div>
+        </header>
+        <div class="main-content"> <!-- Form Card -->
+            <div class="form-card">
+                <h2>Case Characteristics</h2>
+                <p class="subtitle">Enter case details below to generate a model-based prediction.</p>
+                <div class="grid-2">
+                    <div class="field-group"> <label for="injury">Injury Type</label> <select id="injury">
+                            <option value="SIRVA">SIRVA</option>
+                            <option value="GBS">GBS</option>
+                            <option value="STROKE">Stroke</option>
+                            <option value="Neuropathy">Neuropathy</option>
+                            <option value="Other">Other</option>
+                        </select> </div>
+                    <div class="field-group"> <label for="vaccine">Vaccine</label> <select id="vaccine">
+                            <option value="flu">Flu</option>
+                            <option value="hpv">HPV</option>
+                            <option value="Other">Other</option>
+                        </select> </div>
+                </div>
+                <div class="checkbox-single"> <label class="checkbox-row" for="procedure_present"> <input
+                            type="checkbox" id="procedure_present" checked /> <span class="custom-checkbox"></span>
+                        <div class="checkbox-text-group"> <span class="cb-label">Medical procedure(s) clearly
+                                documented</span> <span class="cb-hint">Was a surgical or invasive procedure
+                                mentioned?</span> </div>
+                    </label> </div>
+                <div class="section-heading">Case Process Signals</div>
+                <div class="checks-grid"> <label class="checkbox-row" for="stipulation_flag"> <input type="checkbox"
+                            id="stipulation_flag" /> <span class="custom-checkbox"></span>
+                        <div class="checkbox-text-group"> <span class="cb-label">Stipulation present</span> <span
+                                class="cb-hint">Case resolved via settlement agreement</span> </div>
+                    </label> <label class="checkbox-row" for="has_hearing"> <input type="checkbox" id="has_hearing" />
+                        <span class="custom-checkbox"></span>
+                        <div class="checkbox-text-group"> <span class="cb-label">Hearing conducted</span> <span
+                                class="cb-hint">Formal hearing before special master</span> </div>
+                    </label> <label class="checkbox-row" for="has_expert"> <input type="checkbox" id="has_expert" />
+                        <span class="custom-checkbox"></span>
+                        <div class="checkbox-text-group"> <span class="cb-label">Expert testimony present</span> <span
+                                class="cb-hint">Indicates contested medical issues</span> </div>
+                    </label> <label class="checkbox-row" for="has_motion"> <input type="checkbox" id="has_motion"
+                            checked /> <span class="custom-checkbox"></span>
+                        <div class="checkbox-text-group"> <span class="cb-label">Motion practice present</span> <span
+                                class="cb-hint">Any procedural / legal motions filed</span> </div>
+                    </label> </div> <button class="submit-btn" id="predict-btn" onclick="submitPrediction()"> Predict
+                    Case Outcome </button>
+                <div class="error-banner" id="error-banner"></div>
+                <div class="success-banner" id="success-banner">✓ Prediction complete!</div>
+            </div> <!-- Results Card -->
+            <div class="results-card" id="results-card">
+                <h3>Prediction Result</h3> <!-- Top metrics grid (excludes attorney hours) -->
+                <div id="metrics-container" class="metrics-grid"></div>
+                <!-- Attorney hours shown below Predicted Award (Point Estimate) -->
+                <div id="attorney-hours-container" class="attorney-hours-row" style="display:none;">
+                    <div class="metric-box">
+                        <div class="metric-label">Estimated Attorney Hours</div>
+                        <div class="metric-value" id="attorney-hours-value">—</div>
+                    </div>
+                </div> <!-- String / text results -->
+                <div id="text-results-container"></div>
+                <div class="result-timestamp" id="result-timestamp"></div>
+                <div class="expander">
+                    <div class="expander-header" onclick="toggleExpander()"> <span>Raw Result Dictionary</span> <span
+                            class="expander-chevron" id="expander-chevron">▾</span> </div>
+                    <div class="expander-body" id="expander-body">
+                        <pre id="raw-json"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const API_BASE_URL = window.location.origin;
+
+        /* ───────── AUTH ───────── */
+        function checkAuthToken() {
+            const token = localStorage.getItem("jwtvicpmodel");
+            const loginEl = document.getElementById("login-page-wrapper");
+            const appEl = document.getElementById("main-app-wrapper");
+
+            if (token) {
+                loginEl.style.display = "none";
+                appEl.style.display = "flex";
+                const email = localStorage.getItem("vicpModelEmail") || "";
+                document.getElementById("header-email").textContent = email;
+            } else {
+                loginEl.style.display = "flex";
+                appEl.style.display = "none";
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("jwtvicpmodel");
+            localStorage.removeItem("vicpModelEmail");
+            document.getElementById("results-card").classList.remove("visible");
+            clearError();
+            document.getElementById("success-banner").classList.remove("visible");
+            checkAuthToken();
+        }
+
+        document.addEventListener("DOMContentLoaded", checkAuthToken);
+        window.addEventListener("login-success", () => setTimeout(checkAuthToken, 100));
+
+        /* ───────── LOGIN ───────── */
+        function loginApp() {
+            return {
+                email: "",
+                emailValid: null,
+                emailChecking: false,
+                error: "",
+                loggingIn: false,
+
+                verifyEmail() {
+                    if (!this.email) {
+                        this.emailValid = null;
+                        this.emailChecking = false;
+                        return;
+                    }
+
+                    this.emailChecking = true;
+                    this.error = "";
+
+                    fetch(`${API_BASE_URL}/vicp_prediction/verify-email?email=${encodeURIComponent(this.email)}`, {
+                        method: "GET",
+                        headers: { "ngrok-skip-browser-warning": "true" }
+                    })
+                        .then(r => r.json())
+                        .then(json => {
+                            this.emailValid = json.valid;
+                            this.emailChecking = false;
+                            if (!json.valid) this.error = "Access denied: Your email is not on the authorized list.";
+                        })
+                        .catch(() => {
+                            this.emailValid = false;
+                            this.emailChecking = false;
+                            this.error = "Access denied: Your email is not on the authorized list.";
+                        });
+                },
+
+                login() {
+                    if (!this.emailValid) {
+                        this.error = "Email not authorized";
+                        return;
+                    }
+
+                    this.loggingIn = true;
+
+                    const body = new URLSearchParams();
+                    body.append("username", this.email);
+                    body.append("password", "not-used-but-required");
+
+                    fetch(`${API_BASE_URL}/vicp_prediction/login`, {
+                        method: "POST",
+                        headers: { "ngrok-skip-browser-warning": "true" },
+                        body
+                    })
+                        .then(r => {
+                            if (!r.ok) throw new Error("Unauthorized");
+                            return r.json();
+                        })
+                        .then(json => {
+                            localStorage.setItem("jwtvicpmodel", json.access_token);
+                            localStorage.setItem("vicpModelEmail", this.email);
+                            this.loggingIn = false;
+                            window.dispatchEvent(new CustomEvent("login-success"));
+                        })
+                        .catch(() => {
+                            this.error = "Login failed.";
+                            this.loggingIn = false;
+                        });
+                }
+            };
+        }
+
+        /* ───────── HELPERS ───────── */
+        function getVal(id) {
+            return document.getElementById(id).value;
+        }
+
+        function getCheck(id) {
+            return document.getElementById(id).checked;
+        }
+
+        function setError(msg) {
+            const el = document.getElementById("error-banner");
+            el.textContent = "⚠ " + msg;
+            el.classList.add("visible");
+        }
+
+        function clearError() {
+            document.getElementById("error-banner").classList.remove("visible");
+        }
+
+        function showSuccess() {
+            const el = document.getElementById("success-banner");
+            el.classList.add("visible");
+            setTimeout(() => el.classList.remove("visible"), 3000);
+        }
+
+        /* ───────── API CALL ───────── */
+        async function submitPrediction() {
+            clearError();
+
+            const btn = document.getElementById("predict-btn");
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-inline"></span>Predicting...';
+
+            const params = new URLSearchParams({
+                injury: getVal("injury"),
+                vaccine: getVal("vaccine"),
+                procedure_present: getCheck("procedure_present"),
+                stipulation_flag: getCheck("stipulation_flag"),
+                has_expert: getCheck("has_expert"),
+                has_hearing: getCheck("has_hearing"),
+                has_motion: getCheck("has_motion"),
+            });
+
+            const token = localStorage.getItem("jwtvicpmodel");
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/vicp_prediction/predict?${params.toString()}`, {
+                    method: "POST",
+                    headers: {
+                        "ngrok-skip-browser-warning": "true",
+                        ...(token ? { "Authorization": `Bearer ${token}` } : {})
+                    }
+                });
+
+                if (!response.ok) throw new Error("Request failed");
+
+                const result = await response.json();
+                renderResults(result);
+                showSuccess();
+
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = "Predict Case Outcome";
+            }
+        }
+
+        /* ───────── FORMAT ───────── */
+        function formatNumber(key, value) {
+            const k = key.toLowerCase();
+
+            if (k.includes("percent")) return value.toFixed(2);
+            if (k.includes("award") || k.includes("fee")) return "$" + Number(value).toLocaleString();
+            if (k.includes("hour")) return Math.round(value).toLocaleString();
+
+            return value;
+        }
+
+        function escapeHtml(text) {
+            const d = document.createElement("div");
+            d.textContent = text;
+            return d.innerHTML;
+        }
+
+        /* ───────── ORDER ───────── */
+        const KEY_ORDER = [
+            "probability_of_compensation (%)",
+            "predicted_outcome",
+            "expected_award_range",
+            "predicted_award (point estimate)",
+            "estimated_attorney_hours",
+            "estimated_attorney_fees"
+        ];
+
+        /* ───────── RENDER RESULTS ───────── */
+        function renderResults(result) {
+            const textEl = document.getElementById("text-results-container");
+            textEl.innerHTML = "";
+
+            const orderedKeys = [
+                ...KEY_ORDER.filter(k => k in result),
+                ...Object.keys(result).filter(k => !KEY_ORDER.includes(k))
+            ];
+
+            for (const key of orderedKeys) {
+                const value = result[key];
+                const label = key.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+
+                const block = document.createElement("div");
+                block.className = "text-result";
+
+                block.innerHTML = `
+            <div class="tr-key">${escapeHtml(label)}</div>
+            <div class="tr-val">${escapeHtml(
+                    typeof value === "number" ? formatNumber(key, value) : String(value)
+                )}</div>
+        `;
+
+                textEl.appendChild(block);
+            }
+
+            document.getElementById("raw-json").textContent = JSON.stringify(result, null, 2);
+            document.getElementById("results-card").classList.add("visible");
+            document.getElementById("results-card").scrollIntoView({ behavior: "smooth" });
+        }
+
+        /* ───────── EXPANDER ───────── */
+        function toggleExpander() {
+            document.getElementById("expander-body").classList.toggle("open");
+            document.getElementById("expander-chevron").classList.toggle("open");
+        }
+    </script>
+</body>
+
+</html>

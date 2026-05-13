@@ -1,0 +1,333 @@
+    You are a senior full-stack legal-tech engineer.
+
+    Build a production-ready MVP called “DeadlineOps” — an AI-powered litigation deadline management system for law firms.
+
+    TECH STACK:
+
+    * Frontend: html , css , js
+    * Backend: FastAPI (Python)
+    * Database: SQLite initially(we have already stevesai.db)
+    * Scheduler: APScheduler
+    * Calendar Integration: Google Calendar API
+    * ORM: SQLAlchemy
+    * Auth: simple JWT auth
+    * Environment variables via .env
+
+    GOAL:
+    The system helps attorneys and paralegals manage litigation deadlines automatically.
+
+    CORE USER FLOW: 
+
+    1. User uploads a legal document OR manually fills a form.
+    2. User enters:
+
+    * Case Name
+    * Court/Jurisdiction
+    * Trigger Event Type
+    * Trigger Event Date
+    * Assigned Attorney
+    3. System loads court rules.
+    4. System calculates litigation deadlines automatically.
+    5. System stores deadlines in SQLite.
+    6. System syncs deadlines to Google Calendar.
+    7. System sends reminder notifications.
+    8. If a trigger date changes, all dependent deadlines recalculate automatically.
+
+    EXAMPLE:
+    Input:
+
+    * Court: Colorado State
+    * Trigger Event: Complaint Served
+    * Date: May 4, 2026
+
+    Court Rule:
+
+    * Answer Due = 21 days after service
+
+    System Output:
+
+    * Answer Due = May 25, 2026
+
+    FEATURE REQUIREMENTS:
+
+    ========================
+
+    1. FRONTEND
+    ========================
+
+    Build pages/components:
+
+    A. Dashboard
+
+    * show all cases
+    * upcoming deadlines
+    * risk alerts
+    * attorney calendar overview
+
+    B. Create Case Form
+    Fields:
+
+    * case_name
+    * court
+    * trigger_event
+    * trigger_date
+    * attorney_name
+
+    C. Deadline Timeline View
+    Display:
+
+    * Answer Due
+    * Discovery Cutoff
+    * Trial Date
+    * Reminders
+
+    D. Google Calendar Connect Button
+
+    E. Deadline Edit Modal
+    When deadline changes:
+
+    * recalculate dependent deadlines
+
+    UI REQUIREMENTS:
+
+    * clean enterprise legal-tech design
+    * responsive
+    * css styling
+    * card-based dashboard
+    * urgency colors:
+
+    * red = critical
+    * orange = upcoming
+    * blue = routine
+
+    ========================
+    2. BACKEND (FASTAPI)
+    ====================
+
+    Build APIs:
+
+    POST /cases/create
+    POST /deadlines/calculate
+    GET /deadlines
+    PUT /deadlines/update
+    POST /calendar/sync
+    POST /notifications/send
+
+    Backend Responsibilities:
+
+    * calculate deadlines
+    * store deadlines
+    * sync Google Calendar
+    * trigger reminders
+    * recalculate downstream deadlines
+
+    ========================
+    3. DATABASE MODELS
+    ==================
+
+    Create SQLAlchemy models:
+
+    Case
+
+    * id
+    * case_name
+    * court
+    * attorney_name
+    * created_at
+
+    Deadline
+
+    * id
+    * case_id
+    * deadline_type
+    * due_date
+    * google_event_id
+    * reminder_sent
+
+    CourtRule
+
+    * id
+    * court_name
+    * trigger_event
+    * deadline_type
+    * offset_days
+    * business_days_only
+
+    ========================
+    4. RULES ENGINE
+    ===============
+
+    Implement a rules engine.
+
+    Example Rules:
+    Colorado State:
+
+    * complaint_served → answer_due = 21 days
+
+    Arizona Federal:
+
+    * response_motion = 14 calendar days
+
+    Requirements:
+
+    * support multiple jurisdictions
+    * support business days
+    * skip weekends
+    * skip holidays
+    * push to next business day if needed
+
+    Create reusable date-calculation utility functions.
+
+    ========================
+    5. DEADLINE PROPAGATION
+    =======================
+
+    IMPORTANT FEATURE.
+
+    If trigger date changes:
+
+    * automatically recalculate all dependent deadlines
+    * update database
+    * update Google Calendar
+    * send updated reminders
+
+    Example:
+    Trial Date changes:
+
+    * expert disclosure updates
+    * discovery cutoff updates
+    * motion deadlines update
+
+    ========================
+    6. GOOGLE CALENDAR INTEGRATION
+    ==============================
+
+    Use Google Calendar API.
+
+    Requirements:
+
+    * OAuth login flow
+    * connect lawyer Google account
+    * create calendar events
+    * update events
+    * delete events if deadlines removed
+
+    Each event should include:
+
+    * case name
+    * deadline type
+    * reminders
+    * color coding
+
+    Example:
+    “Smith v Jones — Answer Due”
+
+    Store:
+
+    * google_event_id
+    * refresh tokens securely
+
+    ========================
+    7. NOTIFICATION ENGINE
+    ======================
+
+    Use APScheduler.
+
+    Run scheduled background checks daily.
+
+    Send reminders:
+
+    * 30 days before
+    * 7 days before
+    * 1 day before
+
+    Send:
+
+    * email reminders
+    * dashboard alerts
+
+    Create notification service abstraction.
+
+    ========================
+    8. DOCUMENT EXTRACTION (MVP SIMPLE)
+    ===================================
+
+    Allow optional PDF upload.
+
+    Use:
+
+    * PyMuPDF
+    * pdfplumber
+
+    Extract dates and trigger events from legal documents.
+
+    Simple extraction only for MVP.
+
+    ========================
+    9. ANALYTICS DASHBOARD
+    ======================
+
+    Create simple analytics:
+
+    * attorney workload count
+    * deadlines per week
+    * overdue deadlines
+    * risk alerts
+
+    ========================
+    10. PROJECT STRUCTURE
+    =====================
+
+    Generate clean enterprise folder structure.
+
+    Example:
+
+    backend/
+    app/
+    api/
+    services/
+    models/
+    rules_engine/
+    calendar/
+    notifications/
+    utils/
+
+    frontend/
+    src/
+    pages/
+    components/
+    services/
+
+    ========================
+    11. CODE REQUIREMENTS
+    =====================
+
+    * modular architecture
+    * clean comments
+    * production-ready structure
+    * async FastAPI endpoints
+    * reusable services
+    * error handling
+    * environment variables
+    * logging
+    * unit-test-ready code
+
+    ========================
+    12. OUTPUT FORMAT
+    =================
+
+    Generate:
+
+    1. complete folder structure
+    2. backend code
+    3. frontend code
+    4. SQLAlchemy models
+    5. Google Calendar integration
+    6. rules engine
+    7. reminder scheduler
+    8. example seed court rules
+    9. setup instructions
+    10. requirements.txt
+    11. .env.example
+
+    Build this as a real legal-tech SaaS MVP, not a demo script.
